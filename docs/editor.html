@@ -23,7 +23,7 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="BOZ Redux: Black Ops Zombies Mobile on PC" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"The editor","description":"A tour of the BOZ Redux editor: what each part is for and where to find it. For the ideas behind it, read How a map works. For scripting, go to Prefabs.","url":"https://boz-redux.com/docs/editor.html","dateModified":"2026-11-14T22:53:25-06:00","inLanguage":"en","image":"https://boz-redux.com/assets/og-image.png","isPartOf":{"@type":"WebSite","@id":"https://boz-redux.com/#website","name":"BOZ Redux","url":"https://boz-redux.com/"},"publisher":{"@type":"Organization","name":"BOZ Redux","url":"https://boz-redux.com/"},"about":{"@type":"SoftwareApplication","name":"BOZ Redux SDK"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://boz-redux.com/docs/"},{"@type":"ListItem","position":2,"name":"The editor","item":"https://boz-redux.com/docs/editor.html"}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"The editor","description":"A tour of the BOZ Redux editor: what each part is for and where to find it. For the ideas behind it, read How a map works. For scripting, go to Prefabs.","url":"https://boz-redux.com/docs/editor.html","dateModified":"2026-11-28T21:06:00.816Z","inLanguage":"en","image":"https://boz-redux.com/assets/og-image.png","isPartOf":{"@type":"WebSite","@id":"https://boz-redux.com/#website","name":"BOZ Redux","url":"https://boz-redux.com/"},"publisher":{"@type":"Organization","name":"BOZ Redux","url":"https://boz-redux.com/"},"about":{"@type":"SoftwareApplication","name":"BOZ Redux SDK"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://boz-redux.com/docs/"},{"@type":"ListItem","position":2,"name":"The editor","item":"https://boz-redux.com/docs/editor.html"}]}]}</script>
     <link rel="preload" href="../assets/fonts/BarlowCondensed-Bold.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="../assets/fonts/Barlow-Regular.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="stylesheet" href="../styles.css" />
@@ -239,7 +239,7 @@ button that selects the object.</li>
 </tr>
 <tr>
 <td><strong>Volumes</strong></td>
-<td>Trigger, Hit, Use, <a href="#lure-points">Lure point</a>, and the map&#39;s <a href="how-a-map-works.html#zones">Zone</a>, <a href="how-a-map-works.html#sectors">Sector</a> and Portal</td>
+<td>Trigger, Hit, Use, <a href="#lure-points">Lure point</a>, <a href="#markers">Marker</a>, and the map&#39;s <a href="how-a-map-works.html#zones">Zone</a>, <a href="how-a-map-works.html#sectors">Sector</a> and Portal</td>
 </tr>
 <tr>
 <td><strong>Models</strong>, <strong>Textures</strong></td>
@@ -339,12 +339,43 @@ part can be moved, swapped or deleted. See <a href="game-prefabs.html#wormhole">
 </ul>
 <p>Game models need <strong>Make editable</strong> before their textures can change. Dropping a texture from the
 asset browser onto an object gives it the same game-shaded material.</p>
+<h3 id="sky">Sky</h3>
+<p>A sky shows on any face you give it, in the game and in the viewport. Use it on a box round the
+whole map to have a sky all round, or on a window or a hole in a ceiling to see the sky through
+it. The sky stays far away, however close the face is, so it doesn&#39;t move as you walk.</p>
+<p>The <strong>Sky</strong> panel is in the sidebar&#39;s BOZ tab:</p>
+<ul>
+<li><strong>Add a sky from a picture…</strong> takes one skybox picture, as skybox packs ship them: a cross
+(4 x 3 or 3 x 4), a strip of six faces, a 3 x 2 grid or a 2:1 panorama. The editor tells the
+layout from the picture&#39;s shape and cuts out the six faces. Choose <strong>Layout</strong> in the file
+window if it guesses wrong.</li>
+<li><strong>Add a sky from six pictures…</strong> takes six face pictures at once. Their names say which face
+each is: <code>right</code>, <code>left</code>, <code>up</code>, <code>down</code>, <code>front</code> and <code>back</code> (or <code>px</code>, <code>nx</code>, <code>py</code>, <code>ny</code>, <code>pz</code>,
+<code>nz</code>).</li>
+<li><strong>Add Kino&#39;s sky</strong> uses the clouds Kino der Toten shows through its windows.</li>
+</ul>
+<p>Each sky shows its six faces. If one looks wrong:</p>
+<ul>
+<li><strong>Cut again…</strong> cuts the picture again with another layout.</li>
+<li><strong>Swap…</strong> swaps two faces.</li>
+<li><strong>Turn…</strong> turns a face a quarter (an up or down face that doesn&#39;t line up).</li>
+</ul>
+<p>To put a sky in the map:</p>
+<ul>
+<li><strong>Sky box</strong> makes a box round the whole map that shows the sky, with nothing colliding with it.
+Press it again when the map has grown, or to switch the box to another sky.</li>
+<li><strong>On selection</strong> gives the selected models the sky. In Edit Mode it gives it to the selected
+faces only, for a window in a wall.</li>
+</ul>
+<p>Faces are square, and a power of two from 64 to 1024 pixels (the editor resizes them). Front is the
+way a player faces at a rotation of zero. Every sky you add goes into the build, so a script can
+switch to it (<a href="scripting.html#bozsky">boz.sky</a>).</p>
 <h3 id="seeing-what-the-game-sees">Seeing what the game sees</h3>
 <p>The viewport&#39;s switches are at the left of the tool settings bar (also in the sidebar&#39;s BOZ
 tab). They switch overlays:</p>
 <ul>
 <li><strong>Markers</strong>;</li>
-<li><strong>Volumes</strong>: your trigger, use, hit, sector, zone and portal volumes. Its arrow has a tick box
+<li><strong>Volumes</strong>: your trigger, use, hit, sector, zone and portal volumes, lure points and markers. Its arrow has a tick box
 for each kind, and <strong>Shipped level</strong> adds the shipped level&#39;s own trigger and collision shapes;</li>
 <li><strong>Links</strong> between objects;</li>
 <li><strong>Walkable</strong> and <strong>Collision</strong>, which build the map and show where people can walk (blue, orange
@@ -357,6 +388,59 @@ wall or can&#39;t reach a room. Turn on <strong>Show → Walkable</strong>:</p>
 <li><strong>No blue where you want people:</strong> the floor isn&#39;t <strong>Walk on it</strong>.</li>
 <li><strong>Blue through a wall:</strong> the wall isn&#39;t <strong>Blocks</strong>.</li>
 <li><strong>Nothing changed after an edit:</strong> press <strong>Refresh</strong>.</li>
+</ul>
+<h4 id="painting-the-walkable-area">Painting the walkable area</h4>
+<p>When a model&#39;s <strong>Walking</strong> setting isn&#39;t enough (lumpy rocks, a ramp made of steps, a ledge Recast
+leaves out), paint over the result. Pick <strong>Walkable paint</strong> in the toolbar, or open it in the
+sidebar&#39;s BOZ tab. It works on new maps only; maps that remix a shipped level keep their navmesh.</p>
+<ul>
+<li>Drag to paint, hold <strong>Ctrl</strong> and drag to erase, <strong>Esc</strong> or right click cancels a stroke.</li>
+<li><strong>[</strong> and <strong>]</strong> change the size. <strong>Ctrl+Z</strong> undoes a whole stroke.</li>
+</ul>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Brush</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Walkable</strong></td>
+<td>Floor here, even on a steep slope, a ledge, close to a wall or on a <strong>Blocks</strong> model. It can&#39;t open a wall or a gap under 1.5 m of headroom.</td>
+</tr>
+<tr>
+<td><strong>Blocked</strong></td>
+<td>Never floor here.</td>
+</tr>
+<tr>
+<td><strong>Smooth floor</strong></td>
+<td>An invisible floor at the painted height that covers the lumps under it, up to <strong>Bumps up to</strong> (0.6 m); anything taller still blocks. <strong>Smoothing</strong> evens it out, <strong>Flat</strong> keeps the height the stroke started at. It can bridge holes. Bullets and grenades still hit the real models.</td>
+</tr>
+<tr>
+<td><strong>Ramp</strong></td>
+<td>Drag from one end to the other: a straight walkable slope between the two heights.</td>
+</tr>
+<tr>
+<td><strong>Named area</strong></td>
+<td>Keeps the floor and gives it a name from <strong>Named areas</strong>, which starts open or closed. Scripts open and close it with <a href="scripting.html#bozwalkable"><code>boz.walkable</code></a>.</td>
+</tr>
+<tr>
+<td><strong>Erase</strong></td>
+<td>Removes paint; Recast&#39;s own result comes back.</td>
+</tr>
+</tbody></table></div>
+<p>With <strong>Show → Walkable</strong> on, the tiles under the brush rebuild as you paint: blue is floor, orange
+is a door or a named area, and <strong>pink</strong> is floor the player spawns can&#39;t reach. <strong>Problems</strong> lists
+player and zombie spawns that are off the floor or cut off, and paint whose model moved away:
+<strong>Re-drop paint</strong> moves it onto the surface below, <strong>Clear stale paint</strong> removes it. After moving
+models the panel says <strong>Models changed: Refresh to update</strong>.</p>
+<p>Good to know:</p>
+<ul>
+<li>Edges follow the paint within about 2 cm on straight lines and up to about 11 cm on diagonals
+and curves.</li>
+<li>A painted patch under about 0.64 m² on its own is dropped.</li>
+<li>A tile (4.8 m square) holds up to 62 doors, blockers and named areas.</li>
+<li>The paint is saved in the project&#39;s <code>source/walkable.json</code>.</li>
 </ul>
 <p>It needs the navmesh helper (<a href="getting-started.html#the-navmesh-helper">Installation</a>). How it works
 inside is in <a href="map-internals.html#navigation-meshes">Map internals</a>.</p>
@@ -395,6 +479,13 @@ them. Its settings are what <code>start()</code> does when the script gives no o
 </code></pre>
 <p>Only walking zombies come (not hellhounds, monkeys or George), and they stop about 4.5 m away.
 See the <a href="prefabs.html#a-lure">lure recipe</a> and <a href="events.html#object-events">Lure events</a>.</p>
+<h3 id="markers">Markers</h3>
+<p>A <strong>Marker</strong> is an empty point for scripts. Nothing shows or happens at it in the game; scripts
+read where it is and which way it faces (its arrows), to put something or someone there:</p>
+<pre><code class="language-lua">local spot = boz.get(&quot;Spot&quot;)
+spot:position()                  -- {x, y, z}
+boz.player():teleport(spot)      -- stands there, facing its way
+</code></pre>
 <h3 id="remixing-a-shipped-map">Remixing a shipped map</h3>
 <p>Maps made from <strong>Kino der Toten</strong>, <strong>Call of the Dead</strong>, <strong>Ascension</strong> or the <strong>Tutorial</strong> start as
 the whole original map. Its objects are game prefabs you can move, rotate, scale, delete (X), copy
@@ -550,9 +641,11 @@ with <strong>Create</strong> and <strong>Open</strong>. See <a href="events.html
             <a href="#prefabs" class="sub">Prefabs</a>
             <a href="#game-prefabs" class="sub">Game prefabs</a>
             <a href="#textures" class="sub">Textures</a>
+            <a href="#sky" class="sub">Sky</a>
             <a href="#seeing-what-the-game-sees" class="sub">Seeing what the game sees</a>
             <a href="#walkable-areas" class="sub">Walkable areas</a>
             <a href="#lure-points" class="sub">Lure points</a>
+            <a href="#markers" class="sub">Markers</a>
             <a href="#remixing-a-shipped-map" class="sub">Remixing a shipped map</a>
             <a href="#game-rules">Game rules</a>
             <a href="#level-info" class="sub">Level info</a>

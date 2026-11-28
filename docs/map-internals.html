@@ -23,7 +23,7 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="BOZ Redux: Black Ops Zombies Mobile on PC" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Map internals","description":"How the editor's work reaches the game: for when you want to know why something behaves the way it does, or want to edit the game's own files. You don't…","url":"https://boz-redux.com/docs/map-internals.html","dateModified":"2026-11-08T17:43:48-06:00","inLanguage":"en","image":"https://boz-redux.com/assets/og-image.png","isPartOf":{"@type":"WebSite","@id":"https://boz-redux.com/#website","name":"BOZ Redux","url":"https://boz-redux.com/"},"publisher":{"@type":"Organization","name":"BOZ Redux","url":"https://boz-redux.com/"},"about":{"@type":"SoftwareApplication","name":"BOZ Redux SDK"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://boz-redux.com/docs/"},{"@type":"ListItem","position":2,"name":"Map internals","item":"https://boz-redux.com/docs/map-internals.html"}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Map internals","description":"How the editor's work reaches the game: for when you want to know why something behaves the way it does, or want to edit the game's own files. You don't…","url":"https://boz-redux.com/docs/map-internals.html","dateModified":"2026-11-26T01:08:23.159Z","inLanguage":"en","image":"https://boz-redux.com/assets/og-image.png","isPartOf":{"@type":"WebSite","@id":"https://boz-redux.com/#website","name":"BOZ Redux","url":"https://boz-redux.com/"},"publisher":{"@type":"Organization","name":"BOZ Redux","url":"https://boz-redux.com/"},"about":{"@type":"SoftwareApplication","name":"BOZ Redux SDK"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://boz-redux.com/docs/"},{"@type":"ListItem","position":2,"name":"Map internals","item":"https://boz-redux.com/docs/map-internals.html"}]}]}</script>
     <link rel="preload" href="../assets/fonts/BarlowCondensed-Bold.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="../assets/fonts/Barlow-Regular.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="stylesheet" href="../styles.css" />
@@ -748,6 +748,25 @@ collision, which is how the collision is known to be their source. Rebuilding ev
 once (the worst case) reproduces 94% of the shipped walkable area, 96% of the rebuilt area lies on
 shipped floor, and 44 of the 48 window crossings and climbs are rebuilt (the other four tiles keep
 their shipped data).</p>
+<h3 id="new-maps-and-painted-floor">New maps and painted floor</h3>
+<p>A new map has no shipped navmesh to keep, so every tile is built by Recast from the map&#39;s models
+with the shipped settings (0.1 m cells, 0.15 m cell height, 4.8 m tiles, agent 1.5 m high, 0.4 m
+radius, 0.4 m climb, 50° slope).</p>
+<p>Paint from the editor (<a href="editor.html#painting-the-walkable-area">Painting the walkable area</a>) is a
+sparse grid of 10 cm cells, each with a height, a kind (walkable, blocked, smooth floor) and
+optionally a named area, stored in <code>source/walkable.json</code>. The helper applies it inside Recast, per
+tile and including the tile&#39;s border so neighbours agree:</p>
+<ol>
+<li>Recast rasterises the models and runs its filters as usual.</li>
+<li>Smooth floor replaces the spans under it up to the bump limit with one at the painted height.</li>
+<li>Walkable marks the spans near the painted height as floor.</li>
+<li>Recast builds the compact heightfield and erodes it by the agent radius.</li>
+<li>Painted floor that erosion removed comes back, so painted edges stay where they were painted.</li>
+<li>Named areas and door volumes are tagged (flags <code>| 0x2</code>, the name hash), like doors.</li>
+<li>Blocked cells are removed last.</li>
+</ol>
+<p>A map without paint builds exactly as before. Area ids are per tile, so the limit is 62 doors,
+blockers and areas per tile. Named areas switch at run time with <code>NavMesh_SetTagOpen</code>, as doors do.</p>
 <h3 id="blocking-objects-cutting-instead-of-rebuilding">Blocking objects: cutting instead of rebuilding</h3>
 <p>An object set to <strong>Block the walkable area</strong> (a wall a script opens) does not change the
 level&#39;s collision: the floor under it is tagged with its name, so <code>NavMesh_SetTagOpen</code> can shut
@@ -1079,6 +1098,7 @@ collision, and you can no longer walk through it: saving rebuilt the navmesh aro
             <a href="#the-helper-program" class="sub">The helper program</a>
             <a href="#how-boz-stores-navmeshes" class="sub">How BOZ stores navmeshes</a>
             <a href="#how-the-rebuild-works" class="sub">How the rebuild works</a>
+            <a href="#new-maps-and-painted-floor" class="sub">New maps and painted floor</a>
             <a href="#blocking-objects-cutting-instead-of-rebuilding" class="sub">Blocking objects: cutting instead of rebuilding</a>
             <a href="#navmesh-limits" class="sub">Navmesh limits</a>
             <a href="#editing-shipped-map-files">Editing shipped map files</a>

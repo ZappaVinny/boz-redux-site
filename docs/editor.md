@@ -84,7 +84,7 @@ The **World** tab is where you build the level.
 | --- | --- |
 | **Game prefabs** | Machines (perks, Pack-a-Punch, mystery box, power switch), Buying (wall buys), Doors (including **Debris**), Barricades (including **Window**), Defence (traps, trap switch), Teleporting (**Teleporter**, **Wormhole**) |
 | **Level markers** | Spawns, Jump points, Sound |
-| **Volumes** | Trigger, Hit, Use, [Lure point](#lure-points), and the map's [Zone](how-a-map-works.md#zones), [Sector](how-a-map-works.md#sectors) and Portal |
+| **Volumes** | Trigger, Hit, Use, [Lure point](#lure-points), [Marker](#markers), and the map's [Zone](how-a-map-works.md#zones), [Sector](how-a-map-works.md#sectors) and Portal |
 | **Models**, **Textures** | Everything from every map |
 | **My prefabs**, **My assets** | Your own |
 
@@ -175,13 +175,47 @@ Properties → Material shows every texture slot with a preview:
 Game models need **Make editable** before their textures can change. Dropping a texture from the
 asset browser onto an object gives it the same game-shaded material.
 
+### Sky
+
+A sky shows on any face you give it, in the game and in the viewport. Use it on a box round the
+whole map to have a sky all round, or on a window or a hole in a ceiling to see the sky through
+it. The sky stays far away, however close the face is, so it doesn't move as you walk.
+
+The **Sky** panel is in the sidebar's BOZ tab:
+
+- **Add a sky from a picture…** takes one skybox picture, as skybox packs ship them: a cross
+  (4 x 3 or 3 x 4), a strip of six faces, a 3 x 2 grid or a 2:1 panorama. The editor tells the
+  layout from the picture's shape and cuts out the six faces. Choose **Layout** in the file
+  window if it guesses wrong.
+- **Add a sky from six pictures…** takes six face pictures at once. Their names say which face
+  each is: `right`, `left`, `up`, `down`, `front` and `back` (or `px`, `nx`, `py`, `ny`, `pz`,
+  `nz`).
+- **Add Kino's sky** uses the clouds Kino der Toten shows through its windows.
+
+Each sky shows its six faces. If one looks wrong:
+
+- **Cut again…** cuts the picture again with another layout.
+- **Swap…** swaps two faces.
+- **Turn…** turns a face a quarter (an up or down face that doesn't line up).
+
+To put a sky in the map:
+
+- **Sky box** makes a box round the whole map that shows the sky, with nothing colliding with it.
+  Press it again when the map has grown, or to switch the box to another sky.
+- **On selection** gives the selected models the sky. In Edit Mode it gives it to the selected
+  faces only, for a window in a wall.
+
+Faces are square, and a power of two from 64 to 1024 pixels (the editor resizes them). Front is the
+way a player faces at a rotation of zero. Every sky you add goes into the build, so a script can
+switch to it ([boz.sky](scripting.md#bozsky)).
+
 ### Seeing what the game sees
 
 The viewport's switches are at the left of the tool settings bar (also in the sidebar's BOZ
 tab). They switch overlays:
 
 - **Markers**;
-- **Volumes**: your trigger, use, hit, sector, zone and portal volumes. Its arrow has a tick box
+- **Volumes**: your trigger, use, hit, sector, zone and portal volumes, lure points and markers. Its arrow has a tick box
   for each kind, and **Shipped level** adds the shipped level's own trigger and collision shapes;
 - **Links** between objects;
 - **Walkable** and **Collision**, which build the map and show where people can walk (blue, orange
@@ -195,6 +229,38 @@ wall or can't reach a room. Turn on **Show → Walkable**:
 - **No blue where you want people:** the floor isn't **Walk on it**.
 - **Blue through a wall:** the wall isn't **Blocks**.
 - **Nothing changed after an edit:** press **Refresh**.
+
+#### Painting the walkable area
+
+When a model's **Walking** setting isn't enough (lumpy rocks, a ramp made of steps, a ledge Recast
+leaves out), paint over the result. Pick **Walkable paint** in the toolbar, or open it in the
+sidebar's BOZ tab. It works on new maps only; maps that remix a shipped level keep their navmesh.
+
+- Drag to paint, hold **Ctrl** and drag to erase, **Esc** or right click cancels a stroke.
+- **[** and **]** change the size. **Ctrl+Z** undoes a whole stroke.
+
+| Brush | What it does |
+| --- | --- |
+| **Walkable** | Floor here, even on a steep slope, a ledge, close to a wall or on a **Blocks** model. It can't open a wall or a gap under 1.5 m of headroom. |
+| **Blocked** | Never floor here. |
+| **Smooth floor** | An invisible floor at the painted height that covers the lumps under it, up to **Bumps up to** (0.6 m); anything taller still blocks. **Smoothing** evens it out, **Flat** keeps the height the stroke started at. It can bridge holes. Bullets and grenades still hit the real models. |
+| **Ramp** | Drag from one end to the other: a straight walkable slope between the two heights. |
+| **Named area** | Keeps the floor and gives it a name from **Named areas**, which starts open or closed. Scripts open and close it with [`boz.walkable`](scripting.md#bozwalkable). |
+| **Erase** | Removes paint; Recast's own result comes back. |
+
+With **Show → Walkable** on, the tiles under the brush rebuild as you paint: blue is floor, orange
+is a door or a named area, and **pink** is floor the player spawns can't reach. **Problems** lists
+player and zombie spawns that are off the floor or cut off, and paint whose model moved away:
+**Re-drop paint** moves it onto the surface below, **Clear stale paint** removes it. After moving
+models the panel says **Models changed: Refresh to update**.
+
+Good to know:
+
+- Edges follow the paint within about 2 cm on straight lines and up to about 11 cm on diagonals
+  and curves.
+- A painted patch under about 0.64 m² on its own is dropped.
+- A tile (4.8 m square) holds up to 62 doors, blockers and named areas.
+- The paint is saved in the project's `source/walkable.json`.
 
 It needs the navmesh helper ([Installation](getting-started.md#the-navmesh-helper)). How it works
 inside is in [Map internals](map-internals.md#navigation-meshes).
@@ -218,6 +284,17 @@ boz.get("Bait"):start()
 
 Only walking zombies come (not hellhounds, monkeys or George), and they stop about 4.5 m away.
 See the [lure recipe](prefabs.md#a-lure) and [Lure events](events.md#object-events).
+
+### Markers
+
+A **Marker** is an empty point for scripts. Nothing shows or happens at it in the game; scripts
+read where it is and which way it faces (its arrows), to put something or someone there:
+
+```lua
+local spot = boz.get("Spot")
+spot:position()                  -- {x, y, z}
+boz.player():teleport(spot)      -- stands there, facing its way
+```
 
 ### Remixing a shipped map
 

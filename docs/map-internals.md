@@ -326,6 +326,28 @@ once (the worst case) reproduces 94% of the shipped walkable area, 96% of the re
 shipped floor, and 44 of the 48 window crossings and climbs are rebuilt (the other four tiles keep
 their shipped data).
 
+### New maps and painted floor
+
+A new map has no shipped navmesh to keep, so every tile is built by Recast from the map's models
+with the shipped settings (0.1 m cells, 0.15 m cell height, 4.8 m tiles, agent 1.5 m high, 0.4 m
+radius, 0.4 m climb, 50° slope).
+
+Paint from the editor ([Painting the walkable area](editor.md#painting-the-walkable-area)) is a
+sparse grid of 10 cm cells, each with a height, a kind (walkable, blocked, smooth floor) and
+optionally a named area, stored in `source/walkable.json`. The helper applies it inside Recast, per
+tile and including the tile's border so neighbours agree:
+
+1. Recast rasterises the models and runs its filters as usual.
+2. Smooth floor replaces the spans under it up to the bump limit with one at the painted height.
+3. Walkable marks the spans near the painted height as floor.
+4. Recast builds the compact heightfield and erodes it by the agent radius.
+5. Painted floor that erosion removed comes back, so painted edges stay where they were painted.
+6. Named areas and door volumes are tagged (flags `| 0x2`, the name hash), like doors.
+7. Blocked cells are removed last.
+
+A map without paint builds exactly as before. Area ids are per tile, so the limit is 62 doors,
+blockers and areas per tile. Named areas switch at run time with `NavMesh_SetTagOpen`, as doors do.
+
 ### Blocking objects: cutting instead of rebuilding
 
 An object set to **Block the walkable area** (a wall a script opens) does not change the
