@@ -23,7 +23,7 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="BOZ Redux: Black Ops Zombies Mobile on PC" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Weapons & assets","description":"The parts of a map that go beyond its level: the weapons players use, your own models, the game's effects and projectiles, and sounds. Each has its own…","url":"https://boz-redux.com/docs/weapons-and-assets.html","dateModified":"2026-11-26T23:44:52.119Z","inLanguage":"en","image":"https://boz-redux.com/assets/og-image.png","isPartOf":{"@type":"WebSite","@id":"https://boz-redux.com/#website","name":"BOZ Redux","url":"https://boz-redux.com/"},"publisher":{"@type":"Organization","name":"BOZ Redux","url":"https://boz-redux.com/"},"about":{"@type":"SoftwareApplication","name":"BOZ Redux SDK"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://boz-redux.com/docs/"},{"@type":"ListItem","position":2,"name":"Weapons & assets","item":"https://boz-redux.com/docs/weapons-and-assets.html"}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Weapons & assets","description":"The parts of a map that go beyond its level: the weapons players use, your own models, the game's effects and projectiles, and sounds. Each has its own…","url":"https://boz-redux.com/docs/weapons-and-assets.html","dateModified":"2026-12-13T02:41:50.425Z","inLanguage":"en","image":"https://boz-redux.com/assets/og-image.png","isPartOf":{"@type":"WebSite","@id":"https://boz-redux.com/#website","name":"BOZ Redux","url":"https://boz-redux.com/"},"publisher":{"@type":"Organization","name":"BOZ Redux","url":"https://boz-redux.com/"},"about":{"@type":"SoftwareApplication","name":"BOZ Redux SDK"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://boz-redux.com/docs/"},{"@type":"ListItem","position":2,"name":"Weapons & assets","item":"https://boz-redux.com/docs/weapons-and-assets.html"}]}]}</script>
     <link rel="preload" href="../assets/fonts/BarlowCondensed-Bold.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="../assets/fonts/Barlow-Regular.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="stylesheet" href="../styles.css" />
@@ -86,29 +86,30 @@
               <p class="docs-label">START HERE</p>
               <a href="index.html">Introduction</a>
               <a href="getting-started.html">Getting started</a>
+              <a href="blender-basics.html">Blender basics</a>
+              <a href="first-full-map.html">Your first full map</a>
               <a href="android.html">Playing on Android</a>
+              <a href="glossary.html">Glossary</a>
+              <a href="troubleshooting.html">Troubleshooting</a>
 
+              <p class="docs-label">BUILDING MAPS</p>
               <a href="how-a-map-works.html">How a map works</a>
-
-              <p class="docs-label">PREFABS</p>
-              <a href="prefabs.html">Prefabs</a>
-              <a href="game-prefabs.html">Game prefabs</a>
-              <a href="events.html">Events</a>
-              <a href="coop-scripting.html">Scripts in co-op</a>
-
-              <p class="docs-label">SCRIPTING</p>
-              <a href="scripting.html">Scripting reference</a>
-              <a href="script-mods.html">Script mods</a>
-
-              <p class="docs-label">THE EDITOR</p>
               <a href="editor.html">The editor</a>
+              <a href="game-prefabs.html">Game prefabs</a>
               <a href="weapons-and-assets.html" class="current" aria-current="page">Weapons &amp; assets</a>
 
+              <p class="docs-label">SCRIPTING</p>
+              <a href="prefabs.html">Prefabs</a>
+              <a href="events.html">Events</a>
+              <a href="scripting.html">Scripting reference</a>
+              <a href="coop-scripting.html">Scripts in co-op</a>
+              <a href="script-mods.html">Script mods</a>
+              <a href="testing.html">Testing your mod</a>
+
               <p class="docs-label">REFERENCE</p>
+              <a href="sdk-reference.html">SDK reference</a>
               <a href="console-reference.html">Console reference</a>
               <a href="game-events.html">Low-level events</a>
-              <a href="sdk-reference.html">SDK reference</a>
-              <a href="testing.html">Testing your mod</a>
 
               <p class="docs-label">UNDER THE HOOD</p>
               <a href="map-internals.html">Map internals</a>
@@ -117,7 +118,7 @@
             </div>
           </aside>
           <div class="doc-area">
-            <div class="breadcrumb">DOCUMENTATION / <span>THE EDITOR</span></div>
+            <div class="breadcrumb">DOCUMENTATION / <span>BUILDING MAPS</span></div>
             <article class="doc-content">
 <h1 id="weapons-models-effects-and-sounds">Weapons, models, effects and sounds</h1>
 <p>The parts of a map that go beyond its level: the weapons players use, your own models, the
@@ -154,17 +155,21 @@ with the weapon (<code>&quot;arms&quot;</code> in its file) and built into all i
 change, Loop or drag the Frame slider. Change them in the Animation tab (see
 <a href="#animations">Animations</a>); one you changed is marked &quot;(edited)&quot;.</p>
 </li>
-<li><p><strong>The list</strong> shows the project&#39;s weapons. A map made from a whole shipped level lists its guns;
-an Empty or Debug map starts with the Colt alone. The list is what wall buys and the mystery
+<li><p><strong>The list</strong> shows the project&#39;s weapons. A remix lists its shipped map&#39;s guns; a new map
+starts with the Colt alone. The list is what wall buys and the mystery
 box offer. Icons: a pencil for a changed weapon, a plus for a new one, an arrow for one from
 another map.</p>
 </li>
 <li><p><strong>Import from game</strong> adds a weapon: one of the map&#39;s own, or another map&#39;s (Call of the Dead&#39;s
 V-R11, Scavenger and Wunderwaffe DG-2, Ascension&#39;s matryoshka dolls and minigun, ...). An
 imported weapon brings its models, skins, skeleton, animations, animation state machines and
-projectile. Its sounds, effects and special behaviour belong to its own map and are not
-brought over: plain guns work, but a wonder weapon (V-R11, Wunderwaffe) crashes the game when
-it hits a zombie. Give a weapon special behaviour with a Lua script (<strong>Add script</strong>) instead.</p>
+projectile. Its sounds, effects and special behaviour belong to its own map and may not all
+come over, so try an imported wonder weapon in a match before you rely on it. Give a weapon
+special behaviour of your own with a Lua script (<strong>Add script</strong>).</p>
+</li>
+<li><p><strong>Import all</strong> adds every game weapon the list doesn&#39;t have yet, after asking: this map&#39;s first,
+then the other maps&#39;, each with its models and animations. When nothing is missing it says
+&quot;Every weapon is listed already&quot;.</p>
 </li>
 <li><p><strong>New weapon</strong> copies the selected weapon under a new name: same model and animations, your
 values.</p>
@@ -182,8 +187,13 @@ it to go back to the Colt. It applies to this map only: other maps keep the Colt
 <li><p><strong>Script</strong> (optional) adds a Lua script for special behaviour: see below.</p>
 </li>
 </ul>
-<p>Wall buys pick from the project&#39;s list (World tab → the wall buy&#39;s <strong>Choose…</strong>); a mystery box&#39;s
-<strong>Weapon pool</strong> (its settings → <strong>Edit…</strong>) picks which listed weapons it rolls.</p>
+<p>Wall buys pick from the project&#39;s list (World tab → the wall buy&#39;s <strong>Choose…</strong>). The mystery box
+rolls from one list for every box: Game tab → <strong>Mystery box</strong> → <strong>Weapons (every box)</strong> →
+<strong>Edit…</strong> (<a href="editor.html#mystery-box">Mystery box</a>). Until you pick, it&#39;s every listed weapon except
+the starting one.</p>
+<p>Some weapons can&#39;t be switched away from once they&#39;re in hand, because their animations never
+allow it (the Wunderwaffe DG-2, whose map treats it as a power-up). Tick <strong>Can always switch</strong> in
+its <strong>Properties</strong> and the switch key works with it like any gun.</p>
 <p>Any weapon can fire a projectile instead of bullets, whatever its fire mode (automatic, shotgun,
 single shot): in <strong>Properties</strong>, pick its <strong>Projectile</strong> (one of yours from the Effects tab, or one
 of the game&#39;s) and tick <strong>Fires its projectile</strong>. The projectile flies at the weapon&#39;s <strong>Launch
@@ -239,7 +249,7 @@ tab).</li>
 <p><strong>New clip</strong> (+) adds an animation the game doesn&#39;t have, such as a charge or an inspect. It
 starts as the idle pose; key it the same way. <strong>Remove clip</strong> (-) deletes one of yours. Scripts
 play a clip with <code>weapon:play(name)</code>, or play it instead of one of the game&#39;s with
-<code>boz.weapons.replace_animation</code> (<a href="scripting.html#bozweapons">boz.weapons</a>). A clip ends back at idle
+<code>boz.weapons.replace_animation</code> (<a href="scripting.html#weapons">boz.weapons</a>). A clip ends back at idle
 after its length.</p>
 <p>Animations are stored in the project (<code>source/weapons/anims/&lt;weapon&gt;/</code>: your keys to edit again,
 and the result at every frame with the IK worked out, which the build uses; extra clips are
@@ -284,17 +294,17 @@ return Heavy
 match; the Weapons tab changes a weapon for good. Any other script can follow weapons with the
 <code>weapon_*</code> <a href="events.html#weapons">game events</a>, and use <code>boz.weapons</code> to give, take and upgrade them.</p>
 <h3 id="weapon-project-files">Weapon project files</h3>
-<p>The weapon list is <code>source/weapons/index.json</code>; each changed, new or imported weapon has its own
-<code>source/weapons/&lt;name&gt;.json</code>:</p>
+<p>The weapon list is <code>source/weapons/index.json</code>, which also holds the starting weapon and the
+mystery box&#39;s list (<code>&quot;box&quot;</code>; left out until you pick one). Each changed, new or imported weapon
+has its own <code>source/weapons/&lt;name&gt;.json</code>:</p>
 <pre><code class="language-json">{&quot;name&quot;: &quot;mp40_heavy&quot;, &quot;base&quot;: &quot;mp40&quot;, &quot;level&quot;: &quot;&quot;, &quot;fields&quot;: {&quot;m_clipSize&quot;: 50,
  &quot;m_damage.m_headDamage&quot;: 900, &quot;Upgrade&quot;: &quot;Afterburner&quot;}, &quot;script&quot;: &quot;weapons/mp40_heavy.lua&quot;}
 </code></pre>
 <p><code>base</code> is the weapon it is made from (empty: itself), <code>level</code> the map it is imported from (empty:
-this map&#39;s own), <code>display</code> its <strong>In-game name</strong> (Properties). The game names weapons in its
-prompts from its own text: a wall buy asks for the string id <code>&lt;weapon&gt;_S_WEAPON</code>
-(CIngameStatePlaying::UpdatePoiPrompt hashes the weapon&#39;s name on with <code>_S_WEAPON</code>). A new
-weapon has no entry there, so the prompt shows &quot;&gt;&gt;Unknown Hash&lt;&lt;&quot; until you give it an in-game
-name; the map adds that text (<code>boz.text</code>) when the level starts. Empty keeps the game&#39;s own name.
+this map&#39;s own), <code>display</code> its <strong>In-game name</strong> (Properties). A new weapon has no name in the
+game&#39;s own text, so a wall buy&#39;s prompt shows &quot;&gt;&gt;Unknown Hash&lt;&lt;&quot; until you give it an in-game
+name; the map adds that text (<code>boz.text</code>, as <code>&lt;weapon&gt;_S_WEAPON</code>) when the level starts. Empty
+keeps the game&#39;s own name.
 <code>sounds</code> maps sound fields to the weapon&#39;s own sounds (<code>{&quot;reloadSoundSequence&quot;: &quot;my_reload&quot;}</code>,
 the Audio tab&#39;s saved sounds): the build gives the field a sound of the weapon&#39;s own and points
 the field at it (<a href="#a-weapons-own-sounds">Sounds</a>).</p>
@@ -347,14 +357,14 @@ the <code>likely</code> confidence level of the <a href="contributing.html#conve
 <td>Fires only when aiming</td>
 <td><code>requiresADS</code></td>
 <td></td>
-<td>False</td>
+<td>off</td>
 <td>The trigger does nothing unless the player aims down sights.</td>
 </tr>
 <tr>
 <td>Aim assist</td>
 <td><code>autoAim</code></td>
 <td></td>
-<td>True</td>
+<td>on</td>
 <td>The crosshair is pulled toward zombies. <em>Likely (from the shipped weapons).</em></td>
 </tr>
 <tr>
@@ -401,28 +411,28 @@ the <code>likely</code> confidence level of the <a href="contributing.html#conve
 <td>Reloads one at a time</td>
 <td><code>loopedReload</code></td>
 <td></td>
-<td>False</td>
+<td>off</td>
 <td>Rounds go in one by one and the reload can be cut short (pump shotguns).</td>
 </tr>
 <tr>
 <td>Two shells per step</td>
 <td><code>doubleShellReload</code></td>
 <td></td>
-<td>False</td>
+<td>off</td>
 <td>A looped reload loads two shells each step. <em>Likely (from the shipped weapons).</em></td>
 </tr>
 <tr>
 <td>Taped magazines</td>
 <td><code>flipClipReload</code></td>
 <td></td>
-<td>False</td>
+<td>off</td>
 <td>Every other reload uses the second (flipped) magazine animation.</td>
 </tr>
 <tr>
 <td>Ammo pickup when empty</td>
 <td><code>lightningBoltPickup</code></td>
 <td></td>
-<td>False</td>
+<td>off</td>
 <td>When the weapon runs dry the pickup manager is told (shipped weapons leave it off). <em>Likely (from the shipped weapons).</em></td>
 </tr>
 </tbody></table></div>
@@ -504,7 +514,7 @@ the <code>likely</code> confidence level of the <a href="contributing.html#conve
 <td>Fire rounds</td>
 <td><code>incendiaryRounds</code></td>
 <td></td>
-<td>False</td>
+<td>off</td>
 <td>Hits set zombies on fire (Hades, the upgraded Olympia). <em>Likely (from the shipped weapons).</em></td>
 </tr>
 <tr>
@@ -597,14 +607,14 @@ the <code>likely</code> confidence level of the <a href="contributing.html#conve
 <td><code>m_projectileName</code></td>
 <td></td>
 <td>0</td>
-<td>What a launcher or grenade throws: one of yours from the Effects tab, or the game&#39;s.</td>
+<td>What a launcher (fire mode Launcher) or grenade throws: one of your projectiles (Effects tab) or the game&#39;s (any map&#39;s: the build brings it).</td>
 </tr>
 <tr>
 <td>Fires its projectile</td>
 <td><code>boz_fires_projectile</code></td>
 <td></td>
 <td>off</td>
-<td>Every shot launches the projectile instead of bullets, whatever the fire mode. Set by BOZ Redux, not the game.</td>
+<td>Every shot launches the projectile below instead of bullets, whatever the fire mode (automatic, shotgun, single shot). Set by BOZ Redux, not the game.</td>
 </tr>
 <tr>
 <td>Launch force</td>
@@ -636,22 +646,41 @@ the <code>likely</code> confidence level of the <a href="contributing.html#conve
 <td>Pack-a-Punch sound</td>
 <td><code>m_playPAPSound</code></td>
 <td></td>
-<td>False</td>
+<td>off</td>
 <td>Plays the upgraded-weapon sound when fired. <em>Likely (from the shipped weapons).</em></td>
 </tr>
 <tr>
 <td>Once per game</td>
 <td><code>isUnique</code></td>
 <td></td>
-<td>False</td>
+<td>off</td>
 <td>The mystery box gives it only once (Thundergun). <em>Likely (from the shipped weapons).</em></td>
 </tr>
 <tr>
 <td>Weak weapon</td>
 <td><code>crappyWeapon</code></td>
 <td></td>
-<td>False</td>
+<td>off</td>
 <td>Marked as a poor weapon (set on the CZ75 only). <em>Likely (from the shipped weapons).</em></td>
+</tr>
+</tbody></table></div>
+<h4 id="switching-fields">Switching fields</h4>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Key</th>
+<th>Unit</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Can always switch</td>
+<td><code>boz_always_switch</code></td>
+<td></td>
+<td>off</td>
+<td>The switch key swaps to the other gun even while this one is in hand. For weapons whose animations never allow switching (the Wunderwaffe: in the original a power-up weapon). Set by BOZ Redux, not the game.</td>
 </tr>
 </tbody></table></div>
 <h4 id="hud-fields">HUD fields</h4>
@@ -923,6 +952,8 @@ spot on a floor with two walls marked every 50 cm, so you can judge its size. Th
 has its controls: play and pause, restart, <strong>Speed</strong>, loop, <strong>moving</strong> (the effect circles, to see
 trails) and <strong>in the map</strong> (play it at the 3D cursor in your map instead of the room). The preview
 updates as you change values.</p>
+<p>The game&#39;s list also has each map&#39;s own short-lived pieces, such as the lightning a hellhound
+arrives in. They&#39;re made of models, not particles, and they preview too.</p>
 <h3 id="projectiles">Projectiles</h3>
 <p>A projectile of your own starts <strong>blank</strong>: it flies and does nothing else until you give it
 pieces or a script.</p>
@@ -1286,8 +1317,8 @@ source/sounds/slots.json         {&quot;&lt;group path&gt;#0x&lt;sound hash&gt;&
 
             </article>
             <div class="doc-pagination" role="navigation" aria-label="Previous and next page">
-              <a class="doc-prev" href="editor.html"><small>PREVIOUS</small><span>← The editor</span></a>
-              <a class="doc-next" href="console-reference.html"><small>NEXT</small><span>Console reference →</span></a>
+              <a class="doc-prev" href="game-prefabs.html"><small>PREVIOUS</small><span>← Game prefabs</span></a>
+              <a class="doc-next" href="prefabs.html"><small>NEXT</small><span>Prefabs →</span></a>
             </div>
             <div class="doc-discord">
               <p><strong>Stuck, or want to show your work?</strong> Modders hang out on the Discord.</p>

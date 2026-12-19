@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Scripting reference | BOZ Redux Docs</title>
-    <meta name="description" content="The functions you will use most, by topic. Prefabs shows how they fit together. This page is the lookup." />
+    <meta name="description" content="Every function of the standard library (boz), by topic. This page is the lookup: to learn how the pieces fit together, start with Prefabs, and for the…" />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://boz-redux.com/docs/scripting.html" />
     <meta name="theme-color" content="#0d0e10" />
@@ -16,14 +16,14 @@
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="BOZ Redux" />
     <meta property="og:title" content="Scripting reference | BOZ Redux Docs" />
-    <meta property="og:description" content="The functions you will use most, by topic. Prefabs shows how they fit together. This page is the lookup." />
+    <meta property="og:description" content="Every function of the standard library (boz), by topic. This page is the lookup: to learn how the pieces fit together, start with Prefabs, and for the…" />
     <meta property="og:url" content="https://boz-redux.com/docs/scripting.html" />
     <meta property="og:image" content="https://boz-redux.com/assets/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="BOZ Redux: Black Ops Zombies Mobile on PC" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Scripting reference","description":"The functions you will use most, by topic. Prefabs shows how they fit together. This page is the lookup.","url":"https://boz-redux.com/docs/scripting.html","dateModified":"2026-11-28T21:06:00.816Z","inLanguage":"en","image":"https://boz-redux.com/assets/og-image.png","isPartOf":{"@type":"WebSite","@id":"https://boz-redux.com/#website","name":"BOZ Redux","url":"https://boz-redux.com/"},"publisher":{"@type":"Organization","name":"BOZ Redux","url":"https://boz-redux.com/"},"about":{"@type":"SoftwareApplication","name":"BOZ Redux SDK"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://boz-redux.com/docs/"},{"@type":"ListItem","position":2,"name":"Scripting reference","item":"https://boz-redux.com/docs/scripting.html"}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Scripting reference","description":"Every function of the standard library (boz), by topic. This page is the lookup: to learn how the pieces fit together, start with Prefabs, and for the…","url":"https://boz-redux.com/docs/scripting.html","dateModified":"2026-12-13T02:30:01.723Z","inLanguage":"en","image":"https://boz-redux.com/assets/og-image.png","isPartOf":{"@type":"WebSite","@id":"https://boz-redux.com/#website","name":"BOZ Redux","url":"https://boz-redux.com/"},"publisher":{"@type":"Organization","name":"BOZ Redux","url":"https://boz-redux.com/"},"about":{"@type":"SoftwareApplication","name":"BOZ Redux SDK"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://boz-redux.com/docs/"},{"@type":"ListItem","position":2,"name":"Scripting reference","item":"https://boz-redux.com/docs/scripting.html"}]}]}</script>
     <link rel="preload" href="../assets/fonts/BarlowCondensed-Bold.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="../assets/fonts/Barlow-Regular.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="stylesheet" href="../styles.css" />
@@ -86,29 +86,30 @@
               <p class="docs-label">START HERE</p>
               <a href="index.html">Introduction</a>
               <a href="getting-started.html">Getting started</a>
+              <a href="blender-basics.html">Blender basics</a>
+              <a href="first-full-map.html">Your first full map</a>
               <a href="android.html">Playing on Android</a>
+              <a href="glossary.html">Glossary</a>
+              <a href="troubleshooting.html">Troubleshooting</a>
 
+              <p class="docs-label">BUILDING MAPS</p>
               <a href="how-a-map-works.html">How a map works</a>
-
-              <p class="docs-label">PREFABS</p>
-              <a href="prefabs.html">Prefabs</a>
-              <a href="game-prefabs.html">Game prefabs</a>
-              <a href="events.html">Events</a>
-              <a href="coop-scripting.html">Scripts in co-op</a>
-
-              <p class="docs-label">SCRIPTING</p>
-              <a href="scripting.html" class="current" aria-current="page">Scripting reference</a>
-              <a href="script-mods.html">Script mods</a>
-
-              <p class="docs-label">THE EDITOR</p>
               <a href="editor.html">The editor</a>
+              <a href="game-prefabs.html">Game prefabs</a>
               <a href="weapons-and-assets.html">Weapons &amp; assets</a>
 
+              <p class="docs-label">SCRIPTING</p>
+              <a href="prefabs.html">Prefabs</a>
+              <a href="events.html">Events</a>
+              <a href="scripting.html" class="current" aria-current="page">Scripting reference</a>
+              <a href="coop-scripting.html">Scripts in co-op</a>
+              <a href="script-mods.html">Script mods</a>
+              <a href="testing.html">Testing your mod</a>
+
               <p class="docs-label">REFERENCE</p>
+              <a href="sdk-reference.html">SDK reference</a>
               <a href="console-reference.html">Console reference</a>
               <a href="game-events.html">Low-level events</a>
-              <a href="sdk-reference.html">SDK reference</a>
-              <a href="testing.html">Testing your mod</a>
 
               <p class="docs-label">UNDER THE HOOD</p>
               <a href="map-internals.html">Map internals</a>
@@ -120,10 +121,16 @@
             <div class="breadcrumb">DOCUMENTATION / <span>SCRIPTING</span></div>
             <article class="doc-content">
 <h1 id="scripting-reference">Scripting reference</h1>
-<p>The functions you will use most, by topic. <a href="prefabs.html">Prefabs</a> shows how they fit together.
-This page is the lookup.</p>
+<p>Every function of the standard library (<code>boz</code>), by topic. This page is the lookup: to learn how
+the pieces fit together, start with <a href="prefabs.html">Prefabs</a>, and for the words used here, see the
+<a href="glossary.html">Glossary</a>.</p>
 <p>In an object script <code>boz</code> is already there. In <code>main.lua</code> and other files, start with:</p>
 <pre><code class="language-lua">local boz = require(&quot;boz&quot;)
+</code></pre>
+<p>Positions are tables <code>{x = 0, y = 100, z = 0}</code> in centimetres, with y up. A function that &quot;returns
+false and why&quot; gives a second value, a short text saying what went wrong:</p>
+<pre><code class="language-lua">local ok, why = boz.pickups.spawn(&quot;max_ammo&quot;, spot)
+if not ok then log(why) end
 </code></pre>
 <h2 id="the-basics">The basics</h2>
 <div class="table-scroll" tabindex="0"><table>
@@ -155,7 +162,7 @@ This page is the lookup.</p>
 </tr>
 <tr>
 <td><code>boz.on(name, fn)</code></td>
-<td>Calls <code>fn(data, name)</code> on a game event or a <code>boz.send</code></td>
+<td>Calls <code>fn(data, name)</code> on a game event or a <code>boz.send</code> (<a href="events.html">Events</a>)</td>
 </tr>
 <tr>
 <td><code>boz.send(name, data)</code></td>
@@ -173,14 +180,26 @@ This page is the lookup.</p>
 <td><code>boz.saved</code></td>
 <td>A table all scripts share, kept in saved games</td>
 </tr>
+<tr>
+<td><code>boz.end_match(options)</code></td>
+<td>Ends the match with the game&#39;s game over and results. <code>{win = true}</code>: scripts hear <code>match_ended</code> with <code>win = true</code> (the game has no win screen of its own).</td>
+</tr>
+<tr>
+<td><code>boz.VERSION</code></td>
+<td>The standard library&#39;s version, like <code>&quot;0.4.0&quot;</code></td>
+</tr>
 </tbody></table></div>
 <pre><code class="language-lua">for _, perk in ipairs(boz.all(boz.Perk)) do
     perk.settings.cost = 500
 end
+
+local timer = boz.every(10, function()
+    boz.player():give_points(10)
+end)
+boz.after(60, function() timer:cancel() end)    -- stop after a minute
 </code></pre>
-<p>Positions are tables <code>{x = 0, y = 100, z = 0}</code> in centimetres, with y up.</p>
 <h2 id="objects">Objects</h2>
-<p>Anything from <code>boz.get</code>, and <code>self</code> in a script. The full list, with examples, is
+<p>Anything from <code>boz.get</code>, and <code>self</code> in a script. The ideas, with examples, are in
 <a href="prefabs.html#what-every-object-has">What every object has</a>.</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
@@ -199,31 +218,35 @@ end
 </tr>
 <tr>
 <td><code>part_name()</code>, <code>parent()</code>, <code>part(name)</code>, <code>parts()</code></td>
-<td>Prefabs and their parts</td>
+<td>Prefabs and their parts. <code>parts()</code> is a list of <code>{name =, object =}</code>.</td>
 </tr>
 <tr>
-<td><code>position()</code>, <code>rotation()</code>, <code>near(target, cm)</code>, <code>exists()</code></td>
-<td>Where it is</td>
+<td><code>position()</code>, <code>rotation()</code></td>
+<td>Where it is, and its rotation (a quaternion <code>{x, y, z, w}</code>); nil when it isn&#39;t in the level</td>
+</tr>
+<tr>
+<td><code>near(target, cm)</code>, <code>exists()</code></td>
+<td>Whether it&#39;s within <code>cm</code> of a position or object; whether it&#39;s in the running level</td>
 </tr>
 <tr>
 <td><code>visible()</code>, <code>show()</code>, <code>hide()</code>, <code>set_visible(on)</code></td>
-<td>Visible</td>
+<td>Visible. Hidden, it stops nothing and blocks nothing.</td>
 </tr>
 <tr>
 <td><code>blocks_walking()</code>, <code>set_blocks_walking(on)</code></td>
-<td>Walking</td>
+<td>Walking (the model needs <strong>Walking: Blocks</strong>)</td>
 </tr>
 <tr>
 <td><code>stops_bullets()</code>, <code>set_stops_bullets(on)</code></td>
-<td>Stops bullets</td>
+<td>Stops bullets. A trap&#39;s own parts always do (<a href="game-prefabs.html#trap">Trap</a>).</td>
 </tr>
 <tr>
 <td><code>links(name)</code>, <code>linked_from(name)</code></td>
-<td>Links</td>
+<td>The objects it links to by a link&#39;s name, and the ones that link to it</td>
 </tr>
 <tr>
 <td><code>on(event, fn)</code>, <code>send(name, data)</code></td>
-<td>Events</td>
+<td>Calls <code>fn(object, ...)</code> when an event happens to it; sends an event to every script</td>
 </tr>
 <tr>
 <td><code>move_to(place, options)</code>, <code>move_by(offset, options)</code></td>
@@ -231,19 +254,52 @@ end
 </tr>
 <tr>
 <td><code>turn_to(degrees, options)</code>, <code>turn_by(degrees, options)</code></td>
-<td>Turns it about the vertical axis</td>
+<td>Turns it about the vertical axis (positive turns left, seen from above)</td>
 </tr>
 <tr>
-<td><code>set_position(position)</code>, <code>set_rotation(degrees)</code>, <code>moving()</code>, <code>stop()</code></td>
-<td>Puts it somewhere at once; whether it glides; stops a glide</td>
+<td><code>set_position(position)</code>, <code>set_rotation(degrees)</code></td>
+<td>Puts it somewhere, or turns it, at once</td>
 </tr>
 <tr>
-<td><code>play_animation(state)</code>, <code>bone_position(bone)</code></td>
-<td>An animated object: plays one of its animation states; where a bone is</td>
+<td><code>moving()</code>, <code>stop()</code></td>
+<td>Whether it&#39;s gliding; stops a glide where it is</td>
+</tr>
+<tr>
+<td><code>play_animation(state, blend)</code>, <code>bone_position(bone)</code></td>
+<td>An animated object: plays one of its animation states (<code>blend</code>: seconds of cross-fade); where one of its bones is</td>
 </tr>
 </tbody></table></div>
-<p>Volumes add <code>type()</code>, <code>set_off_by()</code>, <code>once()</code>, <code>used()</code>, <code>prompt()</code>, <code>set_prompt(text)</code>, <code>cost()</code> and
-<code>set_cost(points)</code>. Each game prefab&#39;s own methods are on <a href="game-prefabs.html">Game prefabs</a>.</p>
+<h3 id="volumes">Volumes</h3>
+<p>A volume (<code>boz.get(&quot;Button.Use&quot;)</code>, say) has everything above, and:</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>type()</code></td>
+<td><code>&quot;trigger&quot;</code>, <code>&quot;hit&quot;</code> or <code>&quot;use&quot;</code></td>
+</tr>
+<tr>
+<td><code>set_off_by()</code></td>
+<td>Who sets it off: <code>&quot;players&quot;</code>, <code>&quot;zombies&quot;</code> or <code>&quot;anyone&quot;</code></td>
+</tr>
+<tr>
+<td><code>once()</code>, <code>used()</code></td>
+<td>Whether it works one time only; whether it has fired</td>
+</tr>
+<tr>
+<td><code>prompt()</code>, <code>set_prompt(text)</code></td>
+<td>A Use volume&#39;s text. Players see a new one the next time they reach it.</td>
+</tr>
+<tr>
+<td><code>cost()</code>, <code>set_cost(points)</code></td>
+<td>A Use volume&#39;s price</td>
+</tr>
+</tbody></table></div>
+<p>Each game prefab&#39;s own methods are on <a href="game-prefabs.html">Game prefabs</a>.</p>
 <h2 id="players">Players</h2>
 <p>Get one with <code>boz.player()</code>, or from a hook&#39;s <code>player</code> argument.</p>
 <div class="table-scroll" tabindex="0"><table>
@@ -254,20 +310,16 @@ end
 </tr>
 </thead>
 <tbody><tr>
-<td><code>points()</code></td>
-<td>Points the player has</td>
-</tr>
-<tr>
-<td><code>give_points(n)</code></td>
-<td>Gives points; a negative number takes them</td>
+<td><code>points()</code>, <code>give_points(n)</code></td>
+<td>Points the player has; gives points (a negative number takes them)</td>
 </tr>
 <tr>
 <td><code>spend(n)</code></td>
 <td>Takes points if the player has enough; returns true when paid</td>
 </tr>
 <tr>
-<td><code>health()</code>, <code>set_health(n)</code></td>
-<td>Health</td>
+<td><code>health()</code>, <code>set_health(n, raise_max)</code></td>
+<td>Health and the most they can have; sets it (<code>raise_max</code>: raise the most too)</td>
 </tr>
 <tr>
 <td><code>set_god(on)</code>, <code>god()</code></td>
@@ -275,35 +327,35 @@ end
 </tr>
 <tr>
 <td><code>give_perk(name)</code>, <code>take_perk(name)</code>, <code>has_perk(name)</code>, <code>perks()</code></td>
-<td>Perks</td>
+<td>Perks, by name. <code>perks()</code> is <code>{[&quot;Juggernog&quot;] = true, ...}</code>.</td>
 </tr>
 <tr>
 <td><code>give_weapon(name)</code>, <code>take_weapon(name)</code>, <code>weapon()</code></td>
-<td>Weapons. The new weapon goes in hand.</td>
+<td>Weapons. The new weapon goes in hand. <code>weapon()</code> is the one in hand (<a href="#weapons">Weapons</a>).</td>
 </tr>
 <tr>
 <td><code>position()</code></td>
-<td>Where the player is (eye height)</td>
+<td>Where the player is: the camera, about 136 cm above their feet</td>
 </tr>
 <tr>
 <td><code>teleport(place, options)</code></td>
-<td>Moves the player. On an object they stand on it, facing its way (a prefab of yours: where it is placed); a position is eye height, like <code>position()</code>. Options: <code>via</code> (an object to stop over at first, held still with their view fixed, as in the game&#39;s wormhole), <code>seconds</code> (the stop-over, 2: the game&#39;s wormhole time), <code>effect</code> (the teleport flash, true), <code>keep_view</code> (true: they keep facing their own way), <code>done(player)</code> (runs on arrival).</td>
+<td>Moves the player (<a href="#moving-players">below</a>)</td>
 </tr>
 <tr>
 <td><code>fall(options)</code></td>
-<td>Lets them drop off a ledge they walk into, with gravity, onto the floor below; they keep their view and walk on from there. Call it from a Trigger volume at the edge for a one-way drop. Options: <code>speed</code> (forward, cm/s, 250), <code>gravity</code> (cm/s², 981), <code>radius</code> (how close to a wall they go, cm, 40), <code>depth</code> (the deepest drop, cm, 1500), <code>done(player, landed)</code>. False when they stand still or nothing is below.</td>
+<td>Lets them drop off a ledge with gravity (<a href="#moving-players">below</a>)</td>
 </tr>
 <tr>
 <td><code>land()</code></td>
 <td>Puts them on the floor under them, after you moved them to a position</td>
 </tr>
 <tr>
-<td><code>floor_below(position)</code></td>
-<td>The height (cm) of the walkable floor under a point, or nil</td>
+<td><code>floor_below(position, depth, reach)</code></td>
+<td>The height (cm) of the highest walkable floor under a point, within <code>depth</code> (1000) and <code>reach</code> (10 cm to the side), or nil</td>
 </tr>
 <tr>
 <td><code>zone()</code>, <code>sector()</code></td>
-<td>The <a href="#zones-and-sectors">zone and sector</a> the player is in, or nil</td>
+<td>The <a href="#zones-and-sectors">zone and sector</a> they&#39;re in, or nil</td>
 </tr>
 <tr>
 <td><code>movement()</code>, <code>set_movement(on, look)</code></td>
@@ -311,15 +363,15 @@ end
 </tr>
 <tr>
 <td><code>downed()</code>, <code>kill()</code></td>
-<td>Down in last stand, or killed</td>
+<td>Down in last stand; kills them</td>
 </tr>
 <tr>
 <td><code>stance()</code>, <code>set_stance(name)</code></td>
-<td><code>&quot;standing&quot;</code>, <code>&quot;crouching&quot;</code>, <code>&quot;prone&quot;</code>, <code>&quot;downed&quot;</code></td>
+<td><code>&quot;standing&quot;</code>, <code>&quot;crouching&quot;</code>, <code>&quot;prone&quot;</code> or <code>&quot;downed&quot;</code></td>
 </tr>
 <tr>
 <td><code>speed(name)</code>, <code>set_speed(name, value)</code></td>
-<td>A movement speed, like <code>&quot;SprintSpeed&quot;</code></td>
+<td>A movement speed: <code>&quot;WalkSpeed&quot;</code>, <code>&quot;SprintSpeed&quot;</code>, <code>&quot;CrouchSpeed&quot;</code>, <code>&quot;ProneSpeed&quot;</code>, <code>&quot;AimWalkSpeed&quot;</code>, <code>&quot;LastStandSpeed&quot;</code>, and the <code>Perked...</code> ones (with Stamin-Up)</td>
 </tr>
 <tr>
 <td><code>stat(name)</code>, <code>add_stat(name, n)</code></td>
@@ -327,24 +379,60 @@ end
 </tr>
 <tr>
 <td><code>message(text, seconds)</code></td>
-<td>A line of text on the screen</td>
+<td>A line of text on the screen (3 seconds unless you say)</td>
 </tr>
 <tr>
 <td><code>is_local()</code></td>
 <td>True for you, false for another player in co-op</td>
 </tr>
 </tbody></table></div>
+<p>Perk names: <code>Deadshot</code>, <code>Double Tap</code>, <code>Juggernog</code>, <code>Stamin-Up</code>, <code>PHD Flopper</code>, <code>Quick Revive</code>,
+<code>Speed Cola</code>.</p>
 <pre><code class="language-lua">local player = boz.player()
 if player:spend(1000) then
     player:give_perk(&quot;Juggernog&quot;)
     player:set_speed(&quot;SprintSpeed&quot;, 1.5)
 end
 </code></pre>
-<p>A one-way drop: a Trigger volume called <code>Ledge</code> along the edge.</p>
-<pre><code class="language-lua">boz.get(&quot;Ledge&quot;):on(&quot;enter&quot;, function(ledge, player)
-    player:fall()
-end)
+<h3 id="moving-players">Moving players</h3>
+<p><code>teleport(place, options)</code> moves a player to an object (they stand on it, facing its way) or to a
+position (eye height, like <code>position()</code>). Options:</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>via</code></td>
+<td>An object to stop over at first. They&#39;re held still, view and all, as in the game&#39;s wormhole.</td>
+</tr>
+<tr>
+<td><code>seconds</code></td>
+<td>How long the stop-over lasts (2, the game&#39;s wormhole time)</td>
+</tr>
+<tr>
+<td><code>effect</code></td>
+<td>The teleport flash (on unless you say <code>false</code>)</td>
+</tr>
+<tr>
+<td><code>keep_view</code></td>
+<td><code>true</code>: they keep facing their own way</td>
+</tr>
+<tr>
+<td><code>done(player)</code></td>
+<td>Runs when they arrive</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-lua">boz.player():teleport(boz.get(&quot;Roof&quot;), {via = boz.get(&quot;Wormhole&quot;), seconds = 4})
 </code></pre>
+<p><code>fall(options)</code> lets a player who walks off a ledge drop with gravity onto the floor below; they
+keep their view and walk on from there. False when they stand still or nothing is below. Options:
+<code>speed</code> (forward, cm/s, 250), <code>gravity</code> (cm/s², 981), <code>radius</code> (how close to a wall they go, cm,
+40), <code>depth</code> (the deepest drop, cm, 1500), <code>done(player, landed)</code>. For a one-way drop to a lower
+floor, a <a href="game-prefabs.html#dropdown">Dropdown</a> is easier: it needs no script, and zombies can
+follow.</p>
 <h2 id="zombies">Zombies</h2>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
@@ -355,15 +443,15 @@ end)
 </thead>
 <tbody><tr>
 <td><code>boz.zombies(kind)</code></td>
-<td>The zombies alive. <code>kind</code> is <code>&quot;zombie&quot;</code>, <code>&quot;dog&quot;</code>, <code>&quot;monkey&quot;</code> or <code>&quot;all&quot;</code>.</td>
+<td>The zombies alive. <code>kind</code> is <code>&quot;zombie&quot;</code>, <code>&quot;dog&quot;</code>, <code>&quot;monkey&quot;</code>, <code>&quot;george&quot;</code> or <code>&quot;all&quot;</code>.</td>
 </tr>
 <tr>
 <td><code>boz.spawn_zombie(spec, position, options)</code></td>
-<td>Spawns one. <code>spec</code> is <code>&quot;zombie&quot;</code>, <code>&quot;zombie_dog&quot;</code>, ... Options: <code>health</code>, <code>speed</code>.</td>
+<td>Spawns one the way rounds do. <code>spec</code> is <code>&quot;zombie&quot;</code>, <code>&quot;zombie_dog&quot;</code>, ... Options: <code>health</code>, <code>speed</code>.</td>
 </tr>
 <tr>
 <td><code>boz.lure(place, options)</code></td>
-<td>Pulls zombies to a position or an object, like a monkey bomb. Options: <code>seconds</code> (0: until <code>stop()</code>), <code>zombies</code> (0: all, else the nearest that many), <code>radius</code> (cm), <code>arrive</code> (<code>&quot;wait&quot;</code> or <code>&quot;attack&quot;</code>). Returns the lure: <code>stop()</code>, <code>running()</code>, <code>zombies()</code>.</td>
+<td>Pulls zombies to a position or an object, like a monkey bomb (<a href="#lures">Lures</a>)</td>
 </tr>
 </tbody></table></div>
 <p>A zombie that just died stays in the list for a moment, with 0 health.</p>
@@ -377,11 +465,11 @@ end)
 </thead>
 <tbody><tr>
 <td><code>kind()</code>, <code>alive()</code></td>
-<td>What it is, and whether it is still in the match</td>
+<td><code>&quot;zombie&quot;</code>, <code>&quot;dog&quot;</code>, <code>&quot;monkey&quot;</code> or <code>&quot;george&quot;</code>; whether it&#39;s still in the match</td>
 </tr>
 <tr>
 <td><code>position()</code>, <code>teleport(position)</code></td>
-<td>Where it is</td>
+<td>Where it is; moves it (it walks on from there)</td>
 </tr>
 <tr>
 <td><code>health()</code>, <code>max_health()</code>, <code>set_health(n)</code></td>
@@ -396,8 +484,28 @@ end)
 <td><code>&quot;walk&quot;</code>, <code>&quot;walk_fast&quot;</code>, <code>&quot;run&quot;</code> or <code>&quot;sprint&quot;</code></td>
 </tr>
 <tr>
-<td><code>freeze()</code>, <code>burn()</code>, <code>explode()</code>, <code>lightning()</code>, <code>gersch()</code>, <code>shockwave()</code></td>
-<td>The game&#39;s weapon effects</td>
+<td><code>freeze()</code>, <code>shatter()</code></td>
+<td>Encases it in ice (it dies when the ice breaks); breaks a frozen one</td>
+</tr>
+<tr>
+<td><code>burn()</code>, <code>explode()</code>, <code>lightning()</code>, <code>gersch()</code>, <code>shockwave()</code></td>
+<td>The game&#39;s weapon effects: fire (looks only), blown apart, chain lightning, black hole, Thundergun</td>
+</tr>
+<tr>
+<td><code>frozen()</code>, <code>burning()</code>, <code>crawler()</code>, <code>human()</code></td>
+<td>True while frozen; while on fire; for a crawler (legs gone); once turned human</td>
+</tr>
+<tr>
+<td><code>dying()</code>, <code>state()</code></td>
+<td>True once it&#39;s dying; its AI state number (2 chasing, 13 frozen, 15 dying, 21 dead)</td>
+</tr>
+<tr>
+<td><code>get(field)</code>, <code>set(field, value)</code></td>
+<td>A field of its AI by its game name (<a href="#advanced">Advanced</a>)</td>
+</tr>
+<tr>
+<td><code>component(class)</code>, <code>send(event, ...)</code></td>
+<td>One of its components, by class; sends it a <a href="game-events.html">low-level event</a></td>
 </tr>
 </tbody></table></div>
 <pre><code class="language-lua">boz.on(&quot;round_started&quot;, function(data)
@@ -410,6 +518,61 @@ for _, zombie in ipairs(boz.zombies(&quot;dog&quot;)) do
     zombie:freeze()
 end
 </code></pre>
+<h3 id="lures">Lures</h3>
+<p><code>boz.lure(place, options)</code> pulls zombies to a position or an object (followed as it moves), the
+way a monkey bomb does. A <a href="editor.html#lure-points">Lure point</a> placed in the editor is the same
+thing with its options set there: <code>boz.get(&quot;Bait&quot;)</code>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>seconds</code></td>
+<td>How long it pulls (0: until <code>stop()</code>)</td>
+</tr>
+<tr>
+<td><code>zombies</code></td>
+<td>How many, the nearest first (0: all)</td>
+</tr>
+<tr>
+<td><code>radius</code></td>
+<td>Only zombies this close come (cm; 0: any distance)</td>
+</tr>
+<tr>
+<td><code>arrive</code></td>
+<td><code>&quot;wait&quot;</code> (gather and wait) or <code>&quot;attack&quot;</code> (swing at it)</td>
+</tr>
+</tbody></table></div>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>start(options)</code></td>
+<td>Starts it (a Lure point; missing options are its settings). Returns the lure, or nil and why.</td>
+</tr>
+<tr>
+<td><code>stop()</code>, <code>running()</code></td>
+<td>Stops it, and its zombies go back to the players; whether it runs</td>
+</tr>
+<tr>
+<td><code>zombies()</code></td>
+<td>The zombies it holds now</td>
+</tr>
+<tr>
+<td><code>set_enabled(on)</code>, <code>enabled()</code></td>
+<td>Off: <code>start()</code> does nothing and a running lure stops</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-lua">local lure = boz.lure(boz.get(&quot;Radio&quot;), {seconds = 10, zombies = 8})
+</code></pre>
+<p>Only walking zombies come (not hellhounds, monkeys or George), and they stop about 4.5 m away.</p>
 <h2 id="rounds">Rounds</h2>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
@@ -420,19 +583,27 @@ end
 </thead>
 <tbody><tr>
 <td><code>boz.round()</code></td>
-<td>The round number</td>
+<td>The round number (0 before the first)</td>
 </tr>
 <tr>
 <td><code>boz.start_round(n)</code></td>
-<td>Goes to a round</td>
+<td>Makes the next round that starts be round <code>n</code></td>
+</tr>
+<tr>
+<td><code>boz.rounds.set(n)</code></td>
+<td>Starts round <code>n</code> now, with that round&#39;s zombies and health. Zombies left over go.</td>
+</tr>
+<tr>
+<td><code>boz.rounds.start_next()</code></td>
+<td>Starts the next round now, as the game does when the break ends</td>
 </tr>
 <tr>
 <td><code>boz.rounds.zombies_left()</code></td>
 <td>Zombies still to kill this round</td>
 </tr>
 <tr>
-<td><code>boz.rounds.alive()</code></td>
-<td>Zombies alive now</td>
+<td><code>boz.rounds.alive()</code>, <code>spawned()</code>, <code>killed()</code>, <code>total()</code></td>
+<td>Zombies alive now; spawned this round; killed this round; in the round in all</td>
 </tr>
 <tr>
 <td><code>boz.rounds.powered()</code></td>
@@ -443,19 +614,36 @@ end
 <td>True during a dog or monkey round</td>
 </tr>
 <tr>
-<td><code>boz.rounds.set_spawning(on)</code></td>
-<td>Stops or starts spawning</td>
+<td><code>boz.rounds.special_history()</code></td>
+<td>The round the last special round ran in, and how many have run</td>
 </tr>
 <tr>
-<td><code>boz.rounds.start_next()</code></td>
-<td>Starts the next round</td>
+<td><code>boz.rounds.set_spawning(on)</code>, <code>spawning()</code></td>
+<td>Stops or starts spawning: the round waits</td>
 </tr>
 <tr>
-<td><code>boz.rounds.set_wave(field, value)</code></td>
-<td>Changes the running round, such as <code>&quot;m_ZombieHealth&quot;</code></td>
+<td><code>boz.rounds.timers()</code></td>
+<td>Milliseconds until the next spawn, the next round, and spawning starts</td>
+</tr>
+<tr>
+<td><code>boz.rounds.on_start(fn)</code>, <code>on_end(fn)</code></td>
+<td>Calls <code>fn(round)</code> when a round starts, or its last zombie dies</td>
+</tr>
+<tr>
+<td><code>boz.rounds.wave()</code>, <code>set_wave(field, value)</code></td>
+<td>The running round&#39;s settings by their game names, and changing one (like <code>&quot;m_ZombieHealth&quot;</code>) until the level loads again</td>
+</tr>
+<tr>
+<td><code>boz.rounds.queue(wave)</code></td>
+<td>Makes one of the level&#39;s rounds, by its game name (<code>&quot;wave1&quot;</code>), the next one</td>
 </tr>
 </tbody></table></div>
-<p>| <code>boz.end_match(options)</code> | Ends the match with the game&#39;s game over and results. <code>{win = true}</code>: scripts hear <code>match_ended</code> with <code>win = true</code>. |</p>
+<pre><code class="language-lua">boz.rounds.on_end(function(round)
+    if round == 10 then
+        boz.end_match({win = true})
+    end
+end)
+</code></pre>
 <p>To shape a map&#39;s rounds as a whole, use the <a href="editor.html#game-rules">Game tab</a>. <code>boz.rules</code> reads
 what it set:</p>
 <div class="table-scroll" tabindex="0"><table>
@@ -509,7 +697,7 @@ what it set:</p>
 </tr>
 <tr>
 <td><code>spawns()</code>, <code>doors()</code></td>
-<td>Its zombie spawns, and the doors and debris that open it</td>
+<td>Its zombie spawns, and the doors, debris and dropdowns that open it</td>
 </tr>
 <tr>
 <td><code>contains(target)</code>, <code>players()</code></td>
@@ -553,20 +741,209 @@ end)
 </tbody></table></div>
 <p>Events: <code>enter(player)</code> and <code>exit(player)</code>. <code>boz.sectors.set_culling(false)</code> draws every sector in
 view, ignoring portals, to compare against; <code>boz.sectors.culling()</code> says which is on.</p>
+<h2 id="weapons">Weapons</h2>
+<p><code>boz.weapons</code> works with the player&#39;s weapons by name (<code>&quot;mp40&quot;</code>). Names are in the
+<a href="console-reference.html">Console reference</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>give(name)</code></td>
+<td>Gives it and puts it in hand, full ammo. False when the map has no such weapon.</td>
+</tr>
+<tr>
+<td><code>take(name)</code></td>
+<td>Takes it away. The one in hand: the other gun comes up.</td>
+</tr>
+<tr>
+<td><code>upgrade(name)</code></td>
+<td>Pack-a-Punches a weapon the player holds, free and at once</td>
+</tr>
+<tr>
+<td><code>refill(name)</code></td>
+<td>Refills one weapon, or (no name) every weapon and the grenades, like max ammo</td>
+</tr>
+<tr>
+<td><code>current()</code></td>
+<td>The weapon in hand, or nil</td>
+</tr>
+<tr>
+<td><code>get(name)</code></td>
+<td>The player&#39;s weapon called <code>name</code>, owned or not</td>
+</tr>
+<tr>
+<td><code>slot(slot)</code>, <code>slot_of(name)</code></td>
+<td>The weapon in a slot (<code>&quot;primary&quot;</code> is in hand, <code>&quot;secondary&quot;</code>, <code>&quot;melee&quot;</code>, <code>&quot;grenade&quot;</code>, <code>&quot;tactical&quot;</code>); which slot a weapon is in</td>
+</tr>
+<tr>
+<td><code>owned()</code></td>
+<td>The player&#39;s weapons by slot: <code>{primary = ..., secondary = ...}</code></td>
+</tr>
+<tr>
+<td><code>grenades()</code>, <code>set_grenades(grenades, tacticals)</code></td>
+<td>Grenades and tactical grenades (monkey bombs, Gersch devices)</td>
+</tr>
+<tr>
+<td><code>swap()</code></td>
+<td>Swaps the gun in hand with the other one at once. False without another gun.</td>
+</tr>
+<tr>
+<td><code>on_event(fn)</code>, <code>off(handle)</code></td>
+<td>Calls <code>fn(event, weapon, data)</code> on <code>&quot;equipped&quot;</code>, <code>&quot;given&quot;</code>, <code>&quot;fired&quot;</code> and <code>&quot;reloaded&quot;</code>; stops it</td>
+</tr>
+<tr>
+<td><code>replace_animation(weapon, state, clip or fn)</code></td>
+<td>Plays another clip instead of one of the game&#39;s (a reload, for example)</td>
+</tr>
+<tr>
+<td><code>set_fires_projectile(weapon, on)</code></td>
+<td>Every shot launches its projectile instead of bullets (the Weapons tab&#39;s <strong>Fires its projectile</strong>)</td>
+</tr>
+<tr>
+<td><code>set_always_switch(weapon, on)</code></td>
+<td>The switch key swaps away from it even when its animation never allows that (the Weapons tab&#39;s <strong>Can always switch</strong>)</td>
+</tr>
+<tr>
+<td><code>name(hash)</code></td>
+<td>A weapon&#39;s name from its hash</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-lua">boz.weapons.give(&quot;mp40&quot;)
+boz.weapons.upgrade(&quot;mp40&quot;)
+boz.weapons.refill()
+</code></pre>
+<p>A weapon (from <code>current()</code>, <code>get(name)</code> or <code>player:weapon()</code>) has:</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>clip()</code>, <code>reserve()</code>, <code>clip_size()</code>, <code>reserve_size()</code></td>
+<td>Ammo now, and the most each can hold</td>
+</tr>
+<tr>
+<td><code>set_ammo(clip, reserve)</code></td>
+<td>Sets the ammo (nil keeps one)</td>
+</tr>
+<tr>
+<td><code>fire_rate()</code>, <code>set_fire_rate(rpm)</code></td>
+<td>Rounds per minute, for this match</td>
+</tr>
+<tr>
+<td><code>damage()</code>, <code>set_damage(head, torso, limbs)</code></td>
+<td>Damage per hit, for this match</td>
+</tr>
+<tr>
+<td><code>upgraded()</code>, <code>upgrade_name()</code></td>
+<td>True for a Pack-a-Punched weapon; the name of its upgraded version, or nil</td>
+</tr>
+<tr>
+<td><code>in_hand()</code></td>
+<td>True while it&#39;s the weapon in hand</td>
+</tr>
+<tr>
+<td><code>play(clip, blend)</code>, <code>stop_animation()</code></td>
+<td>Plays one of its animations, such as a clip you added in the Weapons tab; back to idle</td>
+</tr>
+<tr>
+<td><code>projectile()</code>, <code>set_projectile(name)</code></td>
+<td>The projectile it fires</td>
+</tr>
+<tr>
+<td><code>entity()</code></td>
+<td>The gun model in hand (for <code>boz.effects.attach</code> and bones like <code>tag_flash</code>)</td>
+</tr>
+<tr>
+<td><code>get(field)</code>, <code>set(field, value)</code>, <code>fields()</code></td>
+<td>Its game data by name (<a href="#advanced">Advanced</a>)</td>
+</tr>
+</tbody></table></div>
+<p>A charged shot: hold fire to charge, release to fire.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>boz.charge(weapon, options)</code></td>
+<td>Options: <code>levels</code> (<code>{projectile, after, ammo}</code> each), <code>effect</code>, <code>bone</code>, <code>clip</code>, <code>sound</code>, <code>max</code>, and <code>on_start</code>, <code>on_level</code>, <code>on_fire</code></td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-lua">boz.charge(&quot;ice_rifle&quot;, {
+    levels = {{projectile = &quot;ice_bolt&quot;}, {after = 1.2, projectile = &quot;ice_blast&quot;, ammo = 3}},
+    effect = &quot;frost&quot;, bone = &quot;tag_flash&quot;, clip = &quot;charge&quot;, max = 3,
+})
+</code></pre>
+<p>A weapon&#39;s own script (Weapons tab → <strong>Script</strong>) extends <code>boz.Weapon</code>. Its hooks are on
+<a href="game-prefabs.html#weapon">Game prefabs</a>.</p>
 <h2 id="systems">Systems</h2>
 <p>Each one is ready as <code>boz.&lt;name&gt;</code>.</p>
 <h3 id="bozhud">boz.hud</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>message(text, seconds, x, y)</code></td>
+<td>A line of text in the game&#39;s font, where the game writes &quot;Reviving&quot;, or at <code>x, y</code> (screen pixels). A new one replaces the last.</td>
+</tr>
+<tr>
+<td><code>clear_message()</code></td>
+<td>Removes it now</td>
+</tr>
+<tr>
+<td><code>show(name)</code>, <code>hide(name)</code>, <code>set_visible(name, on)</code></td>
+<td>Shows or hides a part of the HUD. <code>boz.hud.ELEMENTS</code> lists the names.</td>
+</tr>
+</tbody></table></div>
 <pre><code class="language-lua">boz.hud.message(&quot;The power is on&quot;, 3)
 boz.hud.hide(&quot;Clip_Label&quot;)
-boz.hud.show(&quot;Clip_Label&quot;)
 </code></pre>
-<p><code>boz.hud.ELEMENTS</code> lists the names.</p>
 <h3 id="bozaudio">boz.audio</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>play(name, position)</code></td>
+<td>Plays a sound everywhere, or at a place</td>
+</tr>
+<tr>
+<td><code>sequence(name)</code></td>
+<td>A voice line or sting</td>
+</tr>
+<tr>
+<td><code>music(file, options)</code></td>
+<td>Plays a music track. Options: <code>loop</code>, <code>fade</code> (from the current track), <code>volume</code> (0 to 1), <code>lock</code> (nothing else changes the music until it ends).</td>
+</tr>
+<tr>
+<td><code>music_volume(volume)</code></td>
+<td>0 to 1</td>
+</tr>
+<tr>
+<td><code>pause_music()</code>, <code>resume_music()</code>, <code>music_track()</code></td>
+<td>Pauses and resumes it; which track plays (a number, 0 for none)</td>
+</tr>
+</tbody></table></div>
 <pre><code class="language-lua">boz.audio.play(&quot;my_sound&quot;)                        -- everywhere
 boz.audio.play(&quot;gersch_opens&quot;, self:position())   -- at a place
-boz.audio.sequence(&quot;dog_wave_start&quot;)              -- a voice line or sting
+boz.audio.sequence(&quot;dog_wave_start&quot;)
 boz.audio.music(&quot;115.mp3&quot;, {loop = true})
-boz.audio.music_volume(0.5)
 </code></pre>
 <p>See <a href="weapons-and-assets.html#sounds">Sounds</a> for finding names and adding your own.</p>
 <h3 id="bozeffects">boz.effects</h3>
@@ -584,27 +961,60 @@ boz.audio.music_volume(0.5)
 </tr>
 <tr>
 <td><code>projectile(name, position, options)</code></td>
-<td>A projectile, flying on its own (<code>trigger</code>, <code>lifetime</code>, <code>hidden</code>, <code>freeze</code>).</td>
+<td>A projectile, flying on its own. Options: <code>trigger</code>, <code>lifetime</code>, <code>raise</code>, <code>hidden</code>, <code>freeze</code>.</td>
 </tr>
 <tr>
 <td><code>explode(position, options)</code></td>
-<td>An explosion: <code>radius</code>, <code>inner</code>, <code>damage</code>, <code>min_damage</code>.</td>
+<td>An explosion, the player&#39;s (its kills count, and it can hurt them). Options: <code>radius</code>, <code>inner</code>, <code>damage</code>, <code>min_damage</code>.</td>
 </tr>
 <tr>
 <td><code>attach(name, target, options)</code></td>
-<td>An effect that follows an object, an entity, or <code>&quot;weapon&quot;</code> (the gun in hand). Options: <code>bone</code> (e.g. <code>&quot;tag_flash&quot;</code>), <code>offset</code>, <code>lifetime</code>.</td>
+<td>An effect that follows an object, an entity, or <code>&quot;weapon&quot;</code> (the gun in hand). Options: <code>bone</code> (like <code>&quot;tag_flash&quot;</code>), <code>offset</code>, <code>lifetime</code>.</td>
 </tr>
 <tr>
 <td><code>detach(effect)</code></td>
-<td>Stops it following (it stays where it is).</td>
+<td>Stops it following (it stays where it is)</td>
 </tr>
 <tr>
-<td><code>effect:set(settings)</code></td>
-<td>Changes it while it plays: <code>scale</code>, <code>rate = {min, max}</code>, <code>velocity</code>, <code>spread</code>, <code>position</code>, <code>duration</code>, <code>spawning</code>.</td>
+<td><code>run_pieces(position, pieces)</code></td>
+<td>Runs Effects tab pieces at a place: <code>blast = {damage, radius}</code>, <code>lure = {seconds}</code>, <code>black_hole = {seconds}</code></td>
 </tr>
 <tr>
-<td><code>effect:remove()</code>, <code>effect:alive()</code>, <code>effect:position()</code></td>
-<td>The effect itself</td>
+<td><code>aim()</code></td>
+<td>The point the crosshair is on (up to 100 m), and whether it&#39;s a live zombie</td>
+</tr>
+<tr>
+<td><code>known()</code></td>
+<td>The map&#39;s effects by name</td>
+</tr>
+</tbody></table></div>
+<p>An effect it returns has:</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>set(settings)</code></td>
+<td>Changes it while it plays: <code>scale</code>, <code>rate = {min, max}</code>, <code>velocity</code>, <code>spread</code>, <code>position</code>, <code>duration</code>, <code>spawning</code></td>
+</tr>
+<tr>
+<td><code>remove()</code>, <code>lifetime(seconds)</code></td>
+<td>Removes it now, or later</td>
+</tr>
+<tr>
+<td><code>alive()</code>, <code>ready()</code>, <code>position()</code>, <code>move(position)</code></td>
+<td>Whether it&#39;s still there; set up yet; where it is; moves it</td>
+</tr>
+<tr>
+<td><code>show()</code>, <code>hide()</code>, <code>set_visible(on)</code></td>
+<td>Its own model</td>
+</tr>
+<tr>
+<td><code>trigger(name)</code>, <code>freeze()</code>, <code>explode(options)</code></td>
+<td>Sends a projectile <code>&quot;open&quot;</code> or <code>&quot;explode&quot;</code>; stops it where it is; an explosion where it is</td>
 </tr>
 </tbody></table></div>
 <pre><code class="language-lua">boz.effects.spawn(&quot;frost&quot;, self:position(), {lifetime = 3})
@@ -614,15 +1024,65 @@ boz.effects.explode(self:position())
 <p>Your projectiles and effects can have scripts of their own (<code>boz.Projectile</code>, <code>boz.Effect</code>). See
 <a href="weapons-and-assets.html#effects-and-projectiles">Effects and projectiles</a>.</p>
 <h3 id="bozpickups">boz.pickups</h3>
-<pre><code class="language-lua">boz.pickups.spawn(&quot;max_ammo&quot;, self:position())    -- drops one
-boz.pickups.give(&quot;insta_kill&quot;)                    -- as if collected
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>spawn(name, position)</code></td>
+<td>Drops a power-up there. Returns true, or false and why.</td>
+</tr>
+<tr>
+<td><code>give(name)</code></td>
+<td>As if the player collected it</td>
+</tr>
+<tr>
+<td><code>active()</code></td>
+<td>The timed power-ups running, with milliseconds left: <code>{insta_kill = 12000, ...}</code></td>
+</tr>
+<tr>
+<td><code>set_time(name, ms)</code></td>
+<td>How long a running one lasts from now (0 ends it)</td>
+</tr>
+<tr>
+<td><code>on_collect(fn)</code></td>
+<td>Calls <code>fn(name)</code> whenever a power-up is collected</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-lua">boz.pickups.spawn(&quot;max_ammo&quot;, self:position())
 </code></pre>
 <p>Names are in <a href="events.html#machines-and-the-map">Events</a>.</p>
 <h3 id="bozcamera-and-bozscreen">boz.camera and boz.screen</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>boz.camera.fov()</code>, <code>set_fov(degrees)</code></td>
+<td>The field of view (and the map&#39;s default); sets it, nil goes back</td>
+</tr>
+<tr>
+<td><code>boz.camera.shake(name)</code>, <code>stop_shake()</code>, <code>shaking()</code></td>
+<td>Shakes the camera; stops it; whether it shakes</td>
+</tr>
+<tr>
+<td><code>boz.screen.effect(name, ms)</code></td>
+<td>A full-screen effect, like <code>&quot;nuke&quot;</code></td>
+</tr>
+<tr>
+<td><code>boz.screen.fog(name)</code></td>
+<td>Switches to one of the level&#39;s fog settings</td>
+</tr>
+</tbody></table></div>
 <pre><code class="language-lua">boz.camera.set_fov(90)
 boz.camera.shake(&quot;romero-transform-shake&quot;)
-boz.screen.effect(&quot;nuke&quot;)              -- a full-screen flash
-boz.screen.fog(&quot;Monkeys&quot;)              -- a fog setting
+boz.screen.effect(&quot;nuke&quot;)
 </code></pre>
 <h3 id="bozsky">boz.sky</h3>
 <p>Switches the sky on every face that shows one (see <a href="editor.html#sky">Sky</a>). In co-op it changes on
@@ -634,7 +1094,7 @@ boz.sky.list()                -- {&quot;day&quot;, &quot;night&quot;}
 <p><code>set</code> raises an error for a sky the map doesn&#39;t have. A new match starts with the sky as built.</p>
 <h3 id="bozwalkable">boz.walkable</h3>
 <p>Opens and closes the named areas painted in the editor
-(<a href="editor.html#painting-the-walkable-area">Painting the walkable area</a>). A closed area is no floor:
+(<a href="editor.html#painting-the-walkable-area">Painting the walkable area</a>). A closed area isn&#39;t floor:
 nobody walks onto it. In co-op it changes on every game.</p>
 <pre><code class="language-lua">boz.walkable.open(&quot;bridge&quot;)
 boz.walkable.close(&quot;bridge&quot;)
@@ -651,6 +1111,30 @@ who hasn&#39;t moved yet is held until it opens, so open it before teleporting s
 <h3 id="bozinput">boz.input</h3>
 <p>Works with the game&#39;s actions, whatever keys the player bound: <code>shoot</code>, <code>aim</code>, <code>reload</code>, <code>use</code>,
 <code>melee</code>, <code>grenade</code>, <code>tactical</code>, <code>crouch</code>, <code>fire_mode</code>, <code>switch_weapon</code>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>on_action(name, fn)</code></td>
+<td>Calls <code>fn(down)</code> when the action is pressed (true) or released (false). Return true to keep it from the game.</td>
+</tr>
+<tr>
+<td><code>send(name, down)</code></td>
+<td>Presses (or releases) an action for the player</td>
+</tr>
+<tr>
+<td><code>held(name)</code>, <code>aiming()</code></td>
+<td>Whether it&#39;s held now; whether the player aims down the sights</td>
+</tr>
+<tr>
+<td><code>native()</code></td>
+<td>True when actions work (false with the old touch controls)</td>
+</tr>
+</tbody></table></div>
 <pre><code class="language-lua">boz.input.on_action(&quot;melee&quot;, function(down)
     if down then log(&quot;knife&quot;) end
 end)
@@ -658,13 +1142,70 @@ boz.input.send(&quot;reload&quot;)
 </code></pre>
 <p>For keys, use the client&#39;s <code>input.bind(&quot;F5&quot;, fn)</code> (<a href="script-mods.html#input-module">Script mods</a>).</p>
 <h3 id="bozconsole-and-bozcvars">boz.console and boz.cvars</h3>
-<p>The game&#39;s own settings and cheats (<a href="console-reference.html">Console reference</a>):</p>
-<pre><code class="language-lua">boz.console.set(&quot;WeaponsUnlimitedAmmo&quot;, true)
-log(boz.console.get(&quot;WalkSpeed&quot;))
+<p>The game&#39;s own settings and cheats (<a href="console-reference.html">Console reference</a>). <code>boz.console</code>
+works with text, as typed; <code>boz.cvars</code> converts values for you.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>boz.console.exec(line)</code></td>
+<td>Runs a console line as if typed. Returns what it printed.</td>
+</tr>
+<tr>
+<td><code>boz.console.get(name)</code>, <code>set(name, value)</code></td>
+<td>A setting as text; sets it</td>
+</tr>
+<tr>
+<td><code>boz.console.register(name, value, kind)</code></td>
+<td>Adds a setting of your own (<code>&quot;bool&quot;</code>, <code>&quot;int&quot;</code>, <code>&quot;float&quot;</code>, <code>&quot;string&quot;</code>)</td>
+</tr>
+<tr>
+<td><code>boz.console.print(text)</code>, <code>on_output(fn)</code></td>
+<td>Prints on the console; calls <code>fn(text)</code> for every line it prints</td>
+</tr>
+<tr>
+<td><code>boz.console.vars()</code>, <code>commands()</code>, <code>ready()</code></td>
+<td>Every setting and command; whether the console exists yet</td>
+</tr>
+<tr>
+<td><code>boz.cvars.get(name)</code>, <code>set(name, value)</code>, <code>reset(name)</code></td>
+<td>A setting as a number or true/false; sets it (it takes effect even for settings the game only reads at the start); back to the game&#39;s</td>
+</tr>
+<tr>
+<td><code>boz.cvars.info(name)</code>, <code>find(text)</code>, <code>all()</code></td>
+<td>What&#39;s known about one; every name containing <code>text</code>; every name</td>
+</tr>
+<tr>
+<td><code>boz.cvars.commands()</code>, <code>run(name, ...)</code></td>
+<td>Every command; runs one with arguments</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-lua">boz.cvars.set(&quot;WeaponsUnlimitedAmmo&quot;, true)
+log(boz.cvars.get(&quot;WalkSpeed&quot;))
 boz.console.exec(&quot;SwitchPowerOn&quot;)
 </code></pre>
 <h3 id="bozmenu">boz.menu</h3>
 <p>Rows in the pause menu&#39;s Settings page (<a href="script-mods.html#add-a-setting-to-the-pause-menu">example</a>):</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>add_checkbox{id, label, get, set}</code></td>
+<td>A tick box</td>
+</tr>
+<tr>
+<td><code>add_slider{id, label, min, max, step, get, set}</code></td>
+<td>A slider</td>
+</tr>
+</tbody></table></div>
 <pre><code class="language-lua">boz.menu.add_checkbox{
     id = &quot;hard_mode&quot;,
     label = &quot;Hard mode&quot;,
@@ -675,83 +1216,90 @@ boz.console.exec(&quot;SwitchPowerOn&quot;)
 <h3 id="boztext">boz.text</h3>
 <p>Your own text for the game&#39;s menus and prompts: <code>boz.text.add(id, value)</code>.</p>
 <h3 id="bozstats">boz.stats</h3>
-<pre><code class="language-lua">log(boz.stats.get(&quot;STAT_ZOMBIESKILLED&quot;))
-boz.stats.add(&quot;STAT_HEADSHOTS&quot;, 1)
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>get(name)</code>, <code>add(name, n)</code>, <code>all()</code></td>
+<td>A stat, like <code>&quot;STAT_HEADSHOTS&quot;</code>; adds to it; every stat</td>
+</tr>
+<tr>
+<td><code>unlock(name)</code>, <code>unlocked(name)</code></td>
+<td>Unlocks an achievement; whether it is</td>
+</tr>
+<tr>
+<td><code>progress(name)</code>, <code>set_progress(name, value)</code></td>
+<td>An achievement&#39;s progress and target; sets it (reaching the target unlocks it)</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-lua">boz.stats.add(&quot;STAT_HEADSHOTS&quot;, 1)
 boz.stats.unlock(&quot;BOGravity&quot;)
 </code></pre>
-<h3 id="bozweapons">boz.weapons</h3>
-<p>The player&#39;s weapons by name: <code>give</code>, <code>take</code>, <code>upgrade</code>, <code>refill</code>, <code>owned</code>, <code>current</code>.</p>
-<pre><code class="language-lua">boz.weapons.give(&quot;mp40&quot;)
-boz.weapons.upgrade(&quot;mp40&quot;)
-boz.weapons.refill(&quot;mp40&quot;)
-</code></pre>
-<p><code>boz.weapons.current()</code> is the weapon in hand, with:</p>
-<div class="table-scroll" tabindex="0"><table>
-<thead>
-<tr>
-<th>Call</th>
-<th>What it does</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>play(clip, blend)</code>, <code>stop_animation()</code></td>
-<td>Plays one of its animations, such as a clip you added in the Weapons tab</td>
-</tr>
-<tr>
-<td><code>projectile()</code>, <code>set_projectile(name)</code></td>
-<td>The projectile it fires</td>
-</tr>
-<tr>
-<td><code>entity()</code></td>
-<td>The gun model in hand (for <code>boz.effects.attach</code> and bones like <code>tag_flash</code>)</td>
-</tr>
-<tr>
-<td><code>set_ammo(clip, reserve)</code>, <code>set_fire_rate(rpm)</code>, <code>set_damage(head, torso, limbs)</code></td>
-<td>Its values while it&#39;s in hand</td>
-</tr>
-</tbody></table></div>
-<div class="table-scroll" tabindex="0"><table>
-<thead>
-<tr>
-<th>Call</th>
-<th>What it does</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>boz.weapons.replace_animation(weapon, state, clip or fn)</code></td>
-<td>Plays another clip instead of one of the game&#39;s (a reload, for example).</td>
-</tr>
-<tr>
-<td><code>boz.weapons.set_fires_projectile(weapon, on)</code></td>
-<td>Every shot launches its projectile instead of bullets.</td>
-</tr>
-<tr>
-<td><code>boz.charge(weapon, options)</code></td>
-<td>A charged shot: hold fire to charge, release to fire. Options: <code>levels</code> (<code>{projectile, after, ammo}</code> each), <code>effect</code>, <code>bone</code>, <code>clip</code>, <code>sound</code>, <code>max</code>, and <code>on_start</code>, <code>on_level</code>, <code>on_fire</code>.</td>
-</tr>
-</tbody></table></div>
-<pre><code class="language-lua">boz.charge(&quot;ice_rifle&quot;, {
-    levels = {{projectile = &quot;ice_bolt&quot;}, {after = 1.2, projectile = &quot;ice_blast&quot;, ammo = 3}},
-    effect = &quot;frost&quot;, bone = &quot;tag_flash&quot;, clip = &quot;charge&quot;, max = 3,
-})
-</code></pre>
-<h3 id="bozanimation">boz.animation</h3>
-<p>Animated objects and characters: <code>play(entity, state, blend)</code>, <code>stop(entity)</code>, <code>state(entity)</code>,
-<code>view_model()</code> (the gun model in hand), <code>bone_position(entity, bone)</code>, and <code>on_play(fn)</code>, which
-can swap the state the game is about to play for another. Objects have <code>play_animation(state)</code> and
-<code>bone_position(bone)</code> too.</p>
 <h3 id="boznet">boz.net</h3>
 <p>Your own messages between the games in a co-op match: <code>boz.net.send</code>, <code>boz.net.on</code>,
 <code>boz.is_host()</code> and <code>boz[&quot;local&quot;](fn)</code>. See <a href="coop-scripting.html">Scripts in co-op</a>.</p>
 <h3 id="bozonline">boz.online</h3>
 <p>Online play: <code>server()</code> (the server the player chose in the launcher, <code>&quot;&quot;</code> when it&#39;s off),
-<code>check(host, fn)</code> and <code>connected()</code>. Players choose the server in the launcher&#39;s
-<strong>Settings</strong> → <strong>Online</strong>; <code>set_server</code> no longer does anything. See the
+<code>available()</code>, <code>check(host, fn)</code>, <code>connected()</code>, and <code>on_screen(fn)</code>, which calls <code>fn(true)</code> when
+the game&#39;s Multiplayer screen opens and <code>fn(false)</code> when it closes. Players choose the server in
+the launcher&#39;s <strong>Settings</strong> → <strong>Online</strong>; <code>set_server</code> no longer does anything. See the
 <a href="script-mods.html#network-module">network module</a>.</p>
 <h3 id="bozmap">boz.map</h3>
-<p>The level: <code>boz.map.set_time_scale(0.5)</code>, <code>boz.map.toggle_pause()</code>, <code>boz.map.playing()</code>.</p>
-<h3 id="bozfly-and-bozdeadops">boz.fly and boz.deadops</h3>
-<p><code>boz.fly.set(true)</code> turns noclip on. <code>boz.deadops</code> is for the Dead Ops mini-game.</p>
+<p>The level itself.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>name()</code>, <code>difficulty()</code></td>
+<td>The level&#39;s name; <code>&quot;easy&quot;</code>, <code>&quot;normal&quot;</code> or <code>&quot;hard&quot;</code></td>
+</tr>
+<tr>
+<td><code>playing()</code>, <code>resuming()</code></td>
+<td>Whether a level with a player is running; whether it was started from a save</td>
+</tr>
+<tr>
+<td><code>on_level_start(fn)</code></td>
+<td>Calls <code>fn()</code> every time a level starts (and now, if one is running)</td>
+</tr>
+<tr>
+<td><code>restart()</code>, <code>power_on()</code></td>
+<td>Restarts the level; turns the power on</td>
+</tr>
+<tr>
+<td><code>toggle_pause()</code>, <code>set_time_scale(factor)</code></td>
+<td>Pauses game time; game speed (1 is normal)</td>
+</tr>
+<tr>
+<td><code>fog(name)</code></td>
+<td>Switches to one of the level&#39;s fog settings</td>
+</tr>
+<tr>
+<td><code>nearest_poi()</code>, <code>set_nearest_poi(entity)</code></td>
+<td>What the use button acts on now; makes it act on something else</td>
+</tr>
+</tbody></table></div>
+<h3 id="bozanimation">boz.animation</h3>
+<p>Animated objects and characters: <code>play(entity, state, blend)</code>, <code>stop(entity)</code>, <code>state(entity)</code>,
+<code>view_model()</code> (the gun model in hand), <code>bone_position(entity, bone)</code>, and <code>on_play(fn)</code>, which
+can swap the state the game is about to play for another. Objects have <code>play_animation(state)</code> and
+<code>bone_position(bone)</code> too.</p>
+<h3 id="bozfly">boz.fly</h3>
+<p>Noclip: <code>set(on)</code> (nil switches it), <code>active()</code>, <code>available()</code>, <code>speed()</code>, <code>set_speed(speed)</code>,
+and <code>move_vertical(direction, seconds)</code>, which moves up (1) or down (-1); call it every frame
+while a key is held.</p>
+<h3 id="bozdeadops">boz.deadops</h3>
+<p>For the Dead Ops Arcade mini-game. <code>active()</code> is true in it; the rest are its cheats and values:
+<code>set_round(n)</code>, <code>set_god(on)</code>, <code>many_lives()</code>, <code>infinite_bombs()</code>, <code>auto_aim()</code>,
+<code>toggle_spawning()</code>, <code>spawn_enemy()</code>, <code>spawn_pickup()</code>, <code>spawn_gems()</code>, <code>score()</code>,
+<code>set_score(points)</code>, <code>health()</code>, <code>enemies()</code>, <code>horde()</code> and <code>storage()</code>.</p>
 <h2 id="classes-of-your-own">Classes of your own</h2>
 <p><code>boz.class</code> is what every class here is built on. You can use it for your own helpers:</p>
 <pre><code class="language-lua">local Counter = boz.class:extend(&quot;Counter&quot;)
@@ -771,15 +1319,30 @@ local kills = Counter:new(10)
 <code>boz.Projectile</code>, an effect&#39;s extends <code>boz.Effect</code> (<a href="weapons-and-assets.html#scripts-for-effects-and-projectiles">Scripts for effects and
 projectiles</a>).</p>
 <h2 id="advanced">Advanced</h2>
-<p>Below all this is <code>boz.engine.*</code>: <code>require(&quot;boz.engine.reflect&quot;)</code> reaches every field of the
+<p>These reach the game&#39;s own data. Most mods never need them, and a wrong value can crash the game.</p>
+<ul>
+<li><strong>Game data by name:</strong> a weapon&#39;s or zombie&#39;s <code>get(field)</code> / <code>set(field, value)</code>, a game
+prefab&#39;s <code>field(&quot;name&quot;)</code> / <code>set_field(&quot;name&quot;, value)</code>, and <code>boz.rounds.wave()</code>, use the game&#39;s
+own field names (<code>m_clipSize</code>, <code>m_ZombieHealth</code>). <a href="map-internals.html#game-prefab-fields">Map internals</a>
+lists them.</li>
+<li><strong>Rounds:</strong> <code>boz.rounds.first_wave()</code>, <code>wave_for(n)</code> (the round <code>n</code> plays), <code>wave_class()</code>.</li>
+<li><strong>The level:</strong> <code>boz.map.level_info()</code>, <code>difficulty_index()</code>, <code>level_key()</code> (changes when another
+level starts), <code>dead_ops()</code>. Shipped levels&#39; own actions: <code>boz.map.kino.teleport(kind)</code>,
+<code>boz.map.callofthedead.lighthouse(state)</code>, <code>boz.map.ascension.gersch_teleport()</code> and
+<code>launch_rocket()</code>, which only work in those levels.</li>
+<li><strong>Animation:</strong> <code>boz.animation.instances(entity)</code>, <code>play_machines(machines, state, blend)</code>,
+<code>entity_running(machine)</code>.</li>
+<li><strong>Sectors:</strong> <code>boz.sectors.list()</code>, <code>find(name)</code>, <code>drawn(sector)</code>.</li>
+<li><strong>Below all this</strong> is <code>boz.engine.*</code>: <code>require(&quot;boz.engine.reflect&quot;)</code> reaches every field of the
 game&#39;s data, <code>require(&quot;boz.engine.entities&quot;)</code> every entity, and
-<code>require(&quot;boz.engine.game_events&quot;)</code> the <a href="game-events.html">low-level events</a>. Each file in the SDK&#39;s
-<code>lib/boz/engine</code> starts with a short description. Most mods never need them.</p>
+<code>require(&quot;boz.engine.game_events&quot;)</code> the <a href="game-events.html">low-level events</a>. Each file in the
+SDK&#39;s <code>lib/boz/engine</code> starts with a short description.</li>
+</ul>
 
             </article>
             <div class="doc-pagination" role="navigation" aria-label="Previous and next page">
-              <a class="doc-prev" href="coop-scripting.html"><small>PREVIOUS</small><span>← Scripts in co-op</span></a>
-              <a class="doc-next" href="script-mods.html"><small>NEXT</small><span>Script mods →</span></a>
+              <a class="doc-prev" href="events.html"><small>PREVIOUS</small><span>← Events</span></a>
+              <a class="doc-next" href="coop-scripting.html"><small>NEXT</small><span>Scripts in co-op →</span></a>
             </div>
             <div class="doc-discord">
               <p><strong>Stuck, or want to show your work?</strong> Modders hang out on the Discord.</p>
@@ -790,10 +1353,14 @@ game&#39;s data, <code>require(&quot;boz.engine.entities&quot;)</code> every ent
             <p>ON THIS PAGE</p>
             <a href="#the-basics">The basics</a>
             <a href="#objects">Objects</a>
+            <a href="#volumes" class="sub">Volumes</a>
             <a href="#players">Players</a>
+            <a href="#moving-players" class="sub">Moving players</a>
             <a href="#zombies">Zombies</a>
+            <a href="#lures" class="sub">Lures</a>
             <a href="#rounds">Rounds</a>
             <a href="#zones-and-sectors">Zones and sectors</a>
+            <a href="#weapons">Weapons</a>
             <a href="#systems">Systems</a>
             <a href="#bozhud" class="sub">boz.hud</a>
             <a href="#bozaudio" class="sub">boz.audio</a>
@@ -807,12 +1374,12 @@ game&#39;s data, <code>require(&quot;boz.engine.entities&quot;)</code> every ent
             <a href="#bozmenu" class="sub">boz.menu</a>
             <a href="#boztext" class="sub">boz.text</a>
             <a href="#bozstats" class="sub">boz.stats</a>
-            <a href="#bozweapons" class="sub">boz.weapons</a>
-            <a href="#bozanimation" class="sub">boz.animation</a>
             <a href="#boznet" class="sub">boz.net</a>
             <a href="#bozonline" class="sub">boz.online</a>
             <a href="#bozmap" class="sub">boz.map</a>
-            <a href="#bozfly-and-bozdeadops" class="sub">boz.fly and boz.deadops</a>
+            <a href="#bozanimation" class="sub">boz.animation</a>
+            <a href="#bozfly" class="sub">boz.fly</a>
+            <a href="#bozdeadops" class="sub">boz.deadops</a>
             <a href="#classes-of-your-own">Classes of your own</a>
             <a href="#advanced">Advanced</a>
           </aside>

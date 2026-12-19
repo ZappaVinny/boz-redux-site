@@ -67,6 +67,18 @@ A failed wait, `test.fail` or an error ends that step, and the test stops there.
 the step goes on.) A test fails when any step fails, and also when a mod
 raised a Lua error, unless you set `test.allow_errors = true`.
 
+## Moving the player
+
+`test.move(x, y)` holds the move stick, as the movement keys would: `x` is right (-1 to 1) and `y`
+is back (-1 to 1), so `test.move(0, -1)` walks forward. `test.move()` lets go. It needs client
+0.4.4 or newer.
+
+```lua
+test.move(0, -1)        -- walk forward
+test.wait(2)
+test.move()             -- stop
+```
+
 ## Touch screens
 
 To test a phone layout, add `--! touch: true` at the top. The game then runs in touch-screen

@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Troubleshooting | BOZ Redux Docs</title>
+    <meta name="description" content="What to do when something goes wrong: where to look, what the messages mean, and how to fix the common ones. Find your problem in the headings below." />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://boz-redux.com/docs/troubleshooting.html" />
+    <meta name="theme-color" content="#0d0e10" />
+    <link rel="icon" href="../assets/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="256x256" href="../assets/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+    <link rel="manifest" href="../site.webmanifest" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="BOZ Redux" />
+    <meta property="og:title" content="Troubleshooting | BOZ Redux Docs" />
+    <meta property="og:description" content="What to do when something goes wrong: where to look, what the messages mean, and how to fix the common ones. Find your problem in the headings below." />
+    <meta property="og:url" content="https://boz-redux.com/docs/troubleshooting.html" />
+    <meta property="og:image" content="https://boz-redux.com/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="BOZ Redux: Black Ops Zombies Mobile on PC" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Troubleshooting","description":"What to do when something goes wrong: where to look, what the messages mean, and how to fix the common ones. Find your problem in the headings below.","url":"https://boz-redux.com/docs/troubleshooting.html","dateModified":"2026-12-13T02:38:14.839Z","inLanguage":"en","image":"https://boz-redux.com/assets/og-image.png","isPartOf":{"@type":"WebSite","@id":"https://boz-redux.com/#website","name":"BOZ Redux","url":"https://boz-redux.com/"},"publisher":{"@type":"Organization","name":"BOZ Redux","url":"https://boz-redux.com/"},"about":{"@type":"SoftwareApplication","name":"BOZ Redux SDK"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://boz-redux.com/docs/"},{"@type":"ListItem","position":2,"name":"Troubleshooting","item":"https://boz-redux.com/docs/troubleshooting.html"}]}]}</script>
+    <link rel="preload" href="../assets/fonts/BarlowCondensed-Bold.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="../assets/fonts/Barlow-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <script defer src="../config.js"></script>
+    <script defer src="../app.js"></script>
+  </head>
+  <body class="is-docs">
+    <a class="skip" href="#main">Skip to content</a>
+<header>
+      <a class="brand" href="../index.html" aria-label="BOZ Redux home"
+        ><img
+          src="../assets/client-logo.png"
+          alt="BOZ Redux"
+          width="640"
+          height="260"
+      /></a>
+      <nav aria-label="Main navigation">
+        <a href="../index.html" data-nav="home"
+          >Home</a
+        ><a href="../modding.html" data-nav="modding">Modding</a
+        ><a href="../docs/index.html" data-nav="docs" class="active" aria-current="page">Documentation</a>
+      </nav>
+      <a
+        class="header-github"
+        href="https://github.com/ZappaVinny/boz-redux"
+        target="_blank"
+        rel="noopener"
+        >GitHub ↗</a
+      >
+      <a class="button header-discord" href="#discord" data-discord
+        ><span>Join </span>Discord ↗</a
+      >
+    </header>
+
+    <main id="main" tabindex="-1">
+      <div id="docs-view">
+        <button class="docs-mobile" aria-expanded="false">
+          ☰ Browse documentation
+        </button>
+        <div class="docs-shell">
+          <aside class="docs-sidebar" aria-label="Documentation navigation">
+            <div class="search-wrap">
+              <input
+                id="docs-search"
+                aria-label="Search all documentation"
+                placeholder="Search documentation…"
+                type="search"
+                autocomplete="off"
+                data-index="../docs-data.js"
+              />
+            </div>
+            <div class="search-results" aria-live="polite"></div>
+            <!--
+              The docs page list. Order here sets sidebar order and previous/next.
+              Each link's href is docs/<name>.html for docs/<name>.md (README is index.html).
+              Each link belongs to the nearest label above it (used for the breadcrumb).
+              After changing it, run `node rebuild-docs.mjs`.
+            -->
+            <div class="page-links" role="navigation" aria-label="Documentation pages">
+              <p class="docs-label">START HERE</p>
+              <a href="index.html">Introduction</a>
+              <a href="getting-started.html">Getting started</a>
+              <a href="blender-basics.html">Blender basics</a>
+              <a href="first-full-map.html">Your first full map</a>
+              <a href="android.html">Playing on Android</a>
+              <a href="glossary.html">Glossary</a>
+              <a href="troubleshooting.html" class="current" aria-current="page">Troubleshooting</a>
+
+              <p class="docs-label">BUILDING MAPS</p>
+              <a href="how-a-map-works.html">How a map works</a>
+              <a href="editor.html">The editor</a>
+              <a href="game-prefabs.html">Game prefabs</a>
+              <a href="weapons-and-assets.html">Weapons &amp; assets</a>
+
+              <p class="docs-label">SCRIPTING</p>
+              <a href="prefabs.html">Prefabs</a>
+              <a href="events.html">Events</a>
+              <a href="scripting.html">Scripting reference</a>
+              <a href="coop-scripting.html">Scripts in co-op</a>
+              <a href="script-mods.html">Script mods</a>
+              <a href="testing.html">Testing your mod</a>
+
+              <p class="docs-label">REFERENCE</p>
+              <a href="sdk-reference.html">SDK reference</a>
+              <a href="console-reference.html">Console reference</a>
+              <a href="game-events.html">Low-level events</a>
+
+              <p class="docs-label">UNDER THE HOOD</p>
+              <a href="map-internals.html">Map internals</a>
+              <a href="how-the-game-works.html">How the game works</a>
+              <a href="contributing.html">Contributing</a>
+            </div>
+          </aside>
+          <div class="doc-area">
+            <div class="breadcrumb">DOCUMENTATION / <span>START HERE</span></div>
+            <article class="doc-content">
+<h1 id="troubleshooting">Troubleshooting</h1>
+<p>What to do when something goes wrong: where to look, what the messages mean, and how to fix the
+common ones. Find your problem in the headings below.</p>
+<h2 id="where-to-look">Where to look</h2>
+<p>There are three places that tell you what happened. Look in this order:</p>
+<ol>
+<li><strong>The Problems panel</strong> (the editor&#39;s sidebar, N → <strong>Problems</strong>). <strong>Warnings</strong> are what looks
+wrong in the map right now; <strong>Last build</strong> is what the build said. Each one has a button that
+selects the object at fault.</li>
+<li><strong>The editor&#39;s Log area.</strong> It shows the build&#39;s output, and the game&#39;s log while it runs.</li>
+<li><strong><code>boz-log.txt</code></strong> in the client folder (the folder you unpacked the client into). Everything the
+game and your scripts say ends up here, including errors. Each run starts it fresh.</li>
+</ol>
+<p>When you ask for help, send <code>boz-log.txt</code> from the run that went wrong, and say what you did just
+before.</p>
+<h2 id="the-build-stops">The build stops</h2>
+<p>When the build can&#39;t make your map, it stops and the Problems panel lists why, under <strong>Last
+build</strong>. Fix each line, then <strong>Build &amp; Run</strong> again.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>It says</th>
+<th>What it means</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>the world needs a player spawn</code></td>
+<td>There&#39;s nowhere for players to start</td>
+<td>Drag a <strong>Player spawn</strong> from <strong>Level markers → Spawns</strong></td>
+</tr>
+<tr>
+<td><code>two player spawns are for player N</code></td>
+<td>You copied a Player spawn, so two are for the same player</td>
+<td>Select one and pick another number with its <strong>Player 1 2 3 4</strong> buttons</td>
+</tr>
+<tr>
+<td><code>the world needs a walkable model to stand on</code></td>
+<td>Nothing in the map is a floor</td>
+<td>Set a floor&#39;s <strong>Walking</strong> to <strong>Walk on it</strong></td>
+</tr>
+<tr>
+<td><code>one zone must be the starting zone</code></td>
+<td>You have zones, but none is ticked as the start</td>
+<td>Select the zone players start in and tick <strong>Starting zone</strong></td>
+</tr>
+<tr>
+<td><code>&#39;Name&#39;: two objects have this name</code></td>
+<td>Scripts find objects by name, so names must be different</td>
+<td>Rename one in the outliner</td>
+</tr>
+<tr>
+<td><code>names use a-z, 0-9 and _</code></td>
+<td>A name has spaces or other signs</td>
+<td>Rename it with letters, digits and <code>_</code> only</td>
+</tr>
+<tr>
+<td><code>sectors, zones and portals are for new maps</code></td>
+<td>A remix keeps the shipped map&#39;s own rooms and zones</td>
+<td>Take them out; a remix doesn&#39;t need them</td>
+</tr>
+<tr>
+<td><code>the starting weapon X is not one of the map&#39;s weapons</code></td>
+<td>The Weapons tab&#39;s starting weapon isn&#39;t on its list</td>
+<td>Add it to the list (<strong>Import from game</strong>), or pick another</td>
+</tr>
+<tr>
+<td><code>its Zone link names X, which is not a zone</code></td>
+<td>A zombie spawn&#39;s <strong>Zone</strong> link points at something else</td>
+<td>Link it to a Zone box</td>
+</tr>
+<tr>
+<td><code>effect emitter X: choose its effect</code></td>
+<td>An Effect emitter has no effect</td>
+<td>Press <strong>Choose…</strong> next to its <strong>Effect</strong></td>
+</tr>
+<tr>
+<td><code>building a map needs the game data</code></td>
+<td>The SDK can&#39;t find the game&#39;s files</td>
+<td>In the SDK app, check the <strong>Client</strong> page, and build the library on the <strong>Library</strong> page</td>
+</tr>
+</tbody></table></div>
+<h2 id="build-warnings">Build warnings</h2>
+<p>Warnings don&#39;t stop the build: the map runs, but the part they name won&#39;t work as you meant.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>It says</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>zone X never opens: no door or debris opens it</code></td>
+<td>Set a door&#39;s <strong>Opens zones</strong> link to it, or its spawns stay asleep (<a href="how-a-map-works.html#zones">Zones</a>)</td>
+</tr>
+<tr>
+<td><code>X is not on walkable floor</code></td>
+<td>Move the spawn onto the floor. With <strong>Show → Walkable</strong> on, the floor is blue.</td>
+</tr>
+<tr>
+<td><code>X: zombies cannot walk from it to the players</code></td>
+<td>Something walls the spawn off. Check the walkable area between it and the players.</td>
+</tr>
+<tr>
+<td><code>the player spawns are on floors that do not connect</code></td>
+<td>Players start in places they can&#39;t walk between. Join the floors, or move a spawn.</td>
+</tr>
+<tr>
+<td><code>X is more than 6 m from the barricade it is linked to</code></td>
+<td>Move the Window&#39;s zombie spawn closer to its boards</td>
+</tr>
+<tr>
+<td><code>trap switch X runs no trap</code></td>
+<td>Set the switch&#39;s <strong>Traps</strong> link (<a href="game-prefabs.html#trapswitch-and-trap">TrapSwitch and Trap</a>)</td>
+</tr>
+<tr>
+<td><code>mystery boxes and a power switch without a Pack-a-Punch</code></td>
+<td>Add a Pack-a-Punch, or the game can crash as the level starts</td>
+</tr>
+<tr>
+<td><code>No From above zombie spawn</code> (Game tab, crawlers)</td>
+<td>Add a Zombie spawn with <strong>Type: From above</strong>, or turn <strong>Crawlers after the power</strong> off (<a href="editor.html#rounds">Rounds</a>)</td>
+</tr>
+<tr>
+<td>Dropdown and Zombie jump warnings</td>
+<td>See <a href="game-prefabs.html#dropdown">Dropdown</a> and <a href="game-prefabs.html#zombie-jump">Zombie jump</a></td>
+</tr>
+<tr>
+<td><code>walkable paint is for new maps</code></td>
+<td>A remix keeps the shipped map&#39;s walkable area, so paint is left out</td>
+</tr>
+<tr>
+<td><code>painted cells have no surface near them</code></td>
+<td>A model under your paint moved. <strong>Walkable paint → Re-drop paint</strong> or <strong>Clear stale paint</strong>.</td>
+</tr>
+</tbody></table></div>
+<h2 id="the-game-doesnt-start">The game doesn&#39;t start</h2>
+<ul>
+<li><strong>Build &amp; Run does nothing:</strong> the game is already running. Close it first.</li>
+<li><strong>The launcher&#39;s PLAY is greyed out:</strong> the game files aren&#39;t installed, or they&#39;re from another
+version. Only the Android game&#39;s version 1.0.11 works (<a href="getting-started.html#1-the-client-and-the-game">Installation</a>).</li>
+<li><strong>My map isn&#39;t on the PLAY screen:</strong> in the launcher&#39;s <strong>MODS</strong> tab, check that your map&#39;s mod is
+there and switched on. Build &amp; Run puts it there the first time.</li>
+</ul>
+<h2 id="script-errors">Script errors</h2>
+<p>A script error never crashes the game. It&#39;s written to the log once, with the file and line:</p>
+<pre><code class="language-text">[lua] my_map: scripts/prefabs/Skull.lua:5: attempt to index a nil value (local &#39;self&#39;)
+</code></pre>
+<p>The rest of your scripts keep running, and a handler with an error stays on. Add <code>log(&quot;here&quot;)</code> to
+a hook to see whether it runs at all.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Why</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The log says the script must return a class</td>
+<td>The last line is missing</td>
+<td>End the script with <code>return Name</code></td>
+</tr>
+<tr>
+<td><code>attempt to index a nil value (local &#39;self&#39;)</code></td>
+<td>A dot where a colon goes</td>
+<td><code>function Skull:on_hit</code>, <code>self:hide()</code> (<a href="prefabs.html#lua-in-five-minutes">Lua in five minutes</a>)</td>
+</tr>
+<tr>
+<td><code>attempt to index a nil value (field &#39;_handle&#39;)</code></td>
+<td>You called a game prefab&#39;s original with a colon</td>
+<td><code>boz.Perk.on_use(self, player)</code>, with a dot (<a href="game-prefabs.html#handing-it-back-to-the-game">Handing it back</a>)</td>
+</tr>
+<tr>
+<td><code>attempt to call a nil value (method &#39;_piece&#39;)</code></td>
+<td>You left out <code>self</code> when handing back</td>
+<td><code>boz.Perk.on_use(self, player)</code></td>
+</tr>
+<tr>
+<td>A game prefab stopped working after you gave it a script</td>
+<td>Your <code>on_use</code> replaced the game&#39;s, and doesn&#39;t hand it back</td>
+<td>Add the hand-back line (<a href="game-prefabs.html#handing-it-back-to-the-game">Handing it back</a>)</td>
+</tr>
+<tr>
+<td><code>on_hit</code> never runs</td>
+<td>No <strong>Hit</strong> volume, it&#39;s too small, or a model in front of it takes the shot</td>
+<td>Add or resize the volume. Turn on <strong>Volumes</strong> in the viewport to see it.</td>
+</tr>
+<tr>
+<td><code>on_use</code> never runs</td>
+<td>No <strong>Use</strong> volume, the player can&#39;t afford its <strong>Cost</strong>, or <code>usable</code> refuses</td>
+<td>Check all three</td>
+</tr>
+<tr>
+<td><code>hide()</code> does nothing</td>
+<td>No script names the object, so the build baked it into the map</td>
+<td>Name it in a script (<code>boz.get(&quot;Name&quot;)</code>) or give it a script</td>
+</tr>
+<tr>
+<td>A new setting isn&#39;t in the Settings box</td>
+<td>The box wasn&#39;t reloaded</td>
+<td>Press <strong>Reload</strong> in the Script box</td>
+</tr>
+<tr>
+<td><code>who:message</code> errors in <code>on_enter</code></td>
+<td>A zombie set the volume off</td>
+<td>Check <code>who.zombie</code> first, or set <strong>Set off by</strong> to <strong>Players</strong></td>
+</tr>
+<tr>
+<td><code>boz.get</code> gives <code>nil</code></td>
+<td>The name is wrong</td>
+<td>Use the name in the outliner; a part is <code>&quot;Prefab.Part&quot;</code></td>
+</tr>
+<tr>
+<td>A call does nothing and the log names it</td>
+<td>A wrong kind of value, like <code>give_points(&quot;lots&quot;)</code></td>
+<td>Fix the value; the log line says where</td>
+</tr>
+</tbody></table></div>
+<h2 id="the-game-crashes">The game crashes</h2>
+<p>Scripts can&#39;t crash the game, but a few things in a map can. If the game closes or freezes:</p>
+<ol>
+<li>Open <code>boz-log.txt</code>. The last lines say what the game was doing. Lines starting <code>[arm]</code> are the
+game&#39;s own code going wrong.</li>
+<li>Think about what you changed since the last build that worked, and take it out to check.
+Things known to crash:<ul>
+<li>mystery boxes and a power switch with no Pack-a-Punch (the Problems panel warns);</li>
+<li>writing a game value by its game name (<code>set_field</code>, <code>set</code>) with a wrong value;</li>
+<li>a function hook (<code>hook.add</code>) on the wrong address, in a script mod.</li>
+</ul>
+</li>
+<li>If you can&#39;t find it, ask for help with <code>boz-log.txt</code> and the steps that make it happen.</li>
+</ol>
+<h2 id="mod-warnings-in-the-log">Mod warnings in the log</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>It says</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[mods] X was made for game version Y</code></td>
+<td>The mod was made for another version of the game and may not work</td>
+</tr>
+<tr>
+<td><code>[mods] X was built for BOZ Redux API N</code></td>
+<td>The mod was made for another client version. Update the client, or rebuild the mod with the current SDK.</td>
+</tr>
+<tr>
+<td><code>[mods] X: a replaces b</code></td>
+<td>Two mods change the same file; the one later in the load order (the <strong>MODS</strong> tab) wins</td>
+</tr>
+</tbody></table></div>
+<h2 id="walking-and-zombies">Walking and zombies</h2>
+<ul>
+<li><strong>Players walk through a wall:</strong> the wall&#39;s <strong>Walking</strong> isn&#39;t <strong>Blocks</strong>. Turn on <strong>Show →
+Walkable</strong>: there&#39;s blue floor through the wall.</li>
+<li><strong>Nobody can reach a room:</strong> the floor isn&#39;t <strong>Walk on it</strong>, or something blocks the way in. Look
+for a gap in the blue.</li>
+<li><strong>No zombies come:</strong> the spawns&#39; zones aren&#39;t open. A spawn wakes when its zone opens: the
+starting zone at once, the others when a door opens them (<a href="how-a-map-works.html#zones">Zones</a>).</li>
+<li><strong>The walkable area didn&#39;t change after an edit:</strong> press <strong>Refresh</strong> in the viewport&#39;s switches.</li>
+<li><strong>Edits keep the old walkable area and the editor says so:</strong> the navmesh helper is missing
+(<a href="getting-started.html#the-navmesh-helper">The navmesh helper</a>).</li>
+</ul>
+
+            </article>
+            <div class="doc-pagination" role="navigation" aria-label="Previous and next page">
+              <a class="doc-prev" href="glossary.html"><small>PREVIOUS</small><span>← Glossary</span></a>
+              <a class="doc-next" href="how-a-map-works.html"><small>NEXT</small><span>How a map works →</span></a>
+            </div>
+            <div class="doc-discord">
+              <p><strong>Stuck, or want to show your work?</strong> Modders hang out on the Discord.</p>
+              <a class="button" href="#discord" data-discord>Join Discord ↗</a>
+            </div>
+          </div>
+          <aside class="doc-toc" aria-label="On this page">
+            <p>ON THIS PAGE</p>
+            <a href="#where-to-look">Where to look</a>
+            <a href="#the-build-stops">The build stops</a>
+            <a href="#build-warnings">Build warnings</a>
+            <a href="#the-game-doesnt-start">The game doesn't start</a>
+            <a href="#script-errors">Script errors</a>
+            <a href="#the-game-crashes">The game crashes</a>
+            <a href="#mod-warnings-in-the-log">Mod warnings in the log</a>
+            <a href="#walking-and-zombies">Walking and zombies</a>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+<footer>
+      <a class="brand" href="../index.html"
+        ><img
+          src="../assets/client-logo.png"
+          alt="BOZ Redux"
+          width="640"
+          height="260"
+          loading="lazy"
+      /></a>
+      <p>BOZ Redux</p>
+      <span>Not affiliated with Activision. Game files are not included.</span
+      ><a class="footer-discord" href="#discord" data-discord>Join Discord ↗</a
+      ><a href="https://github.com/ZappaVinny/boz-redux">Source ↗</a>
+    </footer>
+<dialog id="discord-dialog">
+      <button class="dialog-close" aria-label="Close dialog">×</button>
+      <h2>Discord</h2>
+      <p>
+        The Discord invite hasn’t been added yet. Check GitHub for project
+        updates.
+      </p>
+      <a
+        class="button"
+        href="https://github.com/ZappaVinny/boz-redux"
+        target="_blank"
+        rel="noopener"
+        >Visit the project ↗</a
+      >
+    </dialog>
+  </body>
+</html>

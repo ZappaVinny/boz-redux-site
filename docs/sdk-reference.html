@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>SDK reference | BOZ Redux Docs</title>
-    <meta name="description" content="Reference for the SDK's own tools and formats: every bozkit command, the files of a map project, and which versions of the game, client and formats work…" />
+    <meta name="description" content="Reference for the SDK's own tools and formats: every bozkit command, the files of a map project, the SDK app, and which versions of the game, client and…" />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://boz-redux.com/docs/sdk-reference.html" />
     <meta name="theme-color" content="#0d0e10" />
@@ -16,14 +16,14 @@
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="BOZ Redux" />
     <meta property="og:title" content="SDK reference | BOZ Redux Docs" />
-    <meta property="og:description" content="Reference for the SDK's own tools and formats: every bozkit command, the files of a map project, and which versions of the game, client and formats work…" />
+    <meta property="og:description" content="Reference for the SDK's own tools and formats: every bozkit command, the files of a map project, the SDK app, and which versions of the game, client and…" />
     <meta property="og:url" content="https://boz-redux.com/docs/sdk-reference.html" />
     <meta property="og:image" content="https://boz-redux.com/assets/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="BOZ Redux: Black Ops Zombies Mobile on PC" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"SDK reference","description":"Reference for the SDK's own tools and formats: every bozkit command, the files of a map project, and which versions of the game, client and formats work…","url":"https://boz-redux.com/docs/sdk-reference.html","dateModified":"2026-11-14T22:53:25-06:00","inLanguage":"en","image":"https://boz-redux.com/assets/og-image.png","isPartOf":{"@type":"WebSite","@id":"https://boz-redux.com/#website","name":"BOZ Redux","url":"https://boz-redux.com/"},"publisher":{"@type":"Organization","name":"BOZ Redux","url":"https://boz-redux.com/"},"about":{"@type":"SoftwareApplication","name":"BOZ Redux SDK"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://boz-redux.com/docs/"},{"@type":"ListItem","position":2,"name":"SDK reference","item":"https://boz-redux.com/docs/sdk-reference.html"}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"SDK reference","description":"Reference for the SDK's own tools and formats: every bozkit command, the files of a map project, the SDK app, and which versions of the game, client and…","url":"https://boz-redux.com/docs/sdk-reference.html","dateModified":"2026-12-13T02:41:13.268Z","inLanguage":"en","image":"https://boz-redux.com/assets/og-image.png","isPartOf":{"@type":"WebSite","@id":"https://boz-redux.com/#website","name":"BOZ Redux","url":"https://boz-redux.com/"},"publisher":{"@type":"Organization","name":"BOZ Redux","url":"https://boz-redux.com/"},"about":{"@type":"SoftwareApplication","name":"BOZ Redux SDK"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://boz-redux.com/docs/"},{"@type":"ListItem","position":2,"name":"SDK reference","item":"https://boz-redux.com/docs/sdk-reference.html"}]}]}</script>
     <link rel="preload" href="../assets/fonts/BarlowCondensed-Bold.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="../assets/fonts/Barlow-Regular.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="stylesheet" href="../styles.css" />
@@ -86,29 +86,30 @@
               <p class="docs-label">START HERE</p>
               <a href="index.html">Introduction</a>
               <a href="getting-started.html">Getting started</a>
+              <a href="blender-basics.html">Blender basics</a>
+              <a href="first-full-map.html">Your first full map</a>
               <a href="android.html">Playing on Android</a>
+              <a href="glossary.html">Glossary</a>
+              <a href="troubleshooting.html">Troubleshooting</a>
 
+              <p class="docs-label">BUILDING MAPS</p>
               <a href="how-a-map-works.html">How a map works</a>
-
-              <p class="docs-label">PREFABS</p>
-              <a href="prefabs.html">Prefabs</a>
-              <a href="game-prefabs.html">Game prefabs</a>
-              <a href="events.html">Events</a>
-              <a href="coop-scripting.html">Scripts in co-op</a>
-
-              <p class="docs-label">SCRIPTING</p>
-              <a href="scripting.html">Scripting reference</a>
-              <a href="script-mods.html">Script mods</a>
-
-              <p class="docs-label">THE EDITOR</p>
               <a href="editor.html">The editor</a>
+              <a href="game-prefabs.html">Game prefabs</a>
               <a href="weapons-and-assets.html">Weapons &amp; assets</a>
 
+              <p class="docs-label">SCRIPTING</p>
+              <a href="prefabs.html">Prefabs</a>
+              <a href="events.html">Events</a>
+              <a href="scripting.html">Scripting reference</a>
+              <a href="coop-scripting.html">Scripts in co-op</a>
+              <a href="script-mods.html">Script mods</a>
+              <a href="testing.html">Testing your mod</a>
+
               <p class="docs-label">REFERENCE</p>
+              <a href="sdk-reference.html" class="current" aria-current="page">SDK reference</a>
               <a href="console-reference.html">Console reference</a>
               <a href="game-events.html">Low-level events</a>
-              <a href="sdk-reference.html" class="current" aria-current="page">SDK reference</a>
-              <a href="testing.html">Testing your mod</a>
 
               <p class="docs-label">UNDER THE HOOD</p>
               <a href="map-internals.html">Map internals</a>
@@ -121,7 +122,7 @@
             <article class="doc-content">
 <h1 id="sdk-reference">SDK reference</h1>
 <p>Reference for the SDK&#39;s own tools and formats: every <code>bozkit</code> command, the files of a map
-project, and which versions of the game, client and formats work together.</p>
+project, the SDK app, and which versions of the game, client and formats work together.</p>
 <h2 id="bozkit-command-line">bozkit command line</h2>
 <p><code>bozkit</code> is the SDK&#39;s command-line tool. It builds and packages projects, and reads and edits the
 game&#39;s data files. The SDK app and the editor use the same code, so the command line always
@@ -144,6 +145,10 @@ file bozkit does not understand are kept byte for byte.</p>
 <tr>
 <td><code>new</code></td>
 <td>Create a project: <code>bozkit new my-mod --id my_mod --name &quot;My mod&quot; --author you [--kind map] [--template ...]</code></td>
+</tr>
+<tr>
+<td><code>import-map</code></td>
+<td>Turn a level from a map pack (<code>.dz</code>, <code>.apk</code>, <code>.zip</code> or a folder) into a new map project: <code>bozkit import-map pack.zip my-map [--level name] [--id] [--name] [--author]</code>. <code>--list</code> lists the pack&#39;s levels. The SDK app&#39;s <strong>Import a map pack</strong> does the same.</td>
 </tr>
 <tr>
 <td><code>inspect</code></td>
@@ -331,7 +336,7 @@ quaternions in the game&#39;s axes.</p>
   textures/&lt;name&gt;.png        its textures (&lt;name&gt;_1.png, ... for further textures)
   prefabs/&lt;Name&gt;.json        the prefab library (with &lt;Name&gt;/meshes and &lt;Name&gt;/textures)
   chalk/&lt;file&gt;.png           wall-buy chalk drawings of your own
-  weapons/index.json         the project&#39;s weapon list
+  weapons/index.json         the weapon list, the starting weapon, the mystery box&#39;s list (&quot;box&quot;)
   weapons/&lt;name&gt;.json        a changed, new or imported weapon
   weapons/anims/&lt;weapon&gt;/&lt;state&gt;.json   your animations of a weapon
   assets/&lt;name&gt;.json         one of your models: its settings
@@ -344,6 +349,7 @@ quaternions in the game&#39;s axes.</p>
   fx.json                    your own effects and projectiles
   fx/&lt;file&gt;.png              their pictures
   game.json                  the map&#39;s rules: round sets, modes, and what you changed
+                             (level.crawlers: Crawlers after the power, when you set it)
 assets/&lt;name&gt;/&lt;file&gt;         the original file a model was imported from, with the files it
                              links to (never shipped)
 scripts/                     Lua: main.lua, prefab scripts, weapon scripts, hooks
@@ -426,7 +432,7 @@ the navmesh) or <code>none</code>. The editor calls these Walkable, Blocking and
 </tr>
 <tr>
 <td><code>hit</code></td>
-<td>shot</td>
+<td>shot, caught in an explosion, or hit by a projectile within 1 m of its middle</td>
 <td>Kino&#39;s musical easter-egg skull, with a song of its own; a sphere of the box&#39;s largest side</td>
 </tr>
 <tr>
@@ -436,7 +442,7 @@ the navmesh) or <code>none</code>. The editor calls these Walkable, Blocking and
 </tr>
 </tbody></table></div>
 <p><code>who</code> is <code>players</code>, <code>zombies</code> or <code>anyone</code>; <code>once</code> fires the first time only.</p>
-<p>Three more kinds mark out a new map instead of sending events (refused in an inherited map):</p>
+<p>Three more kinds mark out a new map instead of sending events (refused in a remix):</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -464,21 +470,26 @@ the navmesh) or <code>none</code>. The editor calls these Walkable, Blocking and
 <h4 id="prefabs">Prefabs</h4>
 <ul>
 <li><strong>Your prefabs</strong> have <code>parts</code>: models, volumes and prefabs, placed in the prefab&#39;s space. A
-<code>piece</code> gives one a class of its own: <code>&quot;debris&quot;</code> (boz.Debris) or <code>&quot;teleporter&quot;</code>
-(boz.Teleporter, with <code>wait</code> and <code>cooldown</code> in <code>properties</code>).</li>
+<code>piece</code> gives one a class of its own: <code>&quot;debris&quot;</code> (boz.Debris), <code>&quot;teleporter&quot;</code>
+(boz.Teleporter, with <code>wait</code>, <code>cooldown</code>, <code>depart_sound</code> and <code>arrive_sound</code> in <code>properties</code>),
+<code>&quot;dropdown&quot;</code> (boz.Dropdown, with its <code>Ledge</code> and <code>Landing</code> parts and <code>zombies</code> in <code>properties</code>)
+or <code>&quot;zombie_jump&quot;</code> (its <code>From</code> and <code>To</code> markers; the build turns it into a path for zombies).</li>
 <li><code>links</code> is the <strong>Links</strong> box: a link&#39;s name, then the names it points at. Built-in ones include
-<code>&quot;zones&quot;</code> (a door&#39;s Opens zones: any box of a zone), <code>&quot;destination&quot;</code> and <code>&quot;stop_over&quot;</code> (a
-Teleporter&#39;s); your script&#39;s <code>---@link</code> names work the same.</li>
+<code>&quot;zones&quot;</code> (a door&#39;s, Debris&#39;s or Dropdown&#39;s Opens zones: any box of a zone), <code>&quot;zone&quot;</code> (a zombie
+spawn&#39;s Zone), <code>&quot;destination&quot;</code> and <code>&quot;stop_over&quot;</code> (a Teleporter&#39;s); your script&#39;s <code>---@link</code>
+names work the same.</li>
 <li><strong>Game prefabs</strong> are one of the game&#39;s entities: <code>source</code> (a name or <code>0x</code> hash, from the base
 level or from any <code>group</code>), the editor <code>piece</code> it came from, its <code>settings</code> as the editor
 shows them, and the <code>fields</code> they write (<code>&quot;CPerk.m_perkSinglePCost&quot;: 2000</code>; names and the power
 link as names, <code>0</code> for none). A game prefab can draw one of the world&#39;s meshes (<code>mesh</code>) or a
 game model (<code>game</code>) instead of its own model, keeping its behaviour.</li>
-<li>In an inherited map, a game prefab with <code>&quot;base&quot;: true</code> is one of the base level&#39;s own entities
+<li>In a remix (<code>&quot;inherit&quot;: true</code>), a game prefab with <code>&quot;base&quot;: true</code> is one of the base level&#39;s own entities
 (by its <code>0x</code> hash), moved and edited; further copies of it are ordinary game prefabs. <code>removed</code>
 lists base-level entities taken out.</li>
 <li>In a wall buy&#39;s <code>fields</code>, <code>&quot;boz.weapon&quot;</code> picks its weapon; in its <code>settings</code>, <code>&quot;boz.chalk&quot;</code> is
 <code>&quot;&quot;</code> (automatic), <code>&quot;none&quot;</code> or an image in <code>source/chalk/</code>.</li>
+<li>In an effect emitter&#39;s <code>settings</code>, <code>&quot;boz.effect&quot;</code> names its effect (one of <code>effects.json</code>&#39;s); the
+build makes it that effect&#39;s own entity.</li>
 </ul>
 <h3 id="what-the-build-does-with-it">What the build does with it</h3>
 <ul>
@@ -513,6 +524,89 @@ the map when the launcher or Build &amp; Run asks for it.</li>
 <li><strong>The manifest:</strong> the mod&#39;s <code>mod.toml</code> gets <code>maps = [&quot;&lt;level name&gt;&quot;]</code>, which is how the
 client&#39;s launcher knows to offer the map.</li>
 </ul>
+<h2 id="the-sdk-app">The SDK app</h2>
+<p>The SDK app (<code>boz-sdk</code>) is where your work lives: it keeps your projects, opens maps in the
+editor, builds and installs mods into the client, and browses every asset in the game. It uses
+the same compiler as the <code>bozkit</code> command line, so both always give the same result.</p>
+<p>The first time it starts, it asks for your BOZ Redux client folder and checks that the game data
+is installed. Without game data, script mods still work, but maps cannot be built.</p>
+<h3 id="projects">Projects</h3>
+<p>The project list, with search and sorting. A <strong>project</strong> is the source of one mod (see
+<a href="script-mods.html#projects-and-packaging">Projects and packaging</a>).</p>
+<ul>
+<li><strong>New project</strong> makes a map or a script mod from a template. Projects go in <code>~/BOZ Projects</code>
+unless you choose another folder in <strong>Settings</strong>.</li>
+<li><strong>Open</strong>, <strong>Duplicate</strong>, <strong>Rename</strong>, <strong>Delete</strong> (to the trash), <strong>Show in file manager</strong> and
+<strong>Remove from list</strong> work on the selected project.</li>
+</ul>
+<h3 id="a-projects-page">A project&#39;s page</h3>
+<ul>
+<li>Edit the mod&#39;s details: name, version, author, description.</li>
+<li><strong>Open folder</strong> opens the project in VS Code if you have it, else in the file manager.</li>
+<li><strong>Run in game</strong> (script mods) installs the mod and the Developer mod into the client, then
+starts the game.</li>
+<li><strong>Build &amp; Run</strong> (maps) builds the map, installs it into the client last in the load order, and
+starts the game straight into the map once the main menu is up.</li>
+<li><strong>Open in Editor</strong> (maps) opens the map in <a href="editor.html">the editor</a>, which has its
+own Build &amp; Run with start options (unlimited health or points, starting points).</li>
+<li><strong>Run tests</strong> builds the project and runs its tests in the game, then opens the report. See
+<a href="testing.html">Testing your mod</a>.</li>
+<li><strong>Export…</strong> is planned and greyed out for now. To share a map, zip its folder from the client&#39;s
+<code>mods/</code> (<a href="first-full-map.html#11-share-it">Share it</a>), or use <code>bozkit package</code>.</li>
+<li>The game&#39;s log, filtered to your mod and to errors.</li>
+</ul>
+<h3 id="client">Client</h3>
+<p>Your client folder, whether the game data is installed, and the installed mods, which you can
+switch on and off. <strong>Open client launcher</strong> starts the client&#39;s own launcher.</p>
+<h3 id="library">Library</h3>
+<p>Every Zombies asset in the game, with previews: props, weapons, models, textures, materials,
+effects, sounds and animations. Search by name, description or <code>0x</code> hash, filter by kind and
+map, and copy an asset&#39;s name or hash for your scripts.</p>
+<p>The app builds the library from your own game files the first time it sees them (about half a
+minute, in the background), and again when the game files change. Nothing in it is shipped. The
+editor&#39;s palettes use the same library.</p>
+<p>The game stores most assets by a hash of their name only, so many have no name. The library
+labels them by what uses them (for example <em>Model of Juggernog perk</em>) or shows the hash. The same
+name can hold different contents in different files (each map&#39;s loading screen, for example);
+the library lists each one as a separate <em>variant</em>.</p>
+<h3 id="learn">Learn</h3>
+<p>The guides and references, and the Developer mod as an example to read.</p>
+<h3 id="settings">Settings</h3>
+<p>Your client folder, where new projects go, the default author, the editor&#39;s Blender (by default
+the SDK&#39;s own, else <code>blender</code> on your <code>PATH</code>) and <strong>Rebuild library</strong>.</p>
+<h3 id="where-the-app-keeps-its-data">Where the app keeps its data</h3>
+<p>Settings, the project list and the asset library live in the SDK data folder:
+<code>~/.local/share/boz-redux-sdk</code> on Linux, <code>%APPDATA%\BOZ Redux SDK</code> on Windows. Set
+<code>BOZ_SDK_HOME</code> to use another folder.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>library/1.0.11/groups/</code></td>
+<td>Untouched copies of every Zombies group file; map templates start from these</td>
+</tr>
+<tr>
+<td><code>library/1.0.11/index.sqlite</code></td>
+<td>One row per asset: kind, hash, variant, name, label, description, groups, maps, size, triangles, thumbnail</td>
+</tr>
+<tr>
+<td><code>library/1.0.11/thumbs/</code></td>
+<td>128-pixel previews</td>
+</tr>
+<tr>
+<td><code>library/1.0.11/names.txt</code></td>
+<td>Names recovered from the game&#39;s strings, for hash lookups</td>
+</tr>
+<tr>
+<td><code>library/1.0.11/stamp.json</code></td>
+<td>The game files and library version the library was built from</td>
+</tr>
+</tbody></table></div>
+<p>Tools can read the library with <code>bozkit.library.Library</code>.</p>
 <h2 id="compatibility">Compatibility</h2>
 <p>Which versions of the game, the client and the SDK&#39;s formats work together. BOZ Redux is in
 development, and formats can still change. When one of the
@@ -583,8 +677,8 @@ the warning.</p>
 
             </article>
             <div class="doc-pagination" role="navigation" aria-label="Previous and next page">
-              <a class="doc-prev" href="game-events.html"><small>PREVIOUS</small><span>← Low-level events</span></a>
-              <a class="doc-next" href="testing.html"><small>NEXT</small><span>Testing your mod →</span></a>
+              <a class="doc-prev" href="testing.html"><small>PREVIOUS</small><span>← Testing your mod</span></a>
+              <a class="doc-next" href="console-reference.html"><small>NEXT</small><span>Console reference →</span></a>
             </div>
             <div class="doc-discord">
               <p><strong>Stuck, or want to show your work?</strong> Modders hang out on the Discord.</p>
@@ -606,6 +700,14 @@ the warning.</p>
             <a href="#the-source-folder" class="sub">The source folder</a>
             <a href="#worldjson" class="sub">world.json</a>
             <a href="#what-the-build-does-with-it" class="sub">What the build does with it</a>
+            <a href="#the-sdk-app">The SDK app</a>
+            <a href="#projects" class="sub">Projects</a>
+            <a href="#a-projects-page" class="sub">A project's page</a>
+            <a href="#client" class="sub">Client</a>
+            <a href="#library" class="sub">Library</a>
+            <a href="#learn" class="sub">Learn</a>
+            <a href="#settings" class="sub">Settings</a>
+            <a href="#where-the-app-keeps-its-data" class="sub">Where the app keeps its data</a>
             <a href="#compatibility">Compatibility</a>
             <a href="#keeping-mods-working" class="sub">Keeping mods working</a>
           </aside>

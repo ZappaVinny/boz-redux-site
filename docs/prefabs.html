@@ -23,7 +23,7 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="BOZ Redux: Black Ops Zombies Mobile on PC" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Prefabs","description":"A prefab is the thing you will make most: a few parts that act as one object, with a script that says what it does. This page goes from nothing to…","url":"https://boz-redux.com/docs/prefabs.html","dateModified":"2026-11-14T22:53:25-06:00","inLanguage":"en","image":"https://boz-redux.com/assets/og-image.png","isPartOf":{"@type":"WebSite","@id":"https://boz-redux.com/#website","name":"BOZ Redux","url":"https://boz-redux.com/"},"publisher":{"@type":"Organization","name":"BOZ Redux","url":"https://boz-redux.com/"},"about":{"@type":"SoftwareApplication","name":"BOZ Redux SDK"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://boz-redux.com/docs/"},{"@type":"ListItem","position":2,"name":"Prefabs","item":"https://boz-redux.com/docs/prefabs.html"}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Prefabs","description":"A prefab is the thing you will make most: a few parts that act as one object, with a script that says what it does. This page goes from nothing to…","url":"https://boz-redux.com/docs/prefabs.html","dateModified":"2026-12-13T02:37:15.385Z","inLanguage":"en","image":"https://boz-redux.com/assets/og-image.png","isPartOf":{"@type":"WebSite","@id":"https://boz-redux.com/#website","name":"BOZ Redux","url":"https://boz-redux.com/"},"publisher":{"@type":"Organization","name":"BOZ Redux","url":"https://boz-redux.com/"},"about":{"@type":"SoftwareApplication","name":"BOZ Redux SDK"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://boz-redux.com/docs/"},{"@type":"ListItem","position":2,"name":"Prefabs","item":"https://boz-redux.com/docs/prefabs.html"}]}]}</script>
     <link rel="preload" href="../assets/fonts/BarlowCondensed-Bold.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="../assets/fonts/Barlow-Regular.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="stylesheet" href="../styles.css" />
@@ -86,29 +86,30 @@
               <p class="docs-label">START HERE</p>
               <a href="index.html">Introduction</a>
               <a href="getting-started.html">Getting started</a>
+              <a href="blender-basics.html">Blender basics</a>
+              <a href="first-full-map.html">Your first full map</a>
               <a href="android.html">Playing on Android</a>
+              <a href="glossary.html">Glossary</a>
+              <a href="troubleshooting.html">Troubleshooting</a>
 
+              <p class="docs-label">BUILDING MAPS</p>
               <a href="how-a-map-works.html">How a map works</a>
-
-              <p class="docs-label">PREFABS</p>
-              <a href="prefabs.html" class="current" aria-current="page">Prefabs</a>
-              <a href="game-prefabs.html">Game prefabs</a>
-              <a href="events.html">Events</a>
-              <a href="coop-scripting.html">Scripts in co-op</a>
-
-              <p class="docs-label">SCRIPTING</p>
-              <a href="scripting.html">Scripting reference</a>
-              <a href="script-mods.html">Script mods</a>
-
-              <p class="docs-label">THE EDITOR</p>
               <a href="editor.html">The editor</a>
+              <a href="game-prefabs.html">Game prefabs</a>
               <a href="weapons-and-assets.html">Weapons &amp; assets</a>
 
+              <p class="docs-label">SCRIPTING</p>
+              <a href="prefabs.html" class="current" aria-current="page">Prefabs</a>
+              <a href="events.html">Events</a>
+              <a href="scripting.html">Scripting reference</a>
+              <a href="coop-scripting.html">Scripts in co-op</a>
+              <a href="script-mods.html">Script mods</a>
+              <a href="testing.html">Testing your mod</a>
+
               <p class="docs-label">REFERENCE</p>
+              <a href="sdk-reference.html">SDK reference</a>
               <a href="console-reference.html">Console reference</a>
               <a href="game-events.html">Low-level events</a>
-              <a href="sdk-reference.html">SDK reference</a>
-              <a href="testing.html">Testing your mod</a>
 
               <p class="docs-label">UNDER THE HOOD</p>
               <a href="map-internals.html">Map internals</a>
@@ -117,7 +118,7 @@
             </div>
           </aside>
           <div class="doc-area">
-            <div class="breadcrumb">DOCUMENTATION / <span>PREFABS</span></div>
+            <div class="breadcrumb">DOCUMENTATION / <span>SCRIPTING</span></div>
             <article class="doc-content">
 <h1 id="prefabs">Prefabs</h1>
 <p>A prefab is the thing you will make most: a few parts that act as one object, with a script that
@@ -153,6 +154,49 @@ Empty. Name it <code>Skull</code>.</li>
 <p>With the prefab selected, click <strong>Save as new prefab</strong>. It now shows in the asset browser under
 <strong>My prefabs</strong>, and dropping it places an independent copy. <strong>Project → Prefab library</strong> deletes
 prefabs from the library.</p>
+<h2 id="lua-in-five-minutes">Lua in five minutes</h2>
+<p>Scripts are written in <strong>Lua</strong>, a small language made for this kind of job. If you&#39;ve never
+written code, this is all you need for the examples on these pages.</p>
+<pre><code class="language-lua">-- Two dashes start a comment: Lua skips the rest of the line.
+
+local points = 500                 -- a variable: a name for a value
+local name = &quot;Skull&quot;               -- text goes in quotes
+local found = false                -- true or false
+
+points = points + 100              -- maths: + - * /, and // to round down
+local text = &quot;Found &quot; .. name      -- .. joins text: &quot;Found Skull&quot;
+
+if points &gt; 1000 then              -- if ... then ... end
+    log(&quot;rich&quot;)
+elseif points == 600 then          -- == compares, ~= means &quot;not equal&quot;
+    log(&quot;exactly 600&quot;)
+else
+    log(&quot;not yet&quot;)
+end
+
+local list = {&quot;mp40&quot;, &quot;ray_gun&quot;}   -- a list in braces
+for _, weapon in ipairs(list) do   -- go through a list, one item at a time
+    log(weapon)
+end
+
+local spot = {x = 0, y = 100, z = 0}   -- a table with named fields
+log(spot.x)                            -- read a field with a dot
+
+local function double(n)           -- a function: a piece of code with a name
+    return n * 2
+end
+log(double(21))                    -- 42
+</code></pre>
+<ul>
+<li><strong><code>local</code></strong> makes a variable that belongs to this script. Use it every time you make one.</li>
+<li><strong><code>nil</code></strong> means &quot;nothing&quot;. Reading something that doesn&#39;t exist gives <code>nil</code>, and calling a
+method on <code>nil</code> is the most common error (&quot;attempt to index a nil value&quot;).</li>
+<li><strong><code>log(...)</code></strong> writes to the log, so you can see what your script is doing.</li>
+<li><strong>The colon:</strong> <code>player:give_points(500)</code> calls a method of <code>player</code>. The colon passes the object
+along; a dot (<code>player.give_points(500)</code>) would not, and is a common mistake.</li>
+</ul>
+<p>That&#39;s enough to read every example here. For more, the official
+<a href="https://www.lua.org/pil/contents.html" target="_blank" rel="noopener">Programming in Lua</a> is free online.</p>
 <h2 id="your-first-script">Your first script</h2>
 <p>Select the prefab. In the <strong>Script</strong> box of the <strong>Game</strong> panel, click <strong>New</strong>. Keep the name <code>Skull</code>,
 choose <strong>Basic prefab</strong>, and click OK. The editor makes <code>scripts/prefabs/Skull.lua</code> and opens it in the
@@ -277,7 +321,7 @@ end
 
 return Vault
 </code></pre>
-<h3 id="who-it-is">Who it is</h3>
+<p>The most used:</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -290,177 +334,39 @@ return Vault
 <td>Its name in the editor. A part is <code>&quot;Prefab.Part&quot;</code>. Copies each have their own.</td>
 </tr>
 <tr>
-<td><code>self.kind</code></td>
-<td><code>&quot;model&quot;</code>, <code>&quot;volume&quot;</code> or <code>&quot;prefab&quot;</code> (and <code>&quot;zone&quot;</code> or <code>&quot;sector&quot;</code> for those)</td>
-</tr>
-<tr>
-<td><code>self:class_name()</code></td>
-<td>The name of its class, like <code>&quot;Skull&quot;</code> or <code>&quot;Perk&quot;</code></td>
-</tr>
-<tr>
-<td><code>self:is_a(boz.Door)</code></td>
-<td>True when it is that class, or extends it</td>
-</tr>
-<tr>
-<td><code>self:part_name()</code></td>
-<td>Its name inside its prefab, like <code>&quot;Door&quot;</code>, or nil</td>
-</tr>
-<tr>
-<td><code>self:parent()</code></td>
-<td>The prefab it is part of, or nil</td>
-</tr>
-</tbody></table></div>
-<h3 id="where-it-is">Where it is</h3>
-<div class="table-scroll" tabindex="0"><table>
-<thead>
-<tr>
-<th>You write</th>
-<th>What you get</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>self:position()</code></td>
-<td><code>{x, y, z}</code> in centimetres, y up. For a prefab, the middle of its parts.</td>
-</tr>
-<tr>
-<td><code>self:rotation()</code></td>
-<td><code>{x, y, z, w}</code>, a quaternion</td>
-</tr>
-<tr>
-<td><code>self:near(target, distance)</code></td>
-<td>True when within <code>distance</code> cm of a position or object</td>
-</tr>
-<tr>
-<td><code>self:exists()</code></td>
-<td>True while it is in the running level</td>
-</tr>
-</tbody></table></div>
-<h3 id="its-in-the-game-box">Its In the game box</h3>
-<p>Each switch in the editor can be read and changed.</p>
-<div class="table-scroll" tabindex="0"><table>
-<thead>
-<tr>
-<th>Switch</th>
-<th>Read it</th>
-<th>Change it</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>Visible</strong></td>
-<td><code>self:visible()</code></td>
-<td><code>self:show()</code>, <code>self:hide()</code>, <code>self:set_visible(on)</code></td>
-</tr>
-<tr>
-<td><strong>Walking</strong></td>
-<td><code>self:blocks_walking()</code></td>
-<td><code>self:set_blocks_walking(on)</code></td>
-</tr>
-<tr>
-<td><strong>Stops bullets</strong></td>
-<td><code>self:stops_bullets()</code></td>
-<td><code>self:set_stops_bullets(on)</code></td>
-</tr>
-</tbody></table></div>
-<p>A hidden object reads false for the last two, because it stops nothing. A prefab reads true if any
-of its parts does. These two are only reliable on objects a script can reach: ones with a script,
-or ones a script names.</p>
-<h3 id="its-settings-and-links">Its settings and links</h3>
-<div class="table-scroll" tabindex="0"><table>
-<thead>
-<tr>
-<th>You write</th>
-<th>What you get</th>
-</tr>
-</thead>
-<tbody><tr>
 <td><code>self.settings.name</code></td>
 <td>A value from the <strong>Settings</strong> box. Writing it changes it.</td>
 </tr>
 <tr>
-<td><code>pairs(self.settings)</code></td>
-<td>Every setting, to loop over</td>
+<td><code>self:position()</code></td>
+<td><code>{x, y, z}</code> in centimetres, y up. For a prefab, the middle of its parts.</td>
+</tr>
+<tr>
+<td><code>self:show()</code>, <code>self:hide()</code></td>
+<td>Shows or hides it. Hidden, it blocks nothing and its volumes stop working.</td>
+</tr>
+<tr>
+<td><code>self:set_blocks_walking(on)</code>, <code>self:set_stops_bullets(on)</code></td>
+<td>The other switches of its <strong>In the game</strong> box</td>
+</tr>
+<tr>
+<td><code>self:part(&quot;Door&quot;)</code>, <code>self:parts()</code></td>
+<td>One of its parts, or all of them</td>
 </tr>
 <tr>
 <td><code>self:links(&quot;name&quot;)</code></td>
-<td>The objects it links to, as a list</td>
+<td>The objects it links to, as a list (<a href="#links">Links</a>)</td>
 </tr>
 <tr>
-<td><code>self:linked_from(&quot;name&quot;)</code></td>
-<td>The objects that link to it, as a list</td>
+<td><code>self:on(&quot;hit&quot;, fn)</code>, <code>self:send(&quot;name&quot;, data)</code></td>
+<td>Listening and sending (<a href="#talking-between-objects">Talking between objects</a>)</td>
 </tr>
 </tbody></table></div>
-<p><code>&quot;name&quot;</code> is your own <code>---@link</code>, or one of the game&#39;s:</p>
-<div class="table-scroll" tabindex="0"><table>
-<thead>
-<tr>
-<th>Link</th>
-<th>In the editor</th>
-<th>On</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>&quot;power&quot;</code></td>
-<td><strong>Power switch</strong></td>
-<td>Anything that needs power</td>
-</tr>
-<tr>
-<td><code>&quot;traps&quot;</code></td>
-<td><strong>Traps</strong></td>
-<td>Trap switches</td>
-</tr>
-<tr>
-<td><code>&quot;siblings&quot;</code></td>
-<td><strong>Opens with</strong></td>
-<td>Doors and debris</td>
-</tr>
-<tr>
-<td><code>&quot;spawns&quot;</code></td>
-<td><strong>Window spawns</strong></td>
-<td>Barricades</td>
-</tr>
-</tbody></table></div>
-<pre><code class="language-lua">local trap = boz.get(&quot;Lobby_Trap&quot;)
-for _, switch in ipairs(trap:linked_from(&quot;traps&quot;)) do
-    log(switch.name .. &quot; runs this trap&quot;)
-end
-</code></pre>
-<h3 id="its-parts">Its parts</h3>
-<div class="table-scroll" tabindex="0"><table>
-<thead>
-<tr>
-<th>You write</th>
-<th>What you get</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>self:part(&quot;Door&quot;)</code></td>
-<td>One part, as its class</td>
-</tr>
-<tr>
-<td><code>self:parts()</code></td>
-<td>A list of <code>{name =, object =}</code></td>
-</tr>
-</tbody></table></div>
-<h3 id="listening-and-sending">Listening and sending</h3>
-<div class="table-scroll" tabindex="0"><table>
-<thead>
-<tr>
-<th>You write</th>
-<th>What it does</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>self:on(&quot;hit&quot;, fn)</code></td>
-<td>Calls <code>fn(object, ...)</code> when the event happens to it</td>
-</tr>
-<tr>
-<td><code>self:send(&quot;name&quot;, data)</code></td>
-<td>The same as <code>boz.send</code></td>
-</tr>
-</tbody></table></div>
-<p>Volumes have <a href="#reading-and-changing-a-volume">their own values</a>, and each game prefab adds its
-methods on <a href="game-prefabs.html">Game prefabs</a>. There&#39;s no way to move or turn an object from a script
-yet.</p>
+<p>Everything else (classes, rotation, moving, animations) is in the
+<a href="scripting.html#objects">Scripting reference</a>. Each game prefab adds its own methods on
+<a href="game-prefabs.html">Game prefabs</a>.</p>
+<p>An object only changes during play if a script can reach it: one with a script, or one a script
+names (<a href="#doing-things">Doing things</a>). On anything else, <code>show</code> and <code>hide</code> do nothing.</p>
 <h2 id="hooks">Hooks</h2>
 <p>These are the hooks a prefab has. You only write the ones you need.</p>
 <div class="table-scroll" tabindex="0"><table>
@@ -483,12 +389,12 @@ yet.</p>
 </tr>
 <tr>
 <td><code>usable(player, volume)</code></td>
-<td>Before a use costs anything: return false to refuse it</td>
-<td>A <strong>Use</strong> volume</td>
+<td>Before a use costs anything, or a shot counts: return false to refuse it</td>
+<td>A <strong>Use</strong> or <strong>Hit</strong> volume</td>
 </tr>
 <tr>
 <td><code>on_hit(player, volume)</code></td>
-<td>Something is shot</td>
+<td>It&#39;s shot, blown up or hit by a projectile</td>
 <td>A <strong>Hit</strong> volume</td>
 </tr>
 <tr>
@@ -544,6 +450,9 @@ return Button
 <p>Runs before a use takes the volume&#39;s <strong>Cost</strong>. Return <code>false</code> and a reason to refuse it: nothing
 is paid, <code>on_use</code> doesn&#39;t run, and the prompt shows the reason instead of the cost. Use it for
 anything that is sometimes not ready, so players never pay for nothing.</p>
+<p>When two Use volumes are close together, the game offers the nearest one. If that one refuses (or
+is hidden), the prompt goes to the nearest one that can be used, so a refused volume never blocks
+its neighbour.</p>
 <pre><code class="language-lua">local Shrine = boz.Prefab:extend(&quot;Shrine&quot;)
 
 function Shrine:usable(player, volume)
@@ -555,8 +464,23 @@ end
 
 return Shrine
 </code></pre>
+<p><code>usable</code> is asked about shots too. If the prefab has a <strong>Hit</strong> volume, returning <code>false</code> also
+ignores shots at it, and <code>on_hit</code> doesn&#39;t run. <code>volume</code> says which part is asking, so a prefab can
+take shots and refuse uses (or the other way round):</p>
+<pre><code class="language-lua">function Shrine:usable(player, volume)
+    if volume == &quot;Target&quot; then
+        return true                      -- shots always count
+    end
+    if self._used_this_round then
+        return false, &quot;Come back next round&quot;
+    end
+    return true
+end
+</code></pre>
 <h3 id="on_hit">on_hit</h3>
-<p>Runs when a <strong>Hit</strong> volume is shot.</p>
+<p>Runs when a <strong>Hit</strong> volume is shot, caught in an explosion (a grenade, say), or hit by a
+projectile (the Ray Gun, an upgraded pistol) that lands within 1 m of the volume&#39;s middle. One shot
+counts once, even if it hits several times.</p>
 <pre><code class="language-lua">local Target = boz.Prefab:extend(&quot;Target&quot;)
 
 function Target:on_hit(player, volume)
@@ -669,40 +593,9 @@ things for a prefab: see <a href="how-a-map-works.html#zones">Zones</a> and <a h
 <code>self:part(&quot;Keypad&quot;):hide()</code> switches off just one.</p>
 <h3 id="reading-and-changing-a-volume">Reading and changing a volume</h3>
 <p>A volume is a <code>boz.Volume</code>. It has everything in <a href="#what-every-object-has">What every object has</a>,
-and every setting from the editor:</p>
-<div class="table-scroll" tabindex="0"><table>
-<thead>
-<tr>
-<th>You write</th>
-<th>What you get</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>volume:type()</code></td>
-<td><code>&quot;trigger&quot;</code>, <code>&quot;hit&quot;</code> or <code>&quot;use&quot;</code></td>
-</tr>
-<tr>
-<td><code>volume:set_off_by()</code></td>
-<td><code>&quot;players&quot;</code>, <code>&quot;zombies&quot;</code> or <code>&quot;anyone&quot;</code></td>
-</tr>
-<tr>
-<td><code>volume:once()</code></td>
-<td>True when <strong>Only once</strong> is on</td>
-</tr>
-<tr>
-<td><code>volume:used()</code></td>
-<td>True once it has fired</td>
-</tr>
-<tr>
-<td><code>volume:prompt()</code>, <code>volume:set_prompt(text)</code></td>
-<td>The <strong>Prompt</strong></td>
-</tr>
-<tr>
-<td><code>volume:cost()</code>, <code>volume:set_cost(points)</code></td>
-<td>The <strong>Cost</strong></td>
-</tr>
-</tbody></table></div>
-<p>A new prompt shows the next time a player reaches the volume.</p>
+and reads and changes its editor settings: <code>prompt()</code> / <code>set_prompt(text)</code>, <code>cost()</code> /
+<code>set_cost(points)</code>, and the rest in the <a href="scripting.html#volumes">Scripting reference</a>. A new prompt
+shows the next time a player reaches the volume.</p>
 <pre><code class="language-lua">local Shrine = boz.Prefab:extend(&quot;Shrine&quot;)
 
 function Shrine:on_use(player, volume)
@@ -838,7 +731,57 @@ your link. Click <strong>+</strong> to search, or select objects and use <strong
 <p><code>self:links(&quot;name&quot;)</code> always gives a list, even for <code>one</code>:</p>
 <pre><code class="language-lua">local target = self:links(&quot;target&quot;)[1]
 </code></pre>
-<p>The kind limits what can be linked:</p>
+<p>The game prefabs have links of their own, which scripts read the same way:</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Link</th>
+<th>In the editor</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&quot;power&quot;</code></td>
+<td><strong>Power switch</strong></td>
+<td>Anything that needs power</td>
+</tr>
+<tr>
+<td><code>&quot;traps&quot;</code></td>
+<td><strong>Traps</strong></td>
+<td>Trap switches</td>
+</tr>
+<tr>
+<td><code>&quot;siblings&quot;</code></td>
+<td><strong>Opens with</strong></td>
+<td>Doors and debris</td>
+</tr>
+<tr>
+<td><code>&quot;spawns&quot;</code></td>
+<td><strong>Window spawns</strong></td>
+<td>Window barricades</td>
+</tr>
+<tr>
+<td><code>&quot;zones&quot;</code></td>
+<td><strong>Opens zones</strong></td>
+<td>Doors, debris and dropdowns</td>
+</tr>
+<tr>
+<td><code>&quot;zone&quot;</code></td>
+<td><strong>Zone</strong></td>
+<td>Zombie spawns</td>
+</tr>
+<tr>
+<td><code>&quot;destination&quot;</code>, <code>&quot;stop_over&quot;</code></td>
+<td><strong>Destination</strong>, <strong>Stop over at</strong></td>
+<td>Teleporters</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-lua">local trap = boz.get(&quot;Lobby_Trap&quot;)
+for _, switch in ipairs(trap:linked_from(&quot;traps&quot;)) do
+    log(switch.name .. &quot; runs this trap&quot;)
+end
+</code></pre>
+<p>The kind in a <code>---@link</code> line limits what can be linked:</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -939,42 +882,9 @@ lift:move_by({x = 0, y = 300, z = 0}, {seconds = 4, done = function()
 end})
 boz.get(&quot;Statue&quot;):turn_by(90, {seconds = 2})
 </code></pre>
-<div class="table-scroll" tabindex="0"><table>
-<thead>
-<tr>
-<th>Call</th>
-<th>What it does</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>move_to(position or object, options)</code></td>
-<td>Moves it there.</td>
-</tr>
-<tr>
-<td><code>move_by({x, y, z}, options)</code></td>
-<td>Moves it by that much (centimetres; <code>y</code> is up).</td>
-</tr>
-<tr>
-<td><code>turn_to(degrees, options)</code></td>
-<td>Turns it to face that way (about the vertical axis).</td>
-</tr>
-<tr>
-<td><code>turn_by(degrees, options)</code></td>
-<td>Turns it by that much (positive turns left, seen from above).</td>
-</tr>
-<tr>
-<td><code>set_position(position)</code>, <code>set_rotation(degrees)</code></td>
-<td>Puts it there at once.</td>
-</tr>
-<tr>
-<td><code>moving()</code></td>
-<td>True while it glides.</td>
-</tr>
-<tr>
-<td><code>stop()</code></td>
-<td>Stops a glide where it is.</td>
-</tr>
-</tbody></table></div>
+<p><code>move_to</code> moves it to a position or another object, <code>move_by</code> by an offset, <code>turn_to</code> and
+<code>turn_by</code> turn it about the vertical axis; the rest are in the
+<a href="scripting.html#objects">Scripting reference</a>.</p>
 <p>Options: <code>seconds</code> (glide over that time; without it, it jumps), <code>rotation</code> (turn while moving),
 <code>ride</code> (players standing on it ride along; on by default), <code>done(object)</code> (called when it
 arrives).</p>
@@ -1253,73 +1163,17 @@ return Exit
 <p>The game shows its own game over and results; scripts hear <code>match_ended</code> with <code>win = true</code>, so
 you can show your own message first.</p>
 <h2 id="when-something-goes-wrong">When something goes wrong</h2>
-<p><strong>Nothing happens at all.</strong> Open the editor&#39;s <strong>Log</strong> area or <code>boz-log.txt</code> in the client folder.
-A script error shows there with its line, once, and it never crashes the game: the rest of your
-scripts keep running. A call with a wrong argument (<code>give_points(&quot;lots&quot;)</code>) logs where it happened
-and does nothing. Add <code>log(&quot;here&quot;)</code> to see
-if a hook runs at all.</p>
-<div class="table-scroll" tabindex="0"><table>
-<thead>
-<tr>
-<th>What you see</th>
-<th>Why</th>
-<th>Fix</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Log says the script must return a class</td>
-<td>The last line is missing</td>
-<td>End with <code>return Name</code></td>
-</tr>
-<tr>
-<td><code>attempt to index a nil value (local &#39;self&#39;)</code></td>
-<td>A dot where a colon goes</td>
-<td><code>function Skull:on_hit</code>, <code>self:hide()</code></td>
-</tr>
-<tr>
-<td>A game prefab stopped working, or the log names <code>_handle</code> or <code>_piece</code></td>
-<td>The use wasn&#39;t handed back correctly</td>
-<td>See <a href="game-prefabs.html#handing-it-back-to-the-game">Handing it back to the game</a></td>
-</tr>
-<tr>
-<td><code>on_hit</code> never runs</td>
-<td>The prefab has no <strong>Hit</strong> volume, the volume is too small, or a model in front of it takes the shot</td>
-<td>Add or resize it. <strong>Volumes</strong> in the tool settings bar helps.</td>
-</tr>
-<tr>
-<td><code>on_use</code> never runs</td>
-<td>No <strong>Use</strong> volume, or the player can&#39;t afford its <strong>Cost</strong></td>
-<td>Check both</td>
-</tr>
-<tr>
-<td><code>hide()</code> does nothing</td>
-<td>No script names the object, so the build baked it</td>
-<td>Name it in a script (<code>boz.get(&quot;Name&quot;)</code>)</td>
-</tr>
-<tr>
-<td>A new setting isn&#39;t in the panel</td>
-<td>The panel wasn&#39;t reloaded</td>
-<td>Press <strong>Reload</strong> in the Script box</td>
-</tr>
-<tr>
-<td><code>who:message</code> errors in <code>on_enter</code></td>
-<td>A zombie set it off</td>
-<td>Check <code>who.zombie</code> first, or set <strong>Set off by</strong> to Players</td>
-</tr>
-<tr>
-<td><code>boz.get</code> gives something that does nothing</td>
-<td>The name is wrong</td>
-<td>Names are the ones in the outliner; parts are <code>Prefab.Part</code></td>
-</tr>
-</tbody></table></div>
-<p>The <strong>Problems</strong> panel checks the map before you build: <strong>Project → Check for problems</strong>.</p>
+<p>Open the editor&#39;s <strong>Log</strong> area (or <code>boz-log.txt</code> in the client folder): a script error shows there
+with the file and line, and the rest of your scripts keep running. Add <code>log(&quot;here&quot;)</code> to see whether
+a hook runs at all. <a href="troubleshooting.html#script-errors">Troubleshooting</a> lists the common errors and
+their fixes.</p>
 <p>Next: <a href="game-prefabs.html">Game prefabs</a> to change the game&#39;s own objects, or the
 <a href="events.html">Events</a> table.</p>
 
             </article>
             <div class="doc-pagination" role="navigation" aria-label="Previous and next page">
-              <a class="doc-prev" href="how-a-map-works.html"><small>PREVIOUS</small><span>← How a map works</span></a>
-              <a class="doc-next" href="game-prefabs.html"><small>NEXT</small><span>Game prefabs →</span></a>
+              <a class="doc-prev" href="weapons-and-assets.html"><small>PREVIOUS</small><span>← Weapons &amp; assets</span></a>
+              <a class="doc-next" href="events.html"><small>NEXT</small><span>Events →</span></a>
             </div>
             <div class="doc-discord">
               <p><strong>Stuck, or want to show your work?</strong> Modders hang out on the Discord.</p>
@@ -1331,16 +1185,11 @@ if a hook runs at all.</p>
             <a href="#what-a-prefab-is">What a prefab is</a>
             <a href="#make-one-in-the-editor">Make one in the editor</a>
             <a href="#save-it-to-the-library" class="sub">Save it to the library</a>
+            <a href="#lua-in-five-minutes">Lua in five minutes</a>
             <a href="#your-first-script">Your first script</a>
             <a href="#choosing-a-template">Choosing a template</a>
             <a href="#the-shape-of-a-script">The shape of a script</a>
             <a href="#what-every-object-has">What every object has</a>
-            <a href="#who-it-is" class="sub">Who it is</a>
-            <a href="#where-it-is" class="sub">Where it is</a>
-            <a href="#its-in-the-game-box" class="sub">Its In the game box</a>
-            <a href="#its-settings-and-links" class="sub">Its settings and links</a>
-            <a href="#its-parts" class="sub">Its parts</a>
-            <a href="#listening-and-sending" class="sub">Listening and sending</a>
             <a href="#hooks">Hooks</a>
             <a href="#start" class="sub">start</a>
             <a href="#on_use" class="sub">on_use</a>

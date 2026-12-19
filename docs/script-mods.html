@@ -23,7 +23,7 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="BOZ Redux: Black Ops Zombies Mobile on PC" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Script mods","description":"A script mod has no map. It changes the game for every map: new rules, cheats, settings in the pause menu, windows over the game, or your own code inside…","url":"https://boz-redux.com/docs/script-mods.html","dateModified":"2026-11-16T22:05:41.140Z","inLanguage":"en","image":"https://boz-redux.com/assets/og-image.png","isPartOf":{"@type":"WebSite","@id":"https://boz-redux.com/#website","name":"BOZ Redux","url":"https://boz-redux.com/"},"publisher":{"@type":"Organization","name":"BOZ Redux","url":"https://boz-redux.com/"},"about":{"@type":"SoftwareApplication","name":"BOZ Redux SDK"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://boz-redux.com/docs/"},{"@type":"ListItem","position":2,"name":"Script mods","item":"https://boz-redux.com/docs/script-mods.html"}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Script mods","description":"A script mod has no map. It changes the game for every map: new rules, cheats, settings in the pause menu, windows over the game, or your own code inside…","url":"https://boz-redux.com/docs/script-mods.html","dateModified":"2026-12-13T02:41:13.268Z","inLanguage":"en","image":"https://boz-redux.com/assets/og-image.png","isPartOf":{"@type":"WebSite","@id":"https://boz-redux.com/#website","name":"BOZ Redux","url":"https://boz-redux.com/"},"publisher":{"@type":"Organization","name":"BOZ Redux","url":"https://boz-redux.com/"},"about":{"@type":"SoftwareApplication","name":"BOZ Redux SDK"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://boz-redux.com/docs/"},{"@type":"ListItem","position":2,"name":"Script mods","item":"https://boz-redux.com/docs/script-mods.html"}]}]}</script>
     <link rel="preload" href="../assets/fonts/BarlowCondensed-Bold.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="../assets/fonts/Barlow-Regular.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="stylesheet" href="../styles.css" />
@@ -86,29 +86,30 @@
               <p class="docs-label">START HERE</p>
               <a href="index.html">Introduction</a>
               <a href="getting-started.html">Getting started</a>
+              <a href="blender-basics.html">Blender basics</a>
+              <a href="first-full-map.html">Your first full map</a>
               <a href="android.html">Playing on Android</a>
+              <a href="glossary.html">Glossary</a>
+              <a href="troubleshooting.html">Troubleshooting</a>
 
+              <p class="docs-label">BUILDING MAPS</p>
               <a href="how-a-map-works.html">How a map works</a>
-
-              <p class="docs-label">PREFABS</p>
-              <a href="prefabs.html">Prefabs</a>
-              <a href="game-prefabs.html">Game prefabs</a>
-              <a href="events.html">Events</a>
-              <a href="coop-scripting.html">Scripts in co-op</a>
-
-              <p class="docs-label">SCRIPTING</p>
-              <a href="scripting.html">Scripting reference</a>
-              <a href="script-mods.html" class="current" aria-current="page">Script mods</a>
-
-              <p class="docs-label">THE EDITOR</p>
               <a href="editor.html">The editor</a>
+              <a href="game-prefabs.html">Game prefabs</a>
               <a href="weapons-and-assets.html">Weapons &amp; assets</a>
 
+              <p class="docs-label">SCRIPTING</p>
+              <a href="prefabs.html">Prefabs</a>
+              <a href="events.html">Events</a>
+              <a href="scripting.html">Scripting reference</a>
+              <a href="coop-scripting.html">Scripts in co-op</a>
+              <a href="script-mods.html" class="current" aria-current="page">Script mods</a>
+              <a href="testing.html">Testing your mod</a>
+
               <p class="docs-label">REFERENCE</p>
+              <a href="sdk-reference.html">SDK reference</a>
               <a href="console-reference.html">Console reference</a>
               <a href="game-events.html">Low-level events</a>
-              <a href="sdk-reference.html">SDK reference</a>
-              <a href="testing.html">Testing your mod</a>
 
               <p class="docs-label">UNDER THE HOOD</p>
               <a href="map-internals.html">Map internals</a>
@@ -318,7 +319,7 @@ end)
 </code></pre>
 <p>The function gets the player&#39;s own copy of the file each time the game opens it. Register the
 patch in <code>main.lua</code>, before the game loads the file. </p>
-<h3 id="hooks-when-the-standard-lib-is-not-enough">Hooks: when the standard lib is not enough</h3>
+<h3 id="function-hooks-when-the-standard-library-is-not-enough">Function hooks: when the standard library is not enough</h3>
 <p>A hook runs your code when a game function is called. You can read and change its arguments,
 skip it, or change what it returns. Names come from the game definition
 (<code>gamedef/symbols/boz-1.0.11.toml</code>); each entry&#39;s <code>notes</code> describe the arguments.</p>
@@ -367,8 +368,8 @@ until it has failed 50 times. Hooks only see the game&#39;s main thread (game lo
 times per frame.</p>
 <p>Reading and writing game memory (<code>game.read</code>, <code>game.write</code>) and calling functions
 (<code>game.call</code>) are also available. They are powerful and unforgiving: a wrong address crashes the
-game. Prefer the standard lib; if you write something reusable this way, it probably belongs in
-the standard lib.</p>
+game. Prefer the standard library; if you write something reusable this way, it probably belongs in
+the standard library.</p>
 <h3 id="debugging">Debugging</h3>
 <ul>
 <li><strong><code>boz-log.txt</code></strong> (next to <code>client.ini</code>) has your <code>log(...)</code> and <code>print(...)</code> lines, every
@@ -382,9 +383,9 @@ logs the main menu&#39;s ActionScript <code>trace()</code> output and warnings.<
 </ul>
 <h3 id="mods-working-together">Mods working together</h3>
 <ul>
-<li>Every mod has its own globals and its own copy of the standard lib; copies cooperate (pause
+<li>Every mod has its own globals and its own copy of the standard library; copies cooperate (pause
 menu rows stack, hooks chain).</li>
-<li>The load order (Mods tab) decides which file wins when two mods replace the same one, and the
+<li>The load order (the launcher&#39;s <strong>MODS</strong> tab) decides which file wins when two mods replace the same one, and the
 order hooks and settings rows are added.</li>
 <li><code>shared</code> is one table every mod can read and write, for mods that want to talk to each other.</li>
 </ul>
@@ -396,7 +397,7 @@ onto the launcher, on PC and Android. See <a href="#share-a-mod">Projects and pa
 <p>A <strong>project</strong> is the editable source of one mod. It holds your Lua scripts, any replacement game
 files, and for a map everything the editor makes. <strong>Building</strong> a project makes the mod folder
 the client loads; <strong>packaging</strong> makes the same folder as a ZIP to share.</p>
-<p>The SDK app does all of this with buttons (see <a href="getting-started.html#the-sdk-app">The SDK app</a>).
+<p>The SDK app does all of this with buttons (see <a href="sdk-reference.html#the-sdk-app">The SDK app</a>).
 This section explains what happens underneath, with the matching <code>bozkit</code> commands.</p>
 <h3 id="create-a-project">Create a project</h3>
 <pre><code class="language-bash">bozkit new my-mod --id my_mod --name &quot;My mod&quot; --author &quot;Your name&quot;
@@ -644,7 +645,7 @@ if (client.api or 0) &lt; 2 then log(&quot;this client has no ... yet&quot;) end
 </tr>
 </tbody></table></div>
 <p>The game still sees bound keys unless the overlay is capturing input (see <code>overlay</code>).</p>
-<p>Actions are the game&#39;s own, whatever keys the player bound: <code>shoot</code>, <code>aim</code> (a toggle in the game), <code>reload</code>, <code>use</code>, <code>melee</code>, <code>grenade</code>, <code>tactical</code>, <code>crouch</code> (tap crouches, hold goes prone), <code>fire_mode</code>, <code>switch_weapon</code>. During a Zombies match the client turns the player&#39;s bindings into these (mouse look and movement go to the game directly). Dead Ops Arcade still uses the touchpad controls and raises no actions. The standard lib&#39;s <code>boz.input</code> wraps them.</p>
+<p>Actions are the game&#39;s own, whatever keys the player bound: <code>shoot</code>, <code>aim</code> (a toggle in the game), <code>reload</code>, <code>use</code>, <code>melee</code>, <code>grenade</code>, <code>tactical</code>, <code>crouch</code> (tap crouches, hold goes prone), <code>fire_mode</code>, <code>switch_weapon</code>. During a Zombies match the client turns the player&#39;s bindings into these (mouse look and movement go to the game directly). Dead Ops Arcade still uses the touchpad controls and raises no actions. The standard library&#39;s <code>boz.input</code> wraps them.</p>
 <h3 id="gamedef-module">gamedef module</h3>
 <p>Names from the game definition the client loaded (<code>gamedef/</code>).</p>
 <div class="table-scroll" tabindex="0"><table>
@@ -772,7 +773,8 @@ the order they were added.</p>
 </tr>
 </tbody></table></div>
 <p>Hooks fire on the game thread (game logic, menus, rendering); functions run by the game&#39;s audio or
-network threads are not hooked. An error in a handler switches that handler off.</p>
+network threads are not hooked. A handler that raises an error is logged and stays on, until it
+has failed 50 times; then it&#39;s switched off.</p>
 <pre><code class="language-lua">-- Halve all damage the player takes (illustrative: check the function and its arguments in gamedef).
 hook.add(&quot;CHealth::Damage&quot;, {before = function(call)
     call:set_arg(2, call:arg(2) // 2)
@@ -985,7 +987,7 @@ connects = [&quot;*&quot;]          # any server the player enters; or name them
 before patches.</p>
 <h3 id="shared-module">shared module</h3>
 <p><code>shared</code> is one table every mod sees (each mod&#39;s own globals are separate). Code that several
-mods carry, like the standard lib, uses it to coordinate; mods can use it to talk to each other.</p>
+mods carry, like the standard library, uses it to coordinate; mods can use it to talk to each other.</p>
 <h3 id="api-example">API example</h3>
 <pre><code class="language-lua">-- Toggle unlimited ammo with F5 and show its state in a corner.
 local boz = require(&quot;boz&quot;)
@@ -1007,8 +1009,8 @@ browser, cheats and commands.</p>
 
             </article>
             <div class="doc-pagination" role="navigation" aria-label="Previous and next page">
-              <a class="doc-prev" href="scripting.html"><small>PREVIOUS</small><span>← Scripting reference</span></a>
-              <a class="doc-next" href="editor.html"><small>NEXT</small><span>The editor →</span></a>
+              <a class="doc-prev" href="coop-scripting.html"><small>PREVIOUS</small><span>← Scripts in co-op</span></a>
+              <a class="doc-next" href="testing.html"><small>NEXT</small><span>Testing your mod →</span></a>
             </div>
             <div class="doc-discord">
               <p><strong>Stuck, or want to show your work?</strong> Modders hang out on the Discord.</p>
@@ -1022,7 +1024,7 @@ browser, cheats and commands.</p>
             <a href="#the-mod-folder" class="sub">The mod folder</a>
             <a href="#how-your-script-runs" class="sub">How your script runs</a>
             <a href="#recipes" class="sub">Recipes</a>
-            <a href="#hooks-when-the-standard-lib-is-not-enough" class="sub">Hooks: when the standard lib is not enough</a>
+            <a href="#function-hooks-when-the-standard-library-is-not-enough" class="sub">Function hooks: when the standard library is not enough</a>
             <a href="#debugging" class="sub">Debugging</a>
             <a href="#mods-working-together" class="sub">Mods working together</a>
             <a href="#sharing-your-mod" class="sub">Sharing your mod</a>

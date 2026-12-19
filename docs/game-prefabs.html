@@ -23,7 +23,7 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="BOZ Redux: Black Ops Zombies Mobile on PC" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Game prefabs","description":"Game prefabs are the game's own objects: perk machines, doors, the mystery box and the rest. Drag one in and it works with no script. Each is a class you…","url":"https://boz-redux.com/docs/game-prefabs.html","dateModified":"2026-11-08T17:43:48-06:00","inLanguage":"en","image":"https://boz-redux.com/assets/og-image.png","isPartOf":{"@type":"WebSite","@id":"https://boz-redux.com/#website","name":"BOZ Redux","url":"https://boz-redux.com/"},"publisher":{"@type":"Organization","name":"BOZ Redux","url":"https://boz-redux.com/"},"about":{"@type":"SoftwareApplication","name":"BOZ Redux SDK"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://boz-redux.com/docs/"},{"@type":"ListItem","position":2,"name":"Game prefabs","item":"https://boz-redux.com/docs/game-prefabs.html"}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Game prefabs","description":"Game prefabs are the game's own objects: perk machines, doors, the mystery box and the rest. Drag one in and it works with no script. Each is a class you…","url":"https://boz-redux.com/docs/game-prefabs.html","dateModified":"2026-12-13T02:46:00.131Z","inLanguage":"en","image":"https://boz-redux.com/assets/og-image.png","isPartOf":{"@type":"WebSite","@id":"https://boz-redux.com/#website","name":"BOZ Redux","url":"https://boz-redux.com/"},"publisher":{"@type":"Organization","name":"BOZ Redux","url":"https://boz-redux.com/"},"about":{"@type":"SoftwareApplication","name":"BOZ Redux SDK"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://boz-redux.com/docs/"},{"@type":"ListItem","position":2,"name":"Game prefabs","item":"https://boz-redux.com/docs/game-prefabs.html"}]}]}</script>
     <link rel="preload" href="../assets/fonts/BarlowCondensed-Bold.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="../assets/fonts/Barlow-Regular.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="stylesheet" href="../styles.css" />
@@ -86,29 +86,30 @@
               <p class="docs-label">START HERE</p>
               <a href="index.html">Introduction</a>
               <a href="getting-started.html">Getting started</a>
+              <a href="blender-basics.html">Blender basics</a>
+              <a href="first-full-map.html">Your first full map</a>
               <a href="android.html">Playing on Android</a>
+              <a href="glossary.html">Glossary</a>
+              <a href="troubleshooting.html">Troubleshooting</a>
 
+              <p class="docs-label">BUILDING MAPS</p>
               <a href="how-a-map-works.html">How a map works</a>
-
-              <p class="docs-label">PREFABS</p>
-              <a href="prefabs.html">Prefabs</a>
-              <a href="game-prefabs.html" class="current" aria-current="page">Game prefabs</a>
-              <a href="events.html">Events</a>
-              <a href="coop-scripting.html">Scripts in co-op</a>
-
-              <p class="docs-label">SCRIPTING</p>
-              <a href="scripting.html">Scripting reference</a>
-              <a href="script-mods.html">Script mods</a>
-
-              <p class="docs-label">THE EDITOR</p>
               <a href="editor.html">The editor</a>
+              <a href="game-prefabs.html" class="current" aria-current="page">Game prefabs</a>
               <a href="weapons-and-assets.html">Weapons &amp; assets</a>
 
+              <p class="docs-label">SCRIPTING</p>
+              <a href="prefabs.html">Prefabs</a>
+              <a href="events.html">Events</a>
+              <a href="scripting.html">Scripting reference</a>
+              <a href="coop-scripting.html">Scripts in co-op</a>
+              <a href="script-mods.html">Script mods</a>
+              <a href="testing.html">Testing your mod</a>
+
               <p class="docs-label">REFERENCE</p>
+              <a href="sdk-reference.html">SDK reference</a>
               <a href="console-reference.html">Console reference</a>
               <a href="game-events.html">Low-level events</a>
-              <a href="sdk-reference.html">SDK reference</a>
-              <a href="testing.html">Testing your mod</a>
 
               <p class="docs-label">UNDER THE HOOD</p>
               <a href="map-internals.html">Map internals</a>
@@ -117,7 +118,7 @@
             </div>
           </aside>
           <div class="doc-area">
-            <div class="breadcrumb">DOCUMENTATION / <span>PREFABS</span></div>
+            <div class="breadcrumb">DOCUMENTATION / <span>BUILDING MAPS</span></div>
             <article class="doc-content">
 <h1 id="game-prefabs">Game prefabs</h1>
 <p>Game prefabs are the game&#39;s own objects: perk machines, doors, the mystery box and the rest. Drag
@@ -499,6 +500,14 @@ over at</strong> to it: players stand on its first Spot, facing down the tunnels
 <td><strong>Wait between uses</strong></td>
 <td>Seconds it charges after a use (30). While it charges the prompt says <em>Charging</em> and a use costs nothing.</td>
 </tr>
+<tr>
+<td><strong>Plays where a player sets off (none when empty)</strong></td>
+<td>A sound played at the teleporter as a player leaves (<code>depart_sound</code>)</td>
+</tr>
+<tr>
+<td><strong>Plays where a player arrives (none when empty)</strong></td>
+<td>A sound played where the player arrives (<code>arrive_sound</code>)</td>
+</tr>
 </tbody></table></div>
 <p>The stop-over can be a <a href="#wormhole">Wormhole</a> or any object of yours.</p>
 <div class="table-scroll" tabindex="0"><table>
@@ -734,13 +743,9 @@ hears about it. <code>boz.on(&quot;perk_bought&quot;, ...)</code> still does.</p
 <td>Whole number</td>
 <td>Next move</td>
 </tr>
-<tr>
-<td><code>weapon_pool</code></td>
-<td>Weapons</td>
-<td>A list, edited with <strong>Edit…</strong></td>
-<td>Read only</td>
-</tr>
 </tbody></table></div>
+<p>Which weapons the box gives isn&#39;t a setting of each box. Every box in the map rolls from one list,
+set in the Game tab: <strong>Mystery box → Weapons (every box) → Edit…</strong> (<a href="editor.html#mystery-box">Mystery box</a>).</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -791,7 +796,8 @@ return LoudBox
 </code></pre>
 <h2 id="packapunch">PackAPunch</h2>
 <p>Upgrades the weapon in the player&#39;s hands. <strong>It needs a mystery box in the map</strong>: the build stops
-with an error otherwise. A weapon with no upgrade is refused, and nothing is paid. Set a weapon&#39;s
+with an error otherwise. The other way round matters too: a map with boxes and a power switch but
+no Pack-a-Punch can crash as the level starts, so the Problems panel warns about it. A weapon with no upgrade is refused, and nothing is paid. Set a weapon&#39;s
 upgrade with <strong>Pack-a-Punch result</strong> in the <strong>Weapons</strong> tab.</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
@@ -1063,6 +1069,9 @@ has <strong>Trap: Firepit</strong>, <strong>Trap: Electro zapper</strong> and <s
 <td>No</td>
 </tr>
 </tbody></table></div>
+<p>A trap always stops bullets, and a script can&#39;t switch that off: <code>set_stops_bullets(false)</code> and
+<code>hide()</code> leave the trap&#39;s own parts solid, because the game reads them while the trap runs. If you
+gave the trap your own mesh (<strong>Edit its model</strong>), that mesh still switches.</p>
 <p>A trap has no player use, so there&#39;s no <code>on_use</code>. Run it from something else:</p>
 <pre><code class="language-lua">local Tripwire = boz.Prefab:extend(&quot;Tripwire&quot;)
 
@@ -1225,6 +1234,8 @@ how they arrive: Window, Ground, From above, Ceiling, Climb, Dogs or Monkeys.</p
 </tbody></table></div>
 <p><strong>Off</strong> means it works once its zone is open: from the start in the starting zone, else once a
 door opens its zone (<a href="how-a-map-works.html#zones">Zones</a>).</p>
+<p>A spawn belongs to the zone box it stands in. When it stands outside its room (a window spawn
+outside the wall, say), set its <strong>Zone</strong> link to the zone it should wake with.</p>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -1254,6 +1265,194 @@ end
 
 return Alarm
 </code></pre>
+<h2 id="dropdown">Dropdown</h2>
+<p>A Dropdown is a <strong>one-way drop to a lower floor</strong>, like jumping off a ledge into the room below.
+Players walk off the edge and fly down on an arc; they can&#39;t climb back up the same way. It&#39;s the
+game&#39;s own ledge drop, from Call of the Dead.</p>
+<p><strong>Make it:</strong></p>
+<ol>
+<li>Drag <strong>Dropdown</strong> from <strong>Level markers → Dropdowns</strong>. You get a prefab with two boxes.</li>
+<li>Move the <strong>Ledge</strong> box so it sits over the edge of the upper floor, half over the floor and half
+over the drop.</li>
+<li>Move the <strong>Landing</strong> box onto the floor below, where players should come down.</li>
+<li>If the drop leads into a new area, set its <strong>Opens zones</strong> link to that area&#39;s zones, as you
+would for a door (<a href="how-a-map-works.html#zones">Zones</a>).</li>
+</ol>
+<p>A player who walks off the floor under the Ledge, in any direction, lands in the Landing.</p>
+<p><img src="images/game-prefabs-dropdown.png" alt="A Dropdown: the Ledge box hangs over the edge of the upper floor, and players fly on an arc down into the Landing box on the lower floor"></p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Zombies jump down here too</strong></td>
+<td>On (the default): zombies use the drop as well, to chase players down. Off: only players.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Build warnings</strong> show in the Problems panel, under <strong>Last build</strong>. The map still builds, but the
+drop won&#39;t work until you fix it.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>It says</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>needs its Ledge and Landing boxes</code></td>
+<td>You deleted one: drag a new Dropdown in</td>
+</tr>
+<tr>
+<td><code>its Landing is not below its Ledge</code></td>
+<td>Move the Landing down onto the lower floor</td>
+</tr>
+<tr>
+<td><code>its Ledge holds no floor edge</code></td>
+<td>Move the Ledge so it hangs over the edge of the upper floor, not over the middle of it</td>
+</tr>
+<tr>
+<td><code>its Landing holds no walkable floor</code></td>
+<td>Move the Landing onto floor people can walk on (<a href="editor.html#walkable-areas">Walkable areas</a>)</td>
+</tr>
+</tbody></table></div>
+<p>Dropdowns work on new maps only. A remix keeps the shipped level&#39;s walkable area, so the build
+leaves dropdowns out and says so.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>dropped(player)</code></td>
+<td>Runs the drop&#39;s result by hand: opens its zones and sends <code>dropped</code></td>
+</tr>
+<tr>
+<td><code>zones()</code></td>
+<td>The zones it opens, as <a href="scripting.html#zones-and-sectors">boz.Zone</a></td>
+</tr>
+</tbody></table></div>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Override</th>
+<th>When</th>
+<th>Can stop it?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>on_dropped(player)</code></td>
+<td>A player came down it (reached the Landing)</td>
+<td>No</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-lua">local Chute = boz.Dropdown:extend(&quot;Chute&quot;)
+
+function Chute:on_dropped(player)
+    player:message(&quot;Down the chute&quot;)
+end
+
+return Chute
+</code></pre>
+<p>The drop notices a player by its Landing box. If your script has its own <code>on_enter</code>, call
+<code>boz.Dropdown.on_enter(self, who, volume)</code> inside it, or the zones won&#39;t open.</p>
+<p>For a drop with no arc (a fall through a trapdoor, say), <code>player:fall()</code> still works
+(<a href="scripting.html#players">Players</a>), but a Dropdown is the better choice for a one-way path.</p>
+<h2 id="zombie-jump">Zombie jump</h2>
+<p>A Zombie jump is a <strong>shortcut for zombies only</strong>: they jump down from one spot to another, or climb
+up when the second spot is higher. Use it so zombies can follow players down a drop or up onto a
+ledge they couldn&#39;t otherwise reach. Players can&#39;t use it.</p>
+<p><strong>Make it:</strong></p>
+<ol>
+<li>Drag <strong>Zombie jump</strong> from <strong>Level markers → Zombie jumps</strong>. You get two markers.</li>
+<li>Put <strong>From</strong> at the very edge of the upper floor.</li>
+<li>Put <strong>To</strong> on the floor where they land, a little out from the wall.</li>
+</ol>
+<p><img src="images/game-prefabs-zombie-jump.png" alt="A Zombie jump: From at the edge of the upper floor, To on the floor below, and the jump between them"></p>
+<p>Zombies go only from <strong>From</strong> to <strong>To</strong>. For a way back, place a second Zombie jump the other way
+round. The markers are only handles in the editor: they aren&#39;t in the game, and scripts can&#39;t
+find them.</p>
+<p><strong>Build warnings:</strong></p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>It says</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>needs its From and To markers</code></td>
+<td>You deleted one: drag a new Zombie jump in</td>
+</tr>
+<tr>
+<td><code>its From or To is not on walkable floor</code></td>
+<td>Move it onto the floor, or <a href="editor.html#painting-the-walkable-area">paint</a> the floor walkable</td>
+</tr>
+<tr>
+<td><code>cuts through the level</code></td>
+<td>Something is in the way of the jump. Put From right at the edge of the upper floor and To further out from the wall.</td>
+</tr>
+</tbody></table></div>
+<p>Like Dropdowns, Zombie jumps work on new maps only.</p>
+<p>Don&#39;t mix it up with the <strong>Jump point</strong> in the same group: that&#39;s Call of the Dead&#39;s lighthouse
+jump for players, and only works the way that map uses it.</p>
+<h2 id="sound-emitter">Sound emitter</h2>
+<p>A Sound emitter <strong>plays a sound at its spot</strong>: a generator&#39;s hum, a radio, a fire&#39;s crackle. Drag
+<strong>Sound emitter</strong> from <strong>Level markers → Sound</strong> and put it where the sound comes from. It gets
+quieter with distance, like any sound in the game.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Sound</strong></td>
+<td>The name of the sound: one of the game&#39;s, or one of yours from the Audio tab</td>
+</tr>
+<tr>
+<td><strong>Plays from the start</strong></td>
+<td>On (the default): it plays all match. Off: it stays silent.</td>
+</tr>
+</tbody></table></div>
+<p>You can use the same sound on as many emitters as you like: the build makes sure they can all
+play at once.</p>
+<p>Scripts can&#39;t switch an emitter on or off yet. For a sound that a script starts, play it at a spot
+instead:</p>
+<pre><code class="language-lua">boz.audio.play(&quot;my_hum&quot;, boz.get(&quot;Generator&quot;):position())   -- one of your Audio tab sounds
+</code></pre>
+<h2 id="effect-emitter">Effect emitter</h2>
+<p>An Effect emitter <strong>plays one of the game&#39;s effects at its spot, all match</strong>: a fire, smoke,
+sparks, steam. It loops the way the effect does in its own map.</p>
+<p><strong>Make it:</strong></p>
+<ol>
+<li>In the <strong>Effects</strong> tab, add the effect you want to the project (from any map).</li>
+<li>Drag <strong>Effect emitter</strong> from <strong>Level markers → Effects</strong> to where the effect should be.</li>
+<li>In its <strong>Settings</strong> box, press <strong>Choose…</strong> next to <strong>Effect</strong> and pick it.</li>
+</ol>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Effect</strong></td>
+<td>The effect it plays: one of your Effects tab&#39;s</td>
+</tr>
+<tr>
+<td><strong>Size</strong></td>
+<td>How big it plays: 1 is the size it has in its own map</td>
+</tr>
+</tbody></table></div>
+<p>The build stops with a message when an emitter has no effect chosen, or names one the Effects tab
+doesn&#39;t have. For the sound of a fire, put a <a href="#sound-emitter">Sound emitter</a> next to it.</p>
 <h2 id="weapon">Weapon</h2>
 <p>A weapon isn&#39;t placed in the map, but it takes a script the same way: <strong>Weapons</strong> tab → <strong>Script</strong>.
 Weapons extend <code>boz.Weapon</code>.</p>
@@ -1312,6 +1511,10 @@ Weapons extend <code>boz.Weapon</code>.</p>
 <td><code>in_hand()</code></td>
 <td>True while in the player&#39;s hand</td>
 </tr>
+<tr>
+<td><code>upgraded()</code></td>
+<td>True when this is a Pack-a-Punched weapon</td>
+</tr>
 </tbody></table></div>
 <p>Ammo and damage calls need the player to have the weapon, and otherwise give <code>nil</code>.</p>
 <pre><code class="language-lua">local IdGun = boz.Weapon:extend(&quot;IdGun&quot;)
@@ -1329,8 +1532,8 @@ animations, sounds, numbers), see <a href="weapons-and-assets.html">Weapons &amp
 
             </article>
             <div class="doc-pagination" role="navigation" aria-label="Previous and next page">
-              <a class="doc-prev" href="prefabs.html"><small>PREVIOUS</small><span>← Prefabs</span></a>
-              <a class="doc-next" href="events.html"><small>NEXT</small><span>Events →</span></a>
+              <a class="doc-prev" href="editor.html"><small>PREVIOUS</small><span>← The editor</span></a>
+              <a class="doc-next" href="weapons-and-assets.html"><small>NEXT</small><span>Weapons &amp; assets →</span></a>
             </div>
             <div class="doc-discord">
               <p><strong>Stuck, or want to show your work?</strong> Modders hang out on the Discord.</p>
@@ -1360,6 +1563,10 @@ animations, sounds, numbers), see <a href="weapons-and-assets.html">Weapons &amp
             <a href="#wallbuy">WallBuy</a>
             <a href="#barricade">Barricade</a>
             <a href="#zombiespawn">ZombieSpawn</a>
+            <a href="#dropdown">Dropdown</a>
+            <a href="#zombie-jump">Zombie jump</a>
+            <a href="#sound-emitter">Sound emitter</a>
+            <a href="#effect-emitter">Effect emitter</a>
             <a href="#weapon">Weapon</a>
           </aside>
         </div>

@@ -189,7 +189,7 @@ end)
 The function gets the player's own copy of the file each time the game opens it. Register the
 patch in `main.lua`, before the game loads the file. 
 
-### Hooks: when the standard lib is not enough
+### Function hooks: when the standard library is not enough
 
 A hook runs your code when a game function is called. You can read and change its arguments,
 skip it, or change what it returns. Names come from the game definition
@@ -230,8 +230,8 @@ times per frame.
 
 Reading and writing game memory (`game.read`, `game.write`) and calling functions
 (`game.call`) are also available. They are powerful and unforgiving: a wrong address crashes the
-game. Prefer the standard lib; if you write something reusable this way, it probably belongs in
-the standard lib.
+game. Prefer the standard library; if you write something reusable this way, it probably belongs in
+the standard library.
 
 ### Debugging
 
@@ -246,9 +246,9 @@ the standard lib.
 
 ### Mods working together
 
-- Every mod has its own globals and its own copy of the standard lib; copies cooperate (pause
+- Every mod has its own globals and its own copy of the standard library; copies cooperate (pause
   menu rows stack, hooks chain).
-- The load order (Mods tab) decides which file wins when two mods replace the same one, and the
+- The load order (the launcher's **MODS** tab) decides which file wins when two mods replace the same one, and the
   order hooks and settings rows are added.
 - `shared` is one table every mod can read and write, for mods that want to talk to each other.
 
@@ -264,7 +264,7 @@ A **project** is the editable source of one mod. It holds your Lua scripts, any 
 files, and for a map everything the editor makes. **Building** a project makes the mod folder
 the client loads; **packaging** makes the same folder as a ZIP to share.
 
-The SDK app does all of this with buttons (see [The SDK app](getting-started.md#the-sdk-app)).
+The SDK app does all of this with buttons (see [The SDK app](sdk-reference.md#the-sdk-app)).
 This section explains what happens underneath, with the matching `bozkit` commands.
 
 ### Create a project
@@ -488,7 +488,7 @@ Clients before 0.4.0 have no `client` table.
 
 The game still sees bound keys unless the overlay is capturing input (see `overlay`).
 
-Actions are the game's own, whatever keys the player bound: `shoot`, `aim` (a toggle in the game), `reload`, `use`, `melee`, `grenade`, `tactical`, `crouch` (tap crouches, hold goes prone), `fire_mode`, `switch_weapon`. During a Zombies match the client turns the player's bindings into these (mouse look and movement go to the game directly). Dead Ops Arcade still uses the touchpad controls and raises no actions. The standard lib's `boz.input` wraps them.
+Actions are the game's own, whatever keys the player bound: `shoot`, `aim` (a toggle in the game), `reload`, `use`, `melee`, `grenade`, `tactical`, `crouch` (tap crouches, hold goes prone), `fire_mode`, `switch_weapon`. During a Zombies match the client turns the player's bindings into these (mouse look and movement go to the game directly). Dead Ops Arcade still uses the touchpad controls and raises no actions. The standard library's `boz.input` wraps them.
 
 ### gamedef module
 
@@ -545,7 +545,8 @@ Handlers receive a `call` object, valid only while the handler runs:
 | `call:address()` | both | The hooked function's address. |
 
 Hooks fire on the game thread (game logic, menus, rendering); functions run by the game's audio or
-network threads are not hooked. An error in a handler switches that handler off.
+network threads are not hooked. A handler that raises an error is logged and stays on, until it
+has failed 50 times; then it's switched off.
 
 ```lua
 -- Halve all damage the player takes (illustrative: check the function and its arguments in gamedef).
@@ -637,7 +638,7 @@ before patches.
 ### shared module
 
 `shared` is one table every mod sees (each mod's own globals are separate). Code that several
-mods carry, like the standard lib, uses it to coordinate; mods can use it to talk to each other.
+mods carry, like the standard library, uses it to coordinate; mods can use it to talk to each other.
 
 ### API example
 

@@ -61,8 +61,8 @@ Developer mod is always on in a test, so its console (`` ` `` or F1) is at hand.
 ### Playing your map later
 
 After the first Build & Run your map is a mod in the client. Press **PLAY** in the client's
-launcher and it's in the list. **PLAY SOLO** starts it, and **CO-OP ROOM** joins or hosts a room for
-that map. Players who install your packaged mod get the same choice.
+launcher and it's in the list. **SOLO** starts it, and **CO-OP** joins or hosts a room for that
+map. Players who install your packaged mod get the same choice.
 
 ## Problems
 
@@ -83,7 +83,7 @@ The **World** tab is where you build the level.
 | Group | What's in it |
 | --- | --- |
 | **Game prefabs** | Machines (perks, Pack-a-Punch, mystery box, power switch), Buying (wall buys), Doors (including **Debris**), Barricades (including **Window**), Defence (traps, trap switch), Teleporting (**Teleporter**, **Wormhole**) |
-| **Level markers** | Spawns, Jump points, Sound |
+| **Level markers** | Spawns, [Dropdowns](game-prefabs.md#dropdown), [Zombie jumps](game-prefabs.md#zombie-jump), Jump points (Call of the Dead's lighthouse jump), [Sound](game-prefabs.md#sound-emitter), [Effects](game-prefabs.md#effect-emitter) |
 | **Volumes** | Trigger, Hit, Use, [Lure point](#lure-points), [Marker](#markers), and the map's [Zone](how-a-map-works.md#zones), [Sector](how-a-map-works.md#sectors) and Portal |
 | **Models**, **Textures** | Everything from every map |
 | **My prefabs**, **My assets** | Your own |
@@ -140,8 +140,9 @@ Links point objects at each other. Each link shows who it points to, with:
 - **×** to remove one;
 - **↺** to go back to the default.
 
-Doors and Debris have **Opens zones** ([Zones](how-a-map-works.md#zones)), and a Teleporter has
-**Destination** and **Stop over at**. Your script's `---@link` lines show here too. See
+Doors, Debris and Dropdowns have **Opens zones** ([Zones](how-a-map-works.md#zones)). A Zombie
+spawn has **Zone**: the zone it wakes with, when that isn't the zone box it stands in. A Teleporter
+has **Destination** and **Stop over at**. Your script's `---@link` lines show here too. See
 [Links](prefabs.md#links).
 
 ### Prefabs
@@ -156,10 +157,22 @@ takes it apart. **Save as new prefab** stores it under **My prefabs**. Walkthrou
   chalk drawing: the weapon's own, one drawn from its model, your image, or none.
 - **Edit its model** gives a game prefab an editable copy of its mesh. It keeps its behaviour and
   the game draws your mesh. **Use the game's model** goes back.
+- **Player spawn:** the **Player 1 2 3 4** buttons pick which player starts there. Picking a
+  number another marker has swaps the two.
 - **Zombie spawn:** **Type** picks how they arrive.
 - **Window:** a barricade and a spawn, ready for you to link.
+- **Mystery box:** where a box can be. Which weapons it gives is set once for every box, in the
+  Game tab ([Mystery box](#mystery-box)).
 - **Teleporter:** a Use volume that sends players to its **Destination**, by way of its **Stop over
-  at**. Add any model as its pad. See [Teleporter](game-prefabs.md#teleporter).
+  at**. Add any model as its pad. It can play a sound where a player sets off and where they
+  arrive. See [Teleporter](game-prefabs.md#teleporter).
+- **Dropdown:** a one-way drop to a lower floor. Players who walk off the floor under its
+  **Ledge** box fly down onto its **Landing** box. See [Dropdown](game-prefabs.md#dropdown).
+- **Zombie jump:** a one-way jump (or climb) for zombies, from its **From** marker to its **To**
+  marker. See [Zombie jump](game-prefabs.md#zombie-jump).
+- **Sound emitter:** plays a sound at its spot. See [Sound emitter](game-prefabs.md#sound-emitter).
+- **Effect emitter:** plays one of the game's effects (fire, smoke, sparks) at its spot all match.
+  **Choose…** picks it from your Effects tab. See [Effect emitter](game-prefabs.md#effect-emitter).
 - **Wormhole:** the game's wormhole as your own prefab: its tunnel models and effects, and a
   **Spot** for each player. Place it out of sight and use it as a Teleporter's stop-over. Every
   part can be moved, swapped or deleted. See [Wormhole](game-prefabs.md#wormhole).
@@ -209,15 +222,22 @@ Faces are square, and a power of two from 64 to 1024 pixels (the editor resizes 
 way a player faces at a rotation of zero. Every sky you add goes into the build, so a script can
 switch to it ([boz.sky](scripting.md#bozsky)).
 
+The first build after you add or change a sky takes about half a minute longer: the build packs
+the pictures the way the game needs them. Later builds reuse that work.
+
 ### Seeing what the game sees
 
 The viewport's switches are at the left of the tool settings bar (also in the sidebar's BOZ
 tab). They switch overlays:
 
 - **Markers**;
-- **Volumes**: your trigger, use, hit, sector, zone and portal volumes, lure points and markers. Its arrow has a tick box
-  for each kind, and **Shipped level** adds the shipped level's own trigger and collision shapes;
-- **Links** between objects;
+- **Volumes**: your Trigger, Use, Hit, Sector and Portal volumes, Lure points and Markers. Its
+  arrow has a tick box for each kind, and **Shipped level** adds the shipped level's own trigger
+  and collision shapes;
+- **Links** between objects. Its arrow picks which kinds it draws: **Power**, **Traps**, **Opens
+  with**, **Window spawns**, **Zones**, **Teleporting**, **Zombie jumps**, **Dropdowns** and
+  **Script links**. Zone boxes show with **Zones**, so untick it to hide them while you work on
+  something else;
 - **Walkable** and **Collision**, which build the map and show where people can walk (blue, orange
   where a door blocks it) and what bullets hit. **Refresh** builds them again after edits.
 
@@ -232,8 +252,8 @@ wall or can't reach a room. Turn on **Show → Walkable**:
 
 #### Painting the walkable area
 
-When a model's **Walking** setting isn't enough (lumpy rocks, a ramp made of steps, a ledge Recast
-leaves out), paint over the result. Pick **Walkable paint** in the toolbar, or open it in the
+When a model's **Walking** setting isn't enough (lumpy rocks, a ramp made of steps, a ledge the
+build leaves out), paint over the result. Pick **Walkable paint** in the toolbar, or open it in the
 sidebar's BOZ tab. It works on new maps only; maps that remix a shipped level keep their navmesh.
 
 - Drag to paint, hold **Ctrl** and drag to erase, **Esc** or right click cancels a stroke.
@@ -246,7 +266,7 @@ sidebar's BOZ tab. It works on new maps only; maps that remix a shipped level ke
 | **Smooth floor** | An invisible floor at the painted height that covers the lumps under it, up to **Bumps up to** (0.6 m); anything taller still blocks. **Smoothing** evens it out, **Flat** keeps the height the stroke started at. It can bridge holes. Bullets and grenades still hit the real models. |
 | **Ramp** | Drag from one end to the other: a straight walkable slope between the two heights. |
 | **Named area** | Keeps the floor and gives it a name from **Named areas**, which starts open or closed. Scripts open and close it with [`boz.walkable`](scripting.md#bozwalkable). |
-| **Erase** | Removes paint; Recast's own result comes back. |
+| **Erase** | Removes paint; the build's own result comes back. |
 
 With **Show → Walkable** on, the tiles under the brush rebuild as you paint: blue is floor, orange
 is a door or a named area, and **pink** is floor the player spawns can't reach. **Problems** lists
@@ -254,13 +274,9 @@ player and zombie spawns that are off the floor or cut off, and paint whose mode
 **Re-drop paint** moves it onto the surface below, **Clear stale paint** removes it. After moving
 models the panel says **Models changed: Refresh to update**.
 
-Good to know:
-
-- Edges follow the paint within about 2 cm on straight lines and up to about 11 cm on diagonals
-  and curves.
-- A painted patch under about 0.64 m² on its own is dropped.
-- A tile (4.8 m square) holds up to 62 doors, blockers and named areas.
-- The paint is saved in the project's `source/walkable.json`.
+A painted patch smaller than about 80 cm square on its own is dropped, so paint generously. The
+paint is saved in the project's `source/walkable.json`. Its exact limits are in
+[Map internals](map-internals.md#navigation-meshes).
 
 It needs the navmesh helper ([Installation](getting-started.md#the-navmesh-helper)). How it works
 inside is in [Map internals](map-internals.md#navigation-meshes).
@@ -324,11 +340,11 @@ and in the Problems panel as you type.
   map's name.
 - **Starting weapon:** set in the Weapons tab (shown here).
 - **Power on at the start:** the power is on as soon as the map starts.
-- **Special behaviour:** some of the game's code checks the map's name. Pick Kino, Ascension or Call of
-  the Dead and the level manager's checks answer as that map: Kino's teleport start, Ascension's
-  round effects, Call of the Dead's snow camera and start sound (the build brings what they
-  play). Other code that compares names itself (Call of the Dead's zombies and Pack-a-Punch,
-  Ascension's attack distances) stays with those maps.
+- **Special behaviour:** some of the game's code only runs on a certain map. Pick Kino, Ascension
+  or Call of the Dead and your map gets some of that map's start-up behaviour: Kino's teleport
+  start, Ascension's round effects, Call of the Dead's snow camera and start sound. A few things
+  stay with the real maps only (Call of the Dead's zombies and Pack-a-Punch, Ascension's attack
+  distances).
 
 ### Rounds
 
@@ -362,6 +378,11 @@ Each row of the table is a round:
 Under the table, the selected round's **Speed mix** (walkers, fast walkers, runners, sprinters)
 always adds up to 100%. **Advanced** holds powered zombies (extra zombies once the power is on,
 like Kino's crawlers), the zombie type and the fog.
+
+**Crawlers after the power**, at the top of Rounds, turns those powered zombies on or off for the
+whole map. Crawlers only arrive at Zombie spawns with the **Type** **From above**: without one, a
+round with crawlers never ends, and the tab warns you. So it starts on when your map has a From
+above spawn (or is a remix), and off when it doesn't. Tick it yourself to choose.
 
 The last row is always **After that**: it plays again and again for every round past the list,
 growing each time by **Growth each round** (zombies, at once, spawn time). Its **Health** follows
@@ -401,8 +422,14 @@ death machine.
 ### Mystery box
 
 Its cost, the fire sale cost, and how many weapons it shows at least and at most when it spins. A
-box given its own cost in the World tab keeps it. The weapons it gives are the Weapons tab's box
-pool.
+box given its own cost in the World tab keeps it.
+
+**Weapons (every box)** is the list every box rolls from. **Edit…** picks them from the Weapons
+tab's list. Until you pick, every box rolls every weapon on that list except the starting weapon.
+Taking a weapon off the Weapons tab's list takes it out of the box too.
+
+A map with boxes and a power switch also needs a Pack-a-Punch, or the game can crash as the level
+starts. The Problems panel warns you.
 
 ### Hook scripts
 

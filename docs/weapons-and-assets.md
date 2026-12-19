@@ -33,16 +33,19 @@ builds. Your changes affect your map only; the game's other maps keep their weap
   change, Loop or drag the Frame slider. Change them in the Animation tab (see
   [Animations](#animations)); one you changed is marked "(edited)".
 
-- **The list** shows the project's weapons. A map made from a whole shipped level lists its guns;
-  an Empty or Debug map starts with the Colt alone. The list is what wall buys and the mystery
+- **The list** shows the project's weapons. A remix lists its shipped map's guns; a new map
+  starts with the Colt alone. The list is what wall buys and the mystery
   box offer. Icons: a pencil for a changed weapon, a plus for a new one, an arrow for one from
   another map.
 - **Import from game** adds a weapon: one of the map's own, or another map's (Call of the Dead's
   V-R11, Scavenger and Wunderwaffe DG-2, Ascension's matryoshka dolls and minigun, ...). An
   imported weapon brings its models, skins, skeleton, animations, animation state machines and
-  projectile. Its sounds, effects and special behaviour belong to its own map and are not
-  brought over: plain guns work, but a wonder weapon (V-R11, Wunderwaffe) crashes the game when
-  it hits a zombie. Give a weapon special behaviour with a Lua script (**Add script**) instead.
+  projectile. Its sounds, effects and special behaviour belong to its own map and may not all
+  come over, so try an imported wonder weapon in a match before you rely on it. Give a weapon
+  special behaviour of your own with a Lua script (**Add script**).
+- **Import all** adds every game weapon the list doesn't have yet, after asking: this map's first,
+  then the other maps', each with its models and animations. When nothing is missing it says
+  "Every weapon is listed already".
 - **New weapon** copies the selected weapon under a new name: same model and animations, your
   values.
 - **Properties** lists every field, grouped. Each shows its unit; the **?** button explains it;
@@ -54,8 +57,14 @@ builds. Your changes affect your map only; the game's other maps keep their weap
   it to go back to the Colt. It applies to this map only: other maps keep the Colt.
 - **Script** (optional) adds a Lua script for special behaviour: see below.
 
-Wall buys pick from the project's list (World tab → the wall buy's **Choose…**); a mystery box's
-**Weapon pool** (its settings → **Edit…**) picks which listed weapons it rolls.
+Wall buys pick from the project's list (World tab → the wall buy's **Choose…**). The mystery box
+rolls from one list for every box: Game tab → **Mystery box** → **Weapons (every box)** →
+**Edit…** ([Mystery box](editor.md#mystery-box)). Until you pick, it's every listed weapon except
+the starting one.
+
+Some weapons can't be switched away from once they're in hand, because their animations never
+allow it (the Wunderwaffe DG-2, whose map treats it as a power-up). Tick **Can always switch** in
+its **Properties** and the switch key works with it like any gun.
 
 Any weapon can fire a projectile instead of bullets, whatever its fire mode (automatic, shotgun,
 single shot): in **Properties**, pick its **Projectile** (one of yours from the Effects tab, or one
@@ -117,7 +126,7 @@ and back between your keys. Where you have no keys, the original plays.
 **New clip** (+) adds an animation the game doesn't have, such as a charge or an inspect. It
 starts as the idle pose; key it the same way. **Remove clip** (-) deletes one of yours. Scripts
 play a clip with `weapon:play(name)`, or play it instead of one of the game's with
-`boz.weapons.replace_animation` ([boz.weapons](scripting.md#bozweapons)). A clip ends back at idle
+`boz.weapons.replace_animation` ([boz.weapons](scripting.md#weapons)). A clip ends back at idle
 after its length.
 
 Animations are stored in the project (`source/weapons/anims/<weapon>/`: your keys to edit again,
@@ -175,8 +184,9 @@ match; the Weapons tab changes a weapon for good. Any other script can follow we
 
 ### Weapon project files
 
-The weapon list is `source/weapons/index.json`; each changed, new or imported weapon has its own
-`source/weapons/<name>.json`:
+The weapon list is `source/weapons/index.json`, which also holds the starting weapon and the
+mystery box's list (`"box"`; left out until you pick one). Each changed, new or imported weapon
+has its own `source/weapons/<name>.json`:
 
 ```json
 {"name": "mp40_heavy", "base": "mp40", "level": "", "fields": {"m_clipSize": 50,
@@ -184,11 +194,10 @@ The weapon list is `source/weapons/index.json`; each changed, new or imported we
 ```
 
 `base` is the weapon it is made from (empty: itself), `level` the map it is imported from (empty:
-this map's own), `display` its **In-game name** (Properties). The game names weapons in its
-prompts from its own text: a wall buy asks for the string id `<weapon>_S_WEAPON`
-(CIngameStatePlaying::UpdatePoiPrompt hashes the weapon's name on with `_S_WEAPON`). A new
-weapon has no entry there, so the prompt shows ">>Unknown Hash<<" until you give it an in-game
-name; the map adds that text (`boz.text`) when the level starts. Empty keeps the game's own name.
+this map's own), `display` its **In-game name** (Properties). A new weapon has no name in the
+game's own text, so a wall buy's prompt shows ">>Unknown Hash<<" until you give it an in-game
+name; the map adds that text (`boz.text`, as `<weapon>_S_WEAPON`) when the level starts. Empty
+keeps the game's own name.
 `sounds` maps sound fields to the weapon's own sounds (`{"reloadSoundSequence": "my_reload"}`,
 the Audio tab's saved sounds): the build gives the field a sound of the weapon's own and points
 the field at it ([Sounds](#a-weapons-own-sounds)).
@@ -217,8 +226,8 @@ the `likely` confidence level of the [game definition](contributing.md#conventio
 | Fire mode | `behaviour` |  | Single shot | How the weapon fires (CPlayerWeapon::CreateBehaviour). Automatic, Automatic shotgun and Death Machine keep firing while the trigger is held. Values: 0 Melee / no gun, 1 Single shot, 2 Automatic, 3 Burst, 4 Shotgun, 5 Automatic shotgun, 6 Revolver, 7 Grenade, 8 Special grenade, 9 Launcher, 10 Death Machine, 11 Claymore, 12 Monkey bomb, 15 Thundergun, 16 V-R11, 17 Wunderwaffe. |
 | Fire rate | `autoROF` | rounds/min | 0 | Automatic modes only (MP40 535, AK-74u 750). Single-shot weapons fire as fast as their fire animation plays. |
 | Burst size | `semiBurst` | rounds | 0 | Rounds per trigger pull (Burst). *Likely (from the shipped weapons).* |
-| Fires only when aiming | `requiresADS` |  | False | The trigger does nothing unless the player aims down sights. |
-| Aim assist | `autoAim` |  | True | The crosshair is pulled toward zombies. *Likely (from the shipped weapons).* |
+| Fires only when aiming | `requiresADS` |  | off | The trigger does nothing unless the player aims down sights. |
+| Aim assist | `autoAim` |  | on | The crosshair is pulled toward zombies. *Likely (from the shipped weapons).* |
 | Recoil | `recoil` |  | None | How much the view kicks per shot. Values: 0 None, 1 Light, 2 Medium, 3 Heavy. *Likely (from the shipped weapons).* |
 | Muzzle flash | `muzzleFlash` |  | 0 | The muzzle flash effect. |
 
@@ -228,10 +237,10 @@ the `likely` confidence level of the [game definition](contributing.md#conventio
 | --- | --- | --- | --- | --- |
 | Clip | `m_clipSize` | rounds | 0 | Rounds in one magazine. |
 | Reserve | `m_ammoSize` | rounds | 0 | Spare rounds carried besides the clip (Colt: 8 + 80). |
-| Reloads one at a time | `loopedReload` |  | False | Rounds go in one by one and the reload can be cut short (pump shotguns). |
-| Two shells per step | `doubleShellReload` |  | False | A looped reload loads two shells each step. *Likely (from the shipped weapons).* |
-| Taped magazines | `flipClipReload` |  | False | Every other reload uses the second (flipped) magazine animation. |
-| Ammo pickup when empty | `lightningBoltPickup` |  | False | When the weapon runs dry the pickup manager is told (shipped weapons leave it off). *Likely (from the shipped weapons).* |
+| Reloads one at a time | `loopedReload` |  | off | Rounds go in one by one and the reload can be cut short (pump shotguns). |
+| Two shells per step | `doubleShellReload` |  | off | A looped reload loads two shells each step. *Likely (from the shipped weapons).* |
+| Taped magazines | `flipClipReload` |  | off | Every other reload uses the second (flipped) magazine animation. |
+| Ammo pickup when empty | `lightningBoltPickup` |  | off | When the weapon runs dry the pickup manager is told (shipped weapons leave it off). *Likely (from the shipped weapons).* |
 
 #### Damage fields
 
@@ -246,7 +255,7 @@ the `likely` confidence level of the [game definition](contributing.md#conventio
 | Penetration | `m_penetration.m_penetrationRating` |  | 1 | How far bullets go through zombies and thin surfaces (rifles 10, shotguns 15). *Likely (from the shipped weapons).* |
 | Penetration loss | `m_penetration.m_damageFalloff` | % | 0.0 | Damage lost each time a bullet goes through something (30 to 50). *Likely (from the shipped weapons).* |
 | Penetration minimum | `m_penetration.m_damageMin` | points | 0 | Damage never drops below this after going through things. *Likely (from the shipped weapons).* |
-| Fire rounds | `incendiaryRounds` |  | False | Hits set zombies on fire (Hades, the upgraded Olympia). *Likely (from the shipped weapons).* |
+| Fire rounds | `incendiaryRounds` |  | off | Hits set zombies on fire (Hades, the upgraded Olympia). *Likely (from the shipped weapons).* |
 | Melee range | `m_meleeRange` | m | 0.0 | Reach of a melee weapon (knives 1.5). *Likely (from the shipped weapons).* |
 
 #### Accuracy fields
@@ -269,8 +278,8 @@ the `likely` confidence level of the [game definition](contributing.md#conventio
 
 | Field | Key | Unit | Default | What it does |
 | --- | --- | --- | --- | --- |
-| Projectile | `m_projectileName` |  | 0 | What a launcher or grenade throws: one of yours from the Effects tab, or the game's. |
-| Fires its projectile | `boz_fires_projectile` |  | off | Every shot launches the projectile instead of bullets, whatever the fire mode. Set by BOZ Redux, not the game. |
+| Projectile | `m_projectileName` |  | 0 | What a launcher (fire mode Launcher) or grenade throws: one of your projectiles (Effects tab) or the game's (any map's: the build brings it). |
+| Fires its projectile | `boz_fires_projectile` |  | off | Every shot launches the projectile below instead of bullets, whatever the fire mode (automatic, shotgun, single shot). Set by BOZ Redux, not the game. |
 | Launch force | `m_projectileLaunchForce` |  | 0.0 | Speed the projectile leaves with (Thundergun 3000). *Likely (from the shipped weapons).* |
 
 #### Pack-a-Punch fields
@@ -278,9 +287,15 @@ the `likely` confidence level of the [game definition](contributing.md#conventio
 | Field | Key | Unit | Default | What it does |
 | --- | --- | --- | --- | --- |
 | Pack-a-Punch result | `Upgrade` |  | 0 | The weapon Pack-a-Punch turns this one into (none: it cannot be upgraded). |
-| Pack-a-Punch sound | `m_playPAPSound` |  | False | Plays the upgraded-weapon sound when fired. *Likely (from the shipped weapons).* |
-| Once per game | `isUnique` |  | False | The mystery box gives it only once (Thundergun). *Likely (from the shipped weapons).* |
-| Weak weapon | `crappyWeapon` |  | False | Marked as a poor weapon (set on the CZ75 only). *Likely (from the shipped weapons).* |
+| Pack-a-Punch sound | `m_playPAPSound` |  | off | Plays the upgraded-weapon sound when fired. *Likely (from the shipped weapons).* |
+| Once per game | `isUnique` |  | off | The mystery box gives it only once (Thundergun). *Likely (from the shipped weapons).* |
+| Weak weapon | `crappyWeapon` |  | off | Marked as a poor weapon (set on the CZ75 only). *Likely (from the shipped weapons).* |
+
+#### Switching fields
+
+| Field | Key | Unit | Default | What it does |
+| --- | --- | --- | --- | --- |
+| Can always switch | `boz_always_switch` |  | off | The switch key swaps to the other gun even while this one is in hand. For weapons whose animations never allow switching (the Wunderwaffe: in the original a power-up weapon). Set by BOZ Redux, not the game. |
 
 #### HUD fields
 
@@ -479,6 +494,9 @@ spot on a floor with two walls marked every 50 cm, so you can judge its size. Th
 has its controls: play and pause, restart, **Speed**, loop, **moving** (the effect circles, to see
 trails) and **in the map** (play it at the 3D cursor in your map instead of the room). The preview
 updates as you change values.
+
+The game's list also has each map's own short-lived pieces, such as the lightning a hellhound
+arrives in. They're made of models, not particles, and they preview too.
 
 ### Projectiles
 

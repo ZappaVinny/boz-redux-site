@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Glossary | BOZ Redux Docs</title>
+    <meta name="description" content="The words these pages use, in a line or two each, with where to read more." />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://boz-redux.com/docs/glossary.html" />
+    <meta name="theme-color" content="#0d0e10" />
+    <link rel="icon" href="../assets/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="256x256" href="../assets/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+    <link rel="manifest" href="../site.webmanifest" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="BOZ Redux" />
+    <meta property="og:title" content="Glossary | BOZ Redux Docs" />
+    <meta property="og:description" content="The words these pages use, in a line or two each, with where to read more." />
+    <meta property="og:url" content="https://boz-redux.com/docs/glossary.html" />
+    <meta property="og:image" content="https://boz-redux.com/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="BOZ Redux: Black Ops Zombies Mobile on PC" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Glossary","description":"The words these pages use, in a line or two each, with where to read more.","url":"https://boz-redux.com/docs/glossary.html","dateModified":"2026-12-13T02:41:55.565Z","inLanguage":"en","image":"https://boz-redux.com/assets/og-image.png","isPartOf":{"@type":"WebSite","@id":"https://boz-redux.com/#website","name":"BOZ Redux","url":"https://boz-redux.com/"},"publisher":{"@type":"Organization","name":"BOZ Redux","url":"https://boz-redux.com/"},"about":{"@type":"SoftwareApplication","name":"BOZ Redux SDK"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://boz-redux.com/docs/"},{"@type":"ListItem","position":2,"name":"Glossary","item":"https://boz-redux.com/docs/glossary.html"}]}]}</script>
+    <link rel="preload" href="../assets/fonts/BarlowCondensed-Bold.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="../assets/fonts/Barlow-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <script defer src="../config.js"></script>
+    <script defer src="../app.js"></script>
+  </head>
+  <body class="is-docs">
+    <a class="skip" href="#main">Skip to content</a>
+<header>
+      <a class="brand" href="../index.html" aria-label="BOZ Redux home"
+        ><img
+          src="../assets/client-logo.png"
+          alt="BOZ Redux"
+          width="640"
+          height="260"
+      /></a>
+      <nav aria-label="Main navigation">
+        <a href="../index.html" data-nav="home"
+          >Home</a
+        ><a href="../modding.html" data-nav="modding">Modding</a
+        ><a href="../docs/index.html" data-nav="docs" class="active" aria-current="page">Documentation</a>
+      </nav>
+      <a
+        class="header-github"
+        href="https://github.com/ZappaVinny/boz-redux"
+        target="_blank"
+        rel="noopener"
+        >GitHub ↗</a
+      >
+      <a class="button header-discord" href="#discord" data-discord
+        ><span>Join </span>Discord ↗</a
+      >
+    </header>
+
+    <main id="main" tabindex="-1">
+      <div id="docs-view">
+        <button class="docs-mobile" aria-expanded="false">
+          ☰ Browse documentation
+        </button>
+        <div class="docs-shell">
+          <aside class="docs-sidebar" aria-label="Documentation navigation">
+            <div class="search-wrap">
+              <input
+                id="docs-search"
+                aria-label="Search all documentation"
+                placeholder="Search documentation…"
+                type="search"
+                autocomplete="off"
+                data-index="../docs-data.js"
+              />
+            </div>
+            <div class="search-results" aria-live="polite"></div>
+            <!--
+              The docs page list. Order here sets sidebar order and previous/next.
+              Each link's href is docs/<name>.html for docs/<name>.md (README is index.html).
+              Each link belongs to the nearest label above it (used for the breadcrumb).
+              After changing it, run `node rebuild-docs.mjs`.
+            -->
+            <div class="page-links" role="navigation" aria-label="Documentation pages">
+              <p class="docs-label">START HERE</p>
+              <a href="index.html">Introduction</a>
+              <a href="getting-started.html">Getting started</a>
+              <a href="blender-basics.html">Blender basics</a>
+              <a href="first-full-map.html">Your first full map</a>
+              <a href="android.html">Playing on Android</a>
+              <a href="glossary.html" class="current" aria-current="page">Glossary</a>
+              <a href="troubleshooting.html">Troubleshooting</a>
+
+              <p class="docs-label">BUILDING MAPS</p>
+              <a href="how-a-map-works.html">How a map works</a>
+              <a href="editor.html">The editor</a>
+              <a href="game-prefabs.html">Game prefabs</a>
+              <a href="weapons-and-assets.html">Weapons &amp; assets</a>
+
+              <p class="docs-label">SCRIPTING</p>
+              <a href="prefabs.html">Prefabs</a>
+              <a href="events.html">Events</a>
+              <a href="scripting.html">Scripting reference</a>
+              <a href="coop-scripting.html">Scripts in co-op</a>
+              <a href="script-mods.html">Script mods</a>
+              <a href="testing.html">Testing your mod</a>
+
+              <p class="docs-label">REFERENCE</p>
+              <a href="sdk-reference.html">SDK reference</a>
+              <a href="console-reference.html">Console reference</a>
+              <a href="game-events.html">Low-level events</a>
+
+              <p class="docs-label">UNDER THE HOOD</p>
+              <a href="map-internals.html">Map internals</a>
+              <a href="how-the-game-works.html">How the game works</a>
+              <a href="contributing.html">Contributing</a>
+            </div>
+          </aside>
+          <div class="doc-area">
+            <div class="breadcrumb">DOCUMENTATION / <span>START HERE</span></div>
+            <article class="doc-content">
+<h1 id="glossary">Glossary</h1>
+<p>The words these pages use, in a line or two each, with where to read more.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Asset browser</strong></td>
+<td>The list of the game&#39;s objects on the left of the World tab, ready to drag into your map. <a href="editor.html#the-asset-browser">The editor</a></td>
+</tr>
+<tr>
+<td><strong>Asset library</strong></td>
+<td>The SDK&#39;s copy of every model, texture and sound in your game, built once from your game files (the SDK app&#39;s <strong>Library</strong> page).</td>
+</tr>
+<tr>
+<td><strong>Base level</strong></td>
+<td>The shipped map a new map takes its rounds, zombie types, sounds and cameras from. Set in Build &amp; Run&#39;s ⚙. <a href="editor.html#build-run">The editor</a></td>
+</tr>
+<tr>
+<td><strong>Build &amp; Run</strong></td>
+<td>Saves your map, turns it into a mod, installs it into the client and starts the game in it. <a href="editor.html#build-run">The editor</a></td>
+</tr>
+<tr>
+<td><strong>Class</strong></td>
+<td>What a script defines: a kind of object, with its own hooks and functions. <code>boz.Prefab:extend(&quot;Skull&quot;)</code> makes a class. <a href="prefabs.html#the-shape-of-a-script">Prefabs</a></td>
+</tr>
+<tr>
+<td><strong>Client</strong></td>
+<td>The BOZ Redux program that runs the game on PC and loads mods. Its folder holds <code>mods/</code>, <code>saves/</code> and <code>boz-log.txt</code>. <a href="getting-started.html#1-the-client-and-the-game">Getting started</a></td>
+</tr>
+<tr>
+<td><strong>Console</strong></td>
+<td>The game&#39;s own settings and cheats, opened with <code>`</code> or F1 when the Developer mod is on. <a href="console-reference.html">Console reference</a></td>
+</tr>
+<tr>
+<td><strong>Developer mod</strong></td>
+<td>The SDK&#39;s example mod: a console, cheats and noclip. It&#39;s always on when you test with Build &amp; Run.</td>
+</tr>
+<tr>
+<td><strong>Dropdown</strong></td>
+<td>A one-way drop to a lower floor: players walk off a ledge and land below. <a href="game-prefabs.html#dropdown">Game prefabs</a></td>
+</tr>
+<tr>
+<td><strong>Event</strong></td>
+<td>Something that happened in the game (<code>round_started</code>, <code>power_on</code>) that scripts can react to. <a href="events.html">Events</a></td>
+</tr>
+<tr>
+<td><strong>Extend</strong></td>
+<td>Making a class from another one: yours gets everything the other has, and changes what you write. <a href="game-prefabs.html#how-extending-works">Game prefabs</a></td>
+</tr>
+<tr>
+<td><strong>Function hook</strong></td>
+<td>In a script mod, Lua that runs when one of the game&#39;s own functions does (<code>hook.add</code>). Advanced. <a href="script-mods.html">Script mods</a></td>
+</tr>
+<tr>
+<td><strong>Game panel</strong></td>
+<td>Properties → Object → <strong>Game</strong>: what the selected object is, and its In the game, Settings, Script and Links boxes.</td>
+</tr>
+<tr>
+<td><strong>Game prefab</strong></td>
+<td>One of the game&#39;s own objects: a perk machine, a door, the mystery box. It works with no script. <a href="game-prefabs.html">Game prefabs</a></td>
+</tr>
+<tr>
+<td><strong>Game tab</strong></td>
+<td>The editor tab with the map&#39;s rules: rounds, points, power-ups, the box. <a href="editor.html#game-rules">Game rules</a></td>
+</tr>
+<tr>
+<td><strong>Hand back</strong></td>
+<td>Calling the game&#39;s original from your own <code>on_use</code>, so the game still does its part: <code>boz.Door.on_use(self, player)</code>. <a href="game-prefabs.html#handing-it-back-to-the-game">Game prefabs</a></td>
+</tr>
+<tr>
+<td><strong>Hook script</strong></td>
+<td>A script that follows one event, made in the Scripts tab&#39;s <strong>BOZ › Hooks</strong>. <a href="events.html#how-to-catch-one">Events</a></td>
+</tr>
+<tr>
+<td><strong>Link</strong></td>
+<td>An object pointing at another, set in the Links box: a door&#39;s <strong>Opens zones</strong>, a switch&#39;s <strong>Traps</strong>. <a href="how-a-map-works.html#links">How a map works</a></td>
+</tr>
+<tr>
+<td><strong>Load order</strong></td>
+<td>The order of mods in the launcher&#39;s <strong>MODS</strong> tab. When two mods change the same file, the later one wins.</td>
+</tr>
+<tr>
+<td><strong>Lua</strong></td>
+<td>The language scripts are written in. <a href="prefabs.html#lua-in-five-minutes">Lua in five minutes</a></td>
+</tr>
+<tr>
+<td><strong>Mod</strong></td>
+<td>What players install: a folder or <code>.zip</code> with a <code>mod.toml</code>. A map is a mod; so is a script mod.</td>
+</tr>
+<tr>
+<td><strong>Navmesh</strong></td>
+<td>The game&#39;s name for the walkable area. Advanced pages use it.</td>
+</tr>
+<tr>
+<td><strong>New map</strong></td>
+<td>A map you build from an empty floor, from the SDK app&#39;s <strong>New map</strong> template.</td>
+</tr>
+<tr>
+<td><strong>Part</strong></td>
+<td>One piece of a prefab: a model, a volume, or another prefab. Scripts reach it by its part name, like <code>&quot;Skull.Hit&quot;</code>.</td>
+</tr>
+<tr>
+<td><strong>Point of interest</strong></td>
+<td>Anything a player can press use on. The game offers the nearest one.</td>
+</tr>
+<tr>
+<td><strong>Portal</strong></td>
+<td>A thin volume across a doorway between two sectors. <a href="how-a-map-works.html#sectors">Sectors</a></td>
+</tr>
+<tr>
+<td><strong>Prefab</strong></td>
+<td>Parts grouped into one object, with an optional script. <strong>Make prefab</strong> (Ctrl+G) makes one. <a href="prefabs.html">Prefabs</a></td>
+</tr>
+<tr>
+<td><strong>Prefab hook</strong></td>
+<td>A function in a prefab&#39;s script with a special name, run when something happens to it: <code>on_use</code>, <code>on_hit</code>, <code>start</code>. <a href="prefabs.html#hooks">Prefabs</a></td>
+</tr>
+<tr>
+<td><strong>Problems panel</strong></td>
+<td>The editor sidebar&#39;s list of what looks wrong in the map, and what the last build said. <a href="troubleshooting.html#where-to-look">Troubleshooting</a></td>
+</tr>
+<tr>
+<td><strong>Project</strong></td>
+<td>The source of one mod, kept by the SDK app. A map project builds into a map mod.</td>
+</tr>
+<tr>
+<td><strong>Remix</strong></td>
+<td>A map that starts as a whole shipped map, to change and add to. <a href="editor.html#remixing-a-shipped-map">Remixing a shipped map</a></td>
+</tr>
+<tr>
+<td><strong>Round set</strong></td>
+<td>A list of rounds made in the Game tab; each mode plays one. <a href="editor.html#rounds">Rounds</a></td>
+</tr>
+<tr>
+<td><strong>Script mod</strong></td>
+<td>A mod with Lua and no map: it changes the game everywhere. <a href="script-mods.html">Script mods</a></td>
+</tr>
+<tr>
+<td><strong>Sector</strong></td>
+<td>A room the game draws only while the camera can see into it. <a href="how-a-map-works.html#sectors">Sectors</a></td>
+</tr>
+<tr>
+<td><strong>Setting</strong></td>
+<td>A value in an object&#39;s Settings box, like a door&#39;s <strong>Cost</strong>. Your script adds its own with <code>---@setting</code>. <a href="prefabs.html#settings">Prefabs</a></td>
+</tr>
+<tr>
+<td><strong>Shipped map</strong></td>
+<td>One of the game&#39;s own maps: Kino der Toten, Call of the Dead, Ascension, the Tutorial.</td>
+</tr>
+<tr>
+<td><strong>Spawn</strong></td>
+<td>Where players start (<strong>Player spawn</strong>) or zombies come from (<strong>Zombie spawn</strong>).</td>
+</tr>
+<tr>
+<td><strong>Standard library</strong></td>
+<td>The Lua functions every script gets as <code>boz</code>: <code>boz.get</code>, <code>boz.player()</code>, the classes. <a href="scripting.html">Scripting reference</a></td>
+</tr>
+<tr>
+<td><strong>Volume</strong></td>
+<td>An invisible box. Some notice things (Trigger, Hit, Use), some mark out the map (Zone, Sector, Portal), some are points for scripts (Lure point, Marker). <a href="how-a-map-works.html">How a map works</a></td>
+</tr>
+<tr>
+<td><strong>Walkable area</strong></td>
+<td>Where players and zombies can walk. <strong>Show → Walkable</strong> draws it blue. <a href="editor.html#walkable-areas">Walkable areas</a></td>
+</tr>
+<tr>
+<td><strong>Window</strong></td>
+<td>The game prefab with a barricade (the boards) and a zombie spawn outside it. <a href="game-prefabs.html#barricade">Barricade</a></td>
+</tr>
+<tr>
+<td><strong>Zombie jump</strong></td>
+<td>A one-way shortcut only zombies take, from a From marker to a To marker. <a href="game-prefabs.html#zombie-jump">Game prefabs</a></td>
+</tr>
+<tr>
+<td><strong>Zone</strong></td>
+<td>An area of the map. Zombies only come from spawns in open zones; buying a door opens the zones behind it. <a href="how-a-map-works.html#zones">Zones</a></td>
+</tr>
+</tbody></table></div>
+
+            </article>
+            <div class="doc-pagination" role="navigation" aria-label="Previous and next page">
+              <a class="doc-prev" href="android.html"><small>PREVIOUS</small><span>← Playing on Android</span></a>
+              <a class="doc-next" href="troubleshooting.html"><small>NEXT</small><span>Troubleshooting →</span></a>
+            </div>
+            <div class="doc-discord">
+              <p><strong>Stuck, or want to show your work?</strong> Modders hang out on the Discord.</p>
+              <a class="button" href="#discord" data-discord>Join Discord ↗</a>
+            </div>
+          </div>
+          <aside class="doc-toc" aria-label="On this page">
+            <p>ON THIS PAGE</p>
+
+          </aside>
+        </div>
+      </div>
+    </main>
+
+<footer>
+      <a class="brand" href="../index.html"
+        ><img
+          src="../assets/client-logo.png"
+          alt="BOZ Redux"
+          width="640"
+          height="260"
+          loading="lazy"
+      /></a>
+      <p>BOZ Redux</p>
+      <span>Not affiliated with Activision. Game files are not included.</span
+      ><a class="footer-discord" href="#discord" data-discord>Join Discord ↗</a
+      ><a href="https://github.com/ZappaVinny/boz-redux">Source ↗</a>
+    </footer>
+<dialog id="discord-dialog">
+      <button class="dialog-close" aria-label="Close dialog">×</button>
+      <h2>Discord</h2>
+      <p>
+        The Discord invite hasn’t been added yet. Check GitHub for project
+        updates.
+      </p>
+      <a
+        class="button"
+        href="https://github.com/ZappaVinny/boz-redux"
+        target="_blank"
+        rel="noopener"
+        >Visit the project ↗</a
+      >
+    </dialog>
+  </body>
+</html>

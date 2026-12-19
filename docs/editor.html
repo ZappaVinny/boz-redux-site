@@ -23,7 +23,7 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="BOZ Redux: Black Ops Zombies Mobile on PC" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"The editor","description":"A tour of the BOZ Redux editor: what each part is for and where to find it. For the ideas behind it, read How a map works. For scripting, go to Prefabs.","url":"https://boz-redux.com/docs/editor.html","dateModified":"2026-11-28T21:06:00.816Z","inLanguage":"en","image":"https://boz-redux.com/assets/og-image.png","isPartOf":{"@type":"WebSite","@id":"https://boz-redux.com/#website","name":"BOZ Redux","url":"https://boz-redux.com/"},"publisher":{"@type":"Organization","name":"BOZ Redux","url":"https://boz-redux.com/"},"about":{"@type":"SoftwareApplication","name":"BOZ Redux SDK"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://boz-redux.com/docs/"},{"@type":"ListItem","position":2,"name":"The editor","item":"https://boz-redux.com/docs/editor.html"}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"The editor","description":"A tour of the BOZ Redux editor: what each part is for and where to find it. For the ideas behind it, read How a map works. For scripting, go to Prefabs.","url":"https://boz-redux.com/docs/editor.html","dateModified":"2026-12-13T02:41:34.806Z","inLanguage":"en","image":"https://boz-redux.com/assets/og-image.png","isPartOf":{"@type":"WebSite","@id":"https://boz-redux.com/#website","name":"BOZ Redux","url":"https://boz-redux.com/"},"publisher":{"@type":"Organization","name":"BOZ Redux","url":"https://boz-redux.com/"},"about":{"@type":"SoftwareApplication","name":"BOZ Redux SDK"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://boz-redux.com/docs/"},{"@type":"ListItem","position":2,"name":"The editor","item":"https://boz-redux.com/docs/editor.html"}]}]}</script>
     <link rel="preload" href="../assets/fonts/BarlowCondensed-Bold.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="../assets/fonts/Barlow-Regular.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="stylesheet" href="../styles.css" />
@@ -86,29 +86,30 @@
               <p class="docs-label">START HERE</p>
               <a href="index.html">Introduction</a>
               <a href="getting-started.html">Getting started</a>
+              <a href="blender-basics.html">Blender basics</a>
+              <a href="first-full-map.html">Your first full map</a>
               <a href="android.html">Playing on Android</a>
+              <a href="glossary.html">Glossary</a>
+              <a href="troubleshooting.html">Troubleshooting</a>
 
+              <p class="docs-label">BUILDING MAPS</p>
               <a href="how-a-map-works.html">How a map works</a>
-
-              <p class="docs-label">PREFABS</p>
-              <a href="prefabs.html">Prefabs</a>
-              <a href="game-prefabs.html">Game prefabs</a>
-              <a href="events.html">Events</a>
-              <a href="coop-scripting.html">Scripts in co-op</a>
-
-              <p class="docs-label">SCRIPTING</p>
-              <a href="scripting.html">Scripting reference</a>
-              <a href="script-mods.html">Script mods</a>
-
-              <p class="docs-label">THE EDITOR</p>
               <a href="editor.html" class="current" aria-current="page">The editor</a>
+              <a href="game-prefabs.html">Game prefabs</a>
               <a href="weapons-and-assets.html">Weapons &amp; assets</a>
 
+              <p class="docs-label">SCRIPTING</p>
+              <a href="prefabs.html">Prefabs</a>
+              <a href="events.html">Events</a>
+              <a href="scripting.html">Scripting reference</a>
+              <a href="coop-scripting.html">Scripts in co-op</a>
+              <a href="script-mods.html">Script mods</a>
+              <a href="testing.html">Testing your mod</a>
+
               <p class="docs-label">REFERENCE</p>
+              <a href="sdk-reference.html">SDK reference</a>
               <a href="console-reference.html">Console reference</a>
               <a href="game-events.html">Low-level events</a>
-              <a href="sdk-reference.html">SDK reference</a>
-              <a href="testing.html">Testing your mod</a>
 
               <p class="docs-label">UNDER THE HOOD</p>
               <a href="map-internals.html">Map internals</a>
@@ -117,7 +118,7 @@
             </div>
           </aside>
           <div class="doc-area">
-            <div class="breadcrumb">DOCUMENTATION / <span>THE EDITOR</span></div>
+            <div class="breadcrumb">DOCUMENTATION / <span>BUILDING MAPS</span></div>
             <article class="doc-content">
 <h1 id="the-editor">The editor</h1>
 <p>A tour of the BOZ Redux editor: what each part is for and where to find it. For the ideas behind
@@ -209,8 +210,8 @@ game is already running.</p>
 Developer mod is always on in a test, so its console (<code>`</code> or F1) is at hand.</p>
 <h3 id="playing-your-map-later">Playing your map later</h3>
 <p>After the first Build &amp; Run your map is a mod in the client. Press <strong>PLAY</strong> in the client&#39;s
-launcher and it&#39;s in the list. <strong>PLAY SOLO</strong> starts it, and <strong>CO-OP ROOM</strong> joins or hosts a room for
-that map. Players who install your packaged mod get the same choice.</p>
+launcher and it&#39;s in the list. <strong>SOLO</strong> starts it, and <strong>CO-OP</strong> joins or hosts a room for that
+map. Players who install your packaged mod get the same choice.</p>
 <h2 id="problems">Problems</h2>
 <p>The <strong>Problems</strong> panel in the sidebar has two parts:</p>
 <ul>
@@ -235,7 +236,7 @@ button that selects the object.</li>
 </tr>
 <tr>
 <td><strong>Level markers</strong></td>
-<td>Spawns, Jump points, Sound</td>
+<td>Spawns, <a href="game-prefabs.html#dropdown">Dropdowns</a>, <a href="game-prefabs.html#zombie-jump">Zombie jumps</a>, Jump points (Call of the Dead&#39;s lighthouse jump), <a href="game-prefabs.html#sound-emitter">Sound</a>, <a href="game-prefabs.html#effect-emitter">Effects</a></td>
 </tr>
 <tr>
 <td><strong>Volumes</strong></td>
@@ -309,8 +310,9 @@ it. See <a href="prefabs.html">Prefabs</a>.</p>
 <li><strong>×</strong> to remove one;</li>
 <li><strong>↺</strong> to go back to the default.</li>
 </ul>
-<p>Doors and Debris have <strong>Opens zones</strong> (<a href="how-a-map-works.html#zones">Zones</a>), and a Teleporter has
-<strong>Destination</strong> and <strong>Stop over at</strong>. Your script&#39;s <code>---@link</code> lines show here too. See
+<p>Doors, Debris and Dropdowns have <strong>Opens zones</strong> (<a href="how-a-map-works.html#zones">Zones</a>). A Zombie
+spawn has <strong>Zone</strong>: the zone it wakes with, when that isn&#39;t the zone box it stands in. A Teleporter
+has <strong>Destination</strong> and <strong>Stop over at</strong>. Your script&#39;s <code>---@link</code> lines show here too. See
 <a href="prefabs.html#links">Links</a>.</p>
 <h3 id="prefabs">Prefabs</h3>
 <p><strong>Make prefab</strong> (Ctrl+G) groups the selected models, volumes and prefabs. <strong>Ungroup</strong> (Ctrl+Alt+G)
@@ -322,10 +324,22 @@ takes it apart. <strong>Save as new prefab</strong> stores it under <strong>My p
 chalk drawing: the weapon&#39;s own, one drawn from its model, your image, or none.</li>
 <li><strong>Edit its model</strong> gives a game prefab an editable copy of its mesh. It keeps its behaviour and
 the game draws your mesh. <strong>Use the game&#39;s model</strong> goes back.</li>
+<li><strong>Player spawn:</strong> the <strong>Player 1 2 3 4</strong> buttons pick which player starts there. Picking a
+number another marker has swaps the two.</li>
 <li><strong>Zombie spawn:</strong> <strong>Type</strong> picks how they arrive.</li>
 <li><strong>Window:</strong> a barricade and a spawn, ready for you to link.</li>
+<li><strong>Mystery box:</strong> where a box can be. Which weapons it gives is set once for every box, in the
+Game tab (<a href="#mystery-box">Mystery box</a>).</li>
 <li><strong>Teleporter:</strong> a Use volume that sends players to its <strong>Destination</strong>, by way of its <strong>Stop over
-at</strong>. Add any model as its pad. See <a href="game-prefabs.html#teleporter">Teleporter</a>.</li>
+at</strong>. Add any model as its pad. It can play a sound where a player sets off and where they
+arrive. See <a href="game-prefabs.html#teleporter">Teleporter</a>.</li>
+<li><strong>Dropdown:</strong> a one-way drop to a lower floor. Players who walk off the floor under its
+<strong>Ledge</strong> box fly down onto its <strong>Landing</strong> box. See <a href="game-prefabs.html#dropdown">Dropdown</a>.</li>
+<li><strong>Zombie jump:</strong> a one-way jump (or climb) for zombies, from its <strong>From</strong> marker to its <strong>To</strong>
+marker. See <a href="game-prefabs.html#zombie-jump">Zombie jump</a>.</li>
+<li><strong>Sound emitter:</strong> plays a sound at its spot. See <a href="game-prefabs.html#sound-emitter">Sound emitter</a>.</li>
+<li><strong>Effect emitter:</strong> plays one of the game&#39;s effects (fire, smoke, sparks) at its spot all match.
+<strong>Choose…</strong> picks it from your Effects tab. See <a href="game-prefabs.html#effect-emitter">Effect emitter</a>.</li>
 <li><strong>Wormhole:</strong> the game&#39;s wormhole as your own prefab: its tunnel models and effects, and a
 <strong>Spot</strong> for each player. Place it out of sight and use it as a Teleporter&#39;s stop-over. Every
 part can be moved, swapped or deleted. See <a href="game-prefabs.html#wormhole">Wormhole</a>.</li>
@@ -370,14 +384,20 @@ faces only, for a window in a wall.</li>
 <p>Faces are square, and a power of two from 64 to 1024 pixels (the editor resizes them). Front is the
 way a player faces at a rotation of zero. Every sky you add goes into the build, so a script can
 switch to it (<a href="scripting.html#bozsky">boz.sky</a>).</p>
+<p>The first build after you add or change a sky takes about half a minute longer: the build packs
+the pictures the way the game needs them. Later builds reuse that work.</p>
 <h3 id="seeing-what-the-game-sees">Seeing what the game sees</h3>
 <p>The viewport&#39;s switches are at the left of the tool settings bar (also in the sidebar&#39;s BOZ
 tab). They switch overlays:</p>
 <ul>
 <li><strong>Markers</strong>;</li>
-<li><strong>Volumes</strong>: your trigger, use, hit, sector, zone and portal volumes, lure points and markers. Its arrow has a tick box
-for each kind, and <strong>Shipped level</strong> adds the shipped level&#39;s own trigger and collision shapes;</li>
-<li><strong>Links</strong> between objects;</li>
+<li><strong>Volumes</strong>: your Trigger, Use, Hit, Sector and Portal volumes, Lure points and Markers. Its
+arrow has a tick box for each kind, and <strong>Shipped level</strong> adds the shipped level&#39;s own trigger
+and collision shapes;</li>
+<li><strong>Links</strong> between objects. Its arrow picks which kinds it draws: <strong>Power</strong>, <strong>Traps</strong>, <strong>Opens
+with</strong>, <strong>Window spawns</strong>, <strong>Zones</strong>, <strong>Teleporting</strong>, <strong>Zombie jumps</strong>, <strong>Dropdowns</strong> and
+<strong>Script links</strong>. Zone boxes show with <strong>Zones</strong>, so untick it to hide them while you work on
+something else;</li>
 <li><strong>Walkable</strong> and <strong>Collision</strong>, which build the map and show where people can walk (blue, orange
 where a door blocks it) and what bullets hit. <strong>Refresh</strong> builds them again after edits.</li>
 </ul>
@@ -390,8 +410,8 @@ wall or can&#39;t reach a room. Turn on <strong>Show → Walkable</strong>:</p>
 <li><strong>Nothing changed after an edit:</strong> press <strong>Refresh</strong>.</li>
 </ul>
 <h4 id="painting-the-walkable-area">Painting the walkable area</h4>
-<p>When a model&#39;s <strong>Walking</strong> setting isn&#39;t enough (lumpy rocks, a ramp made of steps, a ledge Recast
-leaves out), paint over the result. Pick <strong>Walkable paint</strong> in the toolbar, or open it in the
+<p>When a model&#39;s <strong>Walking</strong> setting isn&#39;t enough (lumpy rocks, a ramp made of steps, a ledge the
+build leaves out), paint over the result. Pick <strong>Walkable paint</strong> in the toolbar, or open it in the
 sidebar&#39;s BOZ tab. It works on new maps only; maps that remix a shipped level keep their navmesh.</p>
 <ul>
 <li>Drag to paint, hold <strong>Ctrl</strong> and drag to erase, <strong>Esc</strong> or right click cancels a stroke.</li>
@@ -426,7 +446,7 @@ sidebar&#39;s BOZ tab. It works on new maps only; maps that remix a shipped leve
 </tr>
 <tr>
 <td><strong>Erase</strong></td>
-<td>Removes paint; Recast&#39;s own result comes back.</td>
+<td>Removes paint; the build&#39;s own result comes back.</td>
 </tr>
 </tbody></table></div>
 <p>With <strong>Show → Walkable</strong> on, the tiles under the brush rebuild as you paint: blue is floor, orange
@@ -434,14 +454,9 @@ is a door or a named area, and <strong>pink</strong> is floor the player spawns 
 player and zombie spawns that are off the floor or cut off, and paint whose model moved away:
 <strong>Re-drop paint</strong> moves it onto the surface below, <strong>Clear stale paint</strong> removes it. After moving
 models the panel says <strong>Models changed: Refresh to update</strong>.</p>
-<p>Good to know:</p>
-<ul>
-<li>Edges follow the paint within about 2 cm on straight lines and up to about 11 cm on diagonals
-and curves.</li>
-<li>A painted patch under about 0.64 m² on its own is dropped.</li>
-<li>A tile (4.8 m square) holds up to 62 doors, blockers and named areas.</li>
-<li>The paint is saved in the project&#39;s <code>source/walkable.json</code>.</li>
-</ul>
+<p>A painted patch smaller than about 80 cm square on its own is dropped, so paint generously. The
+paint is saved in the project&#39;s <code>source/walkable.json</code>. Its exact limits are in
+<a href="map-internals.html#navigation-meshes">Map internals</a>.</p>
 <p>It needs the navmesh helper (<a href="getting-started.html#the-navmesh-helper">Installation</a>). How it works
 inside is in <a href="map-internals.html#navigation-meshes">Map internals</a>.</p>
 <h3 id="lure-points">Lure points</h3>
@@ -509,11 +524,11 @@ file, or <strong>Capture the 3D view</strong> to take one from the editor. Witho
 map&#39;s name.</li>
 <li><strong>Starting weapon:</strong> set in the Weapons tab (shown here).</li>
 <li><strong>Power on at the start:</strong> the power is on as soon as the map starts.</li>
-<li><strong>Special behaviour:</strong> some of the game&#39;s code checks the map&#39;s name. Pick Kino, Ascension or Call of
-the Dead and the level manager&#39;s checks answer as that map: Kino&#39;s teleport start, Ascension&#39;s
-round effects, Call of the Dead&#39;s snow camera and start sound (the build brings what they
-play). Other code that compares names itself (Call of the Dead&#39;s zombies and Pack-a-Punch,
-Ascension&#39;s attack distances) stays with those maps.</li>
+<li><strong>Special behaviour:</strong> some of the game&#39;s code only runs on a certain map. Pick Kino, Ascension
+or Call of the Dead and your map gets some of that map&#39;s start-up behaviour: Kino&#39;s teleport
+start, Ascension&#39;s round effects, Call of the Dead&#39;s snow camera and start sound. A few things
+stay with the real maps only (Call of the Dead&#39;s zombies and Pack-a-Punch, Ascension&#39;s attack
+distances).</li>
 </ul>
 <h3 id="rounds">Rounds</h3>
 <p>The game has six <strong>modes</strong>: single player on easy, normal and hard, and co-op with 2, 3 or 4
@@ -579,6 +594,10 @@ round set to change them. <strong>Played in</strong> shows which modes use the s
 <p>Under the table, the selected round&#39;s <strong>Speed mix</strong> (walkers, fast walkers, runners, sprinters)
 always adds up to 100%. <strong>Advanced</strong> holds powered zombies (extra zombies once the power is on,
 like Kino&#39;s crawlers), the zombie type and the fog.</p>
+<p><strong>Crawlers after the power</strong>, at the top of Rounds, turns those powered zombies on or off for the
+whole map. Crawlers only arrive at Zombie spawns with the <strong>Type</strong> <strong>From above</strong>: without one, a
+round with crawlers never ends, and the tab warns you. So it starts on when your map has a From
+above spawn (or is a remix), and off when it doesn&#39;t. Tick it yourself to choose.</p>
 <p>The last row is always <strong>After that</strong>: it plays again and again for every round past the list,
 growing each time by <strong>Growth each round</strong> (zombies, at once, spawn time). Its <strong>Health</strong> follows
 <strong>The game&#39;s formula</strong> (10 x round x round - 150; round 20 has 3850), times the mode&#39;s Health x, or
@@ -607,16 +626,20 @@ drop is due, and drops per round. <strong>For how long:</strong> double points, 
 death machine.</p>
 <h3 id="mystery-box">Mystery box</h3>
 <p>Its cost, the fire sale cost, and how many weapons it shows at least and at most when it spins. A
-box given its own cost in the World tab keeps it. The weapons it gives are the Weapons tab&#39;s box
-pool.</p>
+box given its own cost in the World tab keeps it.</p>
+<p><strong>Weapons (every box)</strong> is the list every box rolls from. <strong>Edit…</strong> picks them from the Weapons
+tab&#39;s list. Until you pick, every box rolls every weapon on that list except the starting weapon.
+Taking a weapon off the Weapons tab&#39;s list takes it out of the box too.</p>
+<p>A map with boxes and a power switch also needs a Pack-a-Punch, or the game can crash as the level
+starts. The Problems panel warns you.</p>
 <h3 id="hook-scripts">Hook scripts</h3>
 <p>Hooks are in the <strong>Scripts</strong> tab&#39;s sidebar (<strong>BOZ &gt; Hooks</strong>): every event a script can follow,
 with <strong>Create</strong> and <strong>Open</strong>. See <a href="events.html#how-to-catch-one">How to catch one</a>.</p>
 
             </article>
             <div class="doc-pagination" role="navigation" aria-label="Previous and next page">
-              <a class="doc-prev" href="script-mods.html"><small>PREVIOUS</small><span>← Script mods</span></a>
-              <a class="doc-next" href="weapons-and-assets.html"><small>NEXT</small><span>Weapons &amp; assets →</span></a>
+              <a class="doc-prev" href="how-a-map-works.html"><small>PREVIOUS</small><span>← How a map works</span></a>
+              <a class="doc-next" href="game-prefabs.html"><small>NEXT</small><span>Game prefabs →</span></a>
             </div>
             <div class="doc-discord">
               <p><strong>Stuck, or want to show your work?</strong> Modders hang out on the Discord.</p>

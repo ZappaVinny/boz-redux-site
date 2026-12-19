@@ -1,24 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://boz-redux.com/</loc><lastmod>2026-11-14</lastmod></url>
-  <url><loc>https://boz-redux.com/modding.html</loc><lastmod>2026-11-14</lastmod></url>
-  <url><loc>https://boz-redux.com/docs/</loc><lastmod>2026-11-14</lastmod></url>
-  <url><loc>https://boz-redux.com/docs/getting-started.html</loc><lastmod>2026-11-16</lastmod></url>
+  <url><loc>https://boz-redux.com/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://boz-redux.com/modding.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://boz-redux.com/docs/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://boz-redux.com/docs/getting-started.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://boz-redux.com/docs/blender-basics.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://boz-redux.com/docs/first-full-map.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://boz-redux.com/docs/android.html</loc><lastmod>2026-11-16</lastmod></url>
-  <url><loc>https://boz-redux.com/docs/how-a-map-works.html</loc><lastmod>2026-11-14</lastmod></url>
-  <url><loc>https://boz-redux.com/docs/prefabs.html</loc><lastmod>2026-11-14</lastmod></url>
-  <url><loc>https://boz-redux.com/docs/game-prefabs.html</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://boz-redux.com/docs/events.html</loc><lastmod>2026-11-14</lastmod></url>
-  <url><loc>https://boz-redux.com/docs/coop-scripting.html</loc><lastmod>2026-11-14</lastmod></url>
-  <url><loc>https://boz-redux.com/docs/scripting.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://boz-redux.com/docs/script-mods.html</loc><lastmod>2026-11-16</lastmod></url>
-  <url><loc>https://boz-redux.com/docs/editor.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://boz-redux.com/docs/weapons-and-assets.html</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://boz-redux.com/docs/glossary.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://boz-redux.com/docs/troubleshooting.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://boz-redux.com/docs/how-a-map-works.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://boz-redux.com/docs/editor.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://boz-redux.com/docs/game-prefabs.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://boz-redux.com/docs/weapons-and-assets.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://boz-redux.com/docs/prefabs.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://boz-redux.com/docs/events.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://boz-redux.com/docs/scripting.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://boz-redux.com/docs/coop-scripting.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://boz-redux.com/docs/script-mods.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://boz-redux.com/docs/testing.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://boz-redux.com/docs/sdk-reference.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://boz-redux.com/docs/console-reference.html</loc><lastmod>2026-11-22</lastmod></url>
   <url><loc>https://boz-redux.com/docs/game-events.html</loc><lastmod>2026-11-08</lastmod></url>
-  <url><loc>https://boz-redux.com/docs/sdk-reference.html</loc><lastmod>2026-11-14</lastmod></url>
-  <url><loc>https://boz-redux.com/docs/testing.html</loc><lastmod>2026-11-14</lastmod></url>
-  <url><loc>https://boz-redux.com/docs/map-internals.html</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://boz-redux.com/docs/how-the-game-works.html</loc><lastmod>2026-11-22</lastmod></url>
-  <url><loc>https://boz-redux.com/docs/contributing.html</loc><lastmod>2026-11-14</lastmod></url>
+  <url><loc>https://boz-redux.com/docs/map-internals.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://boz-redux.com/docs/how-the-game-works.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://boz-redux.com/docs/contributing.html</loc><lastmod>2026-12-19</lastmod></url>
 </urlset>

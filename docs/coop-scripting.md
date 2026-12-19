@@ -35,10 +35,10 @@ everyone:
 | `show`, `hide`, moving objects, `boz.end_match`, HUD messages from scripts | The host does it, and every game shows it. |
 | Lures | On the host only (it runs the zombies). |
 | A key binding (`input.bind`) on a guest | Sent to the host, which runs it as that player's. |
-| `boz.local(fn)` | Only on this game: what `fn` changes or shows is not shared. |
+| `boz["local"](fn)` | Only on this game: what `fn` changes or shows is not shared. |
 
 So you write your scripts as if for one player, and they come out right for everyone. Use
-`boz.local` for things that belong to one screen:
+`boz["local"]` for things that belong to one screen:
 
 ```lua
 boz["local"](function()

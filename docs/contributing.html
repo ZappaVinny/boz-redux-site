@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Contributing | BOZ Redux Docs</title>
-    <meta name="description" content="For people who work on the SDK itself: how the repository is laid out and tested, how names from reverse engineering get into the game definition, and…" />
+    <meta name="description" content="For people who work on the SDK itself: how the repository is laid out and tested, how names from reverse engineering get into the game definition, and the…" />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://boz-redux.com/docs/contributing.html" />
     <meta name="theme-color" content="#0d0e10" />
@@ -16,14 +16,14 @@
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="BOZ Redux" />
     <meta property="og:title" content="Contributing | BOZ Redux Docs" />
-    <meta property="og:description" content="For people who work on the SDK itself: how the repository is laid out and tested, how names from reverse engineering get into the game definition, and…" />
+    <meta property="og:description" content="For people who work on the SDK itself: how the repository is laid out and tested, how names from reverse engineering get into the game definition, and the…" />
     <meta property="og:url" content="https://boz-redux.com/docs/contributing.html" />
     <meta property="og:image" content="https://boz-redux.com/assets/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="BOZ Redux: Black Ops Zombies Mobile on PC" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Contributing","description":"For people who work on the SDK itself: how the repository is laid out and tested, how names from reverse engineering get into the game definition, and…","url":"https://boz-redux.com/docs/contributing.html","dateModified":"2026-11-14T22:53:25-06:00","inLanguage":"en","image":"https://boz-redux.com/assets/og-image.png","isPartOf":{"@type":"WebSite","@id":"https://boz-redux.com/#website","name":"BOZ Redux","url":"https://boz-redux.com/"},"publisher":{"@type":"Organization","name":"BOZ Redux","url":"https://boz-redux.com/"},"about":{"@type":"SoftwareApplication","name":"BOZ Redux SDK"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://boz-redux.com/docs/"},{"@type":"ListItem","position":2,"name":"Contributing","item":"https://boz-redux.com/docs/contributing.html"}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Contributing","description":"For people who work on the SDK itself: how the repository is laid out and tested, how names from reverse engineering get into the game definition, and the…","url":"https://boz-redux.com/docs/contributing.html","dateModified":"2026-12-19T03:19:39.615Z","inLanguage":"en","image":"https://boz-redux.com/assets/og-image.png","isPartOf":{"@type":"WebSite","@id":"https://boz-redux.com/#website","name":"BOZ Redux","url":"https://boz-redux.com/"},"publisher":{"@type":"Organization","name":"BOZ Redux","url":"https://boz-redux.com/"},"about":{"@type":"SoftwareApplication","name":"BOZ Redux SDK"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://boz-redux.com/docs/"},{"@type":"ListItem","position":2,"name":"Contributing","item":"https://boz-redux.com/docs/contributing.html"}]}]}</script>
     <link rel="preload" href="../assets/fonts/BarlowCondensed-Bold.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="../assets/fonts/Barlow-Regular.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="stylesheet" href="../styles.css" />
@@ -86,29 +86,30 @@
               <p class="docs-label">START HERE</p>
               <a href="index.html">Introduction</a>
               <a href="getting-started.html">Getting started</a>
+              <a href="blender-basics.html">Blender basics</a>
+              <a href="first-full-map.html">Your first full map</a>
               <a href="android.html">Playing on Android</a>
+              <a href="glossary.html">Glossary</a>
+              <a href="troubleshooting.html">Troubleshooting</a>
 
+              <p class="docs-label">BUILDING MAPS</p>
               <a href="how-a-map-works.html">How a map works</a>
-
-              <p class="docs-label">PREFABS</p>
-              <a href="prefabs.html">Prefabs</a>
-              <a href="game-prefabs.html">Game prefabs</a>
-              <a href="events.html">Events</a>
-              <a href="coop-scripting.html">Scripts in co-op</a>
-
-              <p class="docs-label">SCRIPTING</p>
-              <a href="scripting.html">Scripting reference</a>
-              <a href="script-mods.html">Script mods</a>
-
-              <p class="docs-label">THE EDITOR</p>
               <a href="editor.html">The editor</a>
+              <a href="game-prefabs.html">Game prefabs</a>
               <a href="weapons-and-assets.html">Weapons &amp; assets</a>
 
+              <p class="docs-label">SCRIPTING</p>
+              <a href="prefabs.html">Prefabs</a>
+              <a href="events.html">Events</a>
+              <a href="scripting.html">Scripting reference</a>
+              <a href="coop-scripting.html">Scripts in co-op</a>
+              <a href="script-mods.html">Script mods</a>
+              <a href="testing.html">Testing your mod</a>
+
               <p class="docs-label">REFERENCE</p>
+              <a href="sdk-reference.html">SDK reference</a>
               <a href="console-reference.html">Console reference</a>
               <a href="game-events.html">Low-level events</a>
-              <a href="sdk-reference.html">SDK reference</a>
-              <a href="testing.html">Testing your mod</a>
 
               <p class="docs-label">UNDER THE HOOD</p>
               <a href="map-internals.html">Map internals</a>
@@ -121,7 +122,7 @@
             <article class="doc-content">
 <h1 id="contributing">Contributing</h1>
 <p>For people who work on the SDK itself: how the repository is laid out and tested, how names
-from reverse engineering get into the game definition, and where the SDK is going.</p>
+from reverse engineering get into the game definition, and the rules for changing the SDK.</p>
 <h2 id="working-on-the-sdk">Working on the SDK</h2>
 <p>How the SDK repository is laid out, how to run its tests, and which files are generated. For
 changes to the game definition (names from Ghidra), see
@@ -261,7 +262,7 @@ a new page only for a subject that is really different. Only document what works
 it, then how it works inside, at the end of the section.</p>
 <h2 id="contributing-to-the-game-definition">Contributing to the game definition</h2>
 <p>The game definition (<a href="https://github.com/ZappaVinny/boz-redux-gamedef" target="_blank" rel="noopener">boz-redux-gamedef</a>, the
-<code>gamedef/</code> submodule) is what mods and the standard lib use to find game functions and data by
+<code>gamedef/</code> submodule) is what mods and the standard library use to find game functions and data by
 name. This section is for people who want to extend it: how to build an annotated Ghidra project
 from your own copy of the game, and how names get from Ghidra into the game definition.</p>
 <p>Only knowledge is committed (names, layouts, notes), never the game&#39;s code: the Ghidra project,
@@ -416,38 +417,7 @@ comes from the game definition: a struct in <code>gamedef/symbols</code> (<code>
 Ghidra&#39;s <code>/BOZ</code> category) or a reflected field. To add one, name the field in Ghidra, export it,
 then use the name. <code>tools/bozkit/tests/test_stdlib_offsets.py</code> fails when a raw offset appears, and
 an unknown name is an error the moment the module loads, so a typo can&#39;t slip through.</p>
-<h2 id="roadmap">Roadmap</h2>
-<p>The SDK is becoming a Lua-first development suite for Zombies: a shared compiler, desktop project
-manager and Blender add-on that edit existing maps first, then create complete new maps. Dead Ops
-modding is not part of this work.</p>
-<h3 id="mod-tools-roadmap">Mod tools roadmap</h3>
-<p>What modders can&#39;t do yet and we want them to, most important first. Each item is open to anyone
-who wants to pick it up.</p>
-<ol>
-<li><strong>Spawning prefabs during play.</strong> Placing your own prefabs from a script, not only the game&#39;s
-entities.</li>
-<li><strong>More game prefabs.</strong> Turrets first, then rides: landers, the zipline and the flinger.</li>
-<li><strong>George on any map.</strong> Needs the level traits primitive in the client.</li>
-<li><strong>Custom HUD.</strong> The <strong>UI / HUD</strong> tab: HUD elements in the game&#39;s own style, with icons for custom
-perks and power-ups.</li>
-<li><strong>Custom characters.</strong> Player arms, characters and zombie models, with skeleton mapping.</li>
-<li><strong>Animated map objects.</strong> Scripts can already play an animated object&#39;s states
-(<code>play_animation</code>); next is making new animations for them in the editor, as weapons can.</li>
-<li><strong>Own weapon models at the right size.</strong> The game draws a weapon&#39;s own model bigger than the
-editor shows it; the editor and the build need to agree on the model&#39;s units.</li>
-<li><strong>Faster iteration.</strong> Reloading scripts in the running game, and <code>boz.*</code> completions in the
-editor&#39;s script window (other editors have them through <code>.luarc.json</code>).</li>
-<li><strong>Lighting and music.</strong> Baked lightmaps, and replacing the game&#39;s music.</li>
-</ol>
-<p>Done: zones, sectors and teleporting (<a href="how-a-map-works.html#zones">Zones</a>,
-<a href="how-a-map-works.html#sectors">Sectors</a>, <a href="game-prefabs.html#teleporter">Teleporter</a>), and setting
-which way a player faces after a teleport. Then, for client 0.4.0:
-<a href="coop-scripting.html">scripts in co-op</a>, <a href="prefabs.html#moving-and-turning">moving and turning objects</a>,
-scripts reaching every object they name, <a href="prefabs.html#winning-the-match">ending a match</a>,
-<a href="editor.html#lure-points">luring zombies</a>, <a href="weapons-and-assets.html#effects-and-projectiles">your own effects and
-projectiles</a>, weapon animation layers and extra
-clips, <a href="testing.html">tests</a>, and <code>boz.*</code> completions in VS Code.</p>
-<h3 id="architecture-boundary">Architecture boundary</h3>
+<h2 id="architecture-boundary">Architecture boundary</h2>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -470,7 +440,7 @@ clips, <a href="testing.html">tests</a>, and <code>boz.*</code> completions in V
 </tbody></table></div>
 <p>A missing feature moves downward only when it is reusable: mod behavior becomes a standard-library
 API when many mods need it; client code is added only for universal runtime infrastructure.</p>
-<h3 id="changing-the-api">Changing the API</h3>
+<h2 id="changing-the-api">Changing the API</h2>
 <p>Mods depend on the client&#39;s Lua API and the standard library, so neither breaks them (see
 <a href="sdk-reference.html#keeping-mods-working">Keeping mods working</a>):</p>
 <ul>
@@ -506,10 +476,8 @@ in <code>lib/boz/version.lua</code>. The SDK writes both into every mod it build
             <a href="#build-the-project" class="sub">Build the project</a>
             <a href="#save-your-work-to-the-database" class="sub">Save your work to the database</a>
             <a href="#conventions" class="sub">Conventions</a>
-            <a href="#roadmap">Roadmap</a>
-            <a href="#mod-tools-roadmap" class="sub">Mod tools roadmap</a>
-            <a href="#architecture-boundary" class="sub">Architecture boundary</a>
-            <a href="#changing-the-api" class="sub">Changing the API</a>
+            <a href="#architecture-boundary">Architecture boundary</a>
+            <a href="#changing-the-api">Changing the API</a>
           </aside>
         </div>
       </div>

@@ -74,7 +74,7 @@ own entities can start hidden or without collision; their walkable area stays as
 | `m_Cost` | 950 | Points a spin costs | editor: Cost |
 | `m_FireSaleCost` | 10 | Points a spin costs during a Fire Sale | editor |
 | `m_MinWeapons`, `m_MaxWeapons` | 4, 10 | The box moves after a random number of uses between these | editor |
-| `m_Weapons` | empty | The weapon pool (empty: the level's) | not yet: needs the Weapons tab |
+| `m_Weapons` | empty | The weapon pool (empty: the level's) | editor: Game tab → Mystery box (the build writes the map's one list into every box) |
 | `m_RefundCost`, `m_State`, timers | — | Runtime state | no |
 
 The level picks which box location is active (`CLevel` `MysteryBoxStart`, `MysteryBoxAvoid`).
@@ -140,13 +140,23 @@ The navmesh under a door is tagged with its name and closed until it opens (`CDo
 
 Player spawns are the entities named `spawn_player_1` to `_4`.
 
-#### Level markers: jump point, sound emitter
+#### Level markers: jump point, sound emitter, effect emitter
 
 | Piece | Field | Meaning | Editor |
 | --- | --- | --- | --- |
-| Jump point | `m_jumpAreaHash` | The jump area zombies cross to | no: linked by the level |
+| Jump point | `m_jumpAreaHash` | Call of the Dead's player jump (the lighthouse): the navmesh tag of the ledge polygons a player drops off (flags `0x4001`) | no: linked by the level |
+| Jump point | `m_landAreaHash` | The navmesh tag of the polygons they land on (flags `0x1`) | no; a Dropdown writes both |
 | Sound emitter | `soundName` | The sound it plays | editor: Sound |
 | Sound emitter | `StartEnabled` | Plays from the start | editor: Plays from the start |
+| Effect emitter | (the effect's own entity) | The build places the chosen effect's entity from its group | editor: Effect |
+| Effect emitter | `CIsRenderableGFXEmitter.effectScale` | How big it plays | editor: Size |
+
+A **Dropdown** compiles to a `CPlayerJumpPoint` of its own, naming `<name>_jump` and `<name>_land`
+areas that the Ledge and Landing boxes tag on the navmesh. The game's drop only takes polygon edges
+with no neighbour, so the build opens tile-border edges under a Ledge. **Zombies jump down here
+too** adds an off-mesh link (flags `0x40`) from just past the edge onto the Landing. A **Zombie
+jump** is such a link from From to To. Sound emitters that share a sound point at the map's own
+copy of it, with polyphony for all of them (`boz_emit_<hash>`).
 
 ### Volume entities
 
@@ -156,7 +166,7 @@ scripts. Each compiles to an entity made from a shipped template:
 | Volume | Made from | In the game | Script event |
 | --- | --- | --- | --- |
 | Trigger | Call of the Dead's snow trigger box (`CIsCollisionBox`, `m_Ghost` on, `CCollisionFilter`, `CEntityFlags`) | A ghost box sized by the volume | `enter` / `exit` (`CIsCollisionObject::OnCollisionEnter` / `OnCollisionExit`) |
-| Hit | Kino's musical easter egg skull (`CEasterEgg`, `CHealth`, `CIsCollisionSphere`) | A sphere of the volume's largest side, with a song of its own so it stays out of the level's easter egg | `hit` (`CEasterEgg::OnEvent`, skipped for the game) |
+| Hit | Kino's musical easter egg skull (`CEasterEgg`, `CHealth`, `CIsCollisionSphere`) | A sphere of the volume's largest side, with a song of its own so it stays out of the level's easter egg | `hit` (`CEasterEgg::OnEvent`, skipped for the game; explosions through `CHealth::Damage`, projectiles through `Projectile_Impact` within 100 cm) |
 | Use | A barricade's `CPOI` and `CIsBroadcaster`, without the barricade | A point of interest the game draws no prompt for; reach: half the size plus 75 cm | `use` (`Poi_SendUse`); the prompt and cost come from `boz.prefabs` |
 
 ### Points of interest (`CPOI`)
@@ -284,9 +294,13 @@ shipped link) follows the radius. Polygon flags and name hashes carry gameplay:
 | --- | --- | --- |
 | `0x1` | | walkable |
 | `0x2` | a door's name | floor the door blocks until it opens |
-| `0x4000` | a jump area (`CPlayerJumpPoint`) | jump point |
+| `0x4000` | a jump area (`CPlayerJumpPoint`) | the ledge a player drops off (with `0x1`: `0x4001`) |
 | `0x8` | | water (Call of the Dead) |
-| `0x40`, `0x80`, `0x100`, `0x200`, `0x1000`, `0x8000` | | further area types, not yet identified |
+| `0x40` | | an off-mesh link zombies take as a jump (see below) |
+| `0x80`, `0x100`, `0x200`, `0x1000`, `0x8000` | | further area types, not yet identified |
+
+The build gives its Dropdown and Zombie jump links `0x40`: zombies take them as a jump down, or a
+climb when the end is higher.
 
 Off-mesh connections are the zombie window crossings (one per barricade, named after the
 barricade's plank entity), climbs (`TheatreLeft_Climb_1`) and drops from balconies. They are
@@ -346,7 +360,9 @@ tile and including the tile's border so neighbours agree:
 7. Blocked cells are removed last.
 
 A map without paint builds exactly as before. Area ids are per tile, so the limit is 62 doors,
-blockers and areas per tile. Named areas switch at run time with `NavMesh_SetTagOpen`, as doors do.
+blockers and areas per tile (4.8 m square). Painted edges follow the brush within about 2 cm on
+straight lines and up to about 11 cm on diagonals and curves, and a painted patch under about
+0.64 m² on its own is dropped. Named areas switch at run time with `NavMesh_SetTagOpen`, as doors do.
 
 ### Blocking objects: cutting instead of rebuilding
 
@@ -466,7 +482,7 @@ the power switch`) and `boz_components` lists everything the entity contains. Co
 | blue | teleporter | pink | Easter egg |
 | dark red | zombie or player spawn | light blue | particle effect |
 | lime | interact point | teal | sound |
-| white | zombie jump point | grey | locator, camera, group |
+| white | player jump point | grey | locator, camera, group |
 
 Markers move, rotate and save like objects. A perk machine's glow and particles are separate
 effect markers next to it, so select them together when you move the machine. Entities attached
@@ -579,7 +595,7 @@ tab switches your edits on and off.
 3. **Import level folder** has **Include mod edits** enabled by default: groups already saved to
    your mod are loaded instead of the game's copies, exactly as the client does. Continue editing
    and save again.
-4. Start the game. New mods are enabled automatically (the launcher's Mods tab can disable
+4. Start the game. New mods are enabled automatically (the launcher's **MODS** tab can disable
    them), so the edits appear the next time the level loads.
 
 Every unknown section and unsupported resource body stays byte-identical. Editing the geometry of
@@ -594,7 +610,7 @@ menu. Any mod can be the test mod if it calls `levels.autostart_from_settings()`
 folder. Build & Run refuses to start while the game is already running, or when the test mod is
 missing or switched off. When two enabled mods replace the same file, the one loaded later wins;
 if another mod would hide your edits, Build & Run moves your mod to the end of `client.ini`'s
-`[mods] order` (the launcher's Mods tab shows the same list) and says so.
+`[mods] order` (the launcher's **MODS** tab shows the same list) and says so.
 
 The arrow buttons next to **Mod** and **Test with** list the mods already in the client; editing
 an existing mod is just choosing it there.

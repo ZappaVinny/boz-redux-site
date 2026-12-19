@@ -1,7 +1,7 @@
 # Contributing
 
 For people who work on the SDK itself: how the repository is laid out and tested, how names
-from reverse engineering get into the game definition, and where the SDK is going.
+from reverse engineering get into the game definition, and the rules for changing the SDK.
 
 ## Working on the SDK
 
@@ -109,7 +109,7 @@ it, then how it works inside, at the end of the section.
 ## Contributing to the game definition
 
 The game definition ([boz-redux-gamedef](https://github.com/ZappaVinny/boz-redux-gamedef), the
-`gamedef/` submodule) is what mods and the standard lib use to find game functions and data by
+`gamedef/` submodule) is what mods and the standard library use to find game functions and data by
 name. This section is for people who want to extend it: how to build an annotated Ghidra project
 from your own copy of the game, and how names get from Ghidra into the game definition.
 
@@ -289,42 +289,7 @@ Ghidra's `/BOZ` category) or a reflected field. To add one, name the field in Gh
 then use the name. `tools/bozkit/tests/test_stdlib_offsets.py` fails when a raw offset appears, and
 an unknown name is an error the moment the module loads, so a typo can't slip through.
 
-## Roadmap
-
-The SDK is becoming a Lua-first development suite for Zombies: a shared compiler, desktop project
-manager and Blender add-on that edit existing maps first, then create complete new maps. Dead Ops
-modding is not part of this work.
-
-### Mod tools roadmap
-
-What modders can't do yet and we want them to, most important first. Each item is open to anyone
-who wants to pick it up.
-
-1. **Spawning prefabs during play.** Placing your own prefabs from a script, not only the game's
-   entities.
-2. **More game prefabs.** Turrets first, then rides: landers, the zipline and the flinger.
-3. **George on any map.** Needs the level traits primitive in the client.
-4. **Custom HUD.** The **UI / HUD** tab: HUD elements in the game's own style, with icons for custom
-   perks and power-ups.
-5. **Custom characters.** Player arms, characters and zombie models, with skeleton mapping.
-6. **Animated map objects.** Scripts can already play an animated object's states
-   (`play_animation`); next is making new animations for them in the editor, as weapons can.
-7. **Own weapon models at the right size.** The game draws a weapon's own model bigger than the
-   editor shows it; the editor and the build need to agree on the model's units.
-8. **Faster iteration.** Reloading scripts in the running game, and `boz.*` completions in the
-   editor's script window (other editors have them through `.luarc.json`).
-9. **Lighting and music.** Baked lightmaps, and replacing the game's music.
-
-Done: zones, sectors and teleporting ([Zones](how-a-map-works.md#zones),
-[Sectors](how-a-map-works.md#sectors), [Teleporter](game-prefabs.md#teleporter)), and setting
-which way a player faces after a teleport. Then, for client 0.4.0:
-[scripts in co-op](coop-scripting.md), [moving and turning objects](prefabs.md#moving-and-turning),
-scripts reaching every object they name, [ending a match](prefabs.md#winning-the-match),
-[luring zombies](editor.md#lure-points), [your own effects and
-projectiles](weapons-and-assets.md#effects-and-projectiles), weapon animation layers and extra
-clips, [tests](testing.md), and `boz.*` completions in VS Code.
-
-### Architecture boundary
+## Architecture boundary
 
 | Layer | Owns |
 | --- | --- |
@@ -335,7 +300,7 @@ clips, [tests](testing.md), and `boz.*` completions in VS Code.
 A missing feature moves downward only when it is reusable: mod behavior becomes a standard-library
 API when many mods need it; client code is added only for universal runtime infrastructure.
 
-### Changing the API
+## Changing the API
 
 Mods depend on the client's Lua API and the standard library, so neither breaks them (see
 [Keeping mods working](sdk-reference.md#keeping-mods-working)):

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Blender basics | BOZ Redux Docs</title>
+    <meta name="description" content="The editor is built on Blender, a free 3D program. You only need a small part of it to make maps, and this page is that part. If you know Blender already,…" />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://boz-redux.com/docs/blender-basics.html" />
+    <meta name="theme-color" content="#0d0e10" />
+    <link rel="icon" href="../assets/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="256x256" href="../assets/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+    <link rel="manifest" href="../site.webmanifest" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="BOZ Redux" />
+    <meta property="og:title" content="Blender basics | BOZ Redux Docs" />
+    <meta property="og:description" content="The editor is built on Blender, a free 3D program. You only need a small part of it to make maps, and this page is that part. If you know Blender already,…" />
+    <meta property="og:url" content="https://boz-redux.com/docs/blender-basics.html" />
+    <meta property="og:image" content="https://boz-redux.com/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="BOZ Redux: Black Ops Zombies Mobile on PC" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Blender basics","description":"The editor is built on Blender, a free 3D program. You only need a small part of it to make maps, and this page is that part. If you know Blender already,…","url":"https://boz-redux.com/docs/blender-basics.html","dateModified":"2026-12-13T02:39:13.835Z","inLanguage":"en","image":"https://boz-redux.com/assets/og-image.png","isPartOf":{"@type":"WebSite","@id":"https://boz-redux.com/#website","name":"BOZ Redux","url":"https://boz-redux.com/"},"publisher":{"@type":"Organization","name":"BOZ Redux","url":"https://boz-redux.com/"},"about":{"@type":"SoftwareApplication","name":"BOZ Redux SDK"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://boz-redux.com/docs/"},{"@type":"ListItem","position":2,"name":"Blender basics","item":"https://boz-redux.com/docs/blender-basics.html"}]}]}</script>
+    <link rel="preload" href="../assets/fonts/BarlowCondensed-Bold.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="../assets/fonts/Barlow-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <script defer src="../config.js"></script>
+    <script defer src="../app.js"></script>
+  </head>
+  <body class="is-docs">
+    <a class="skip" href="#main">Skip to content</a>
+<header>
+      <a class="brand" href="../index.html" aria-label="BOZ Redux home"
+        ><img
+          src="../assets/client-logo.png"
+          alt="BOZ Redux"
+          width="640"
+          height="260"
+      /></a>
+      <nav aria-label="Main navigation">
+        <a href="../index.html" data-nav="home"
+          >Home</a
+        ><a href="../modding.html" data-nav="modding">Modding</a
+        ><a href="../docs/index.html" data-nav="docs" class="active" aria-current="page">Documentation</a>
+      </nav>
+      <a
+        class="header-github"
+        href="https://github.com/ZappaVinny/boz-redux"
+        target="_blank"
+        rel="noopener"
+        >GitHub ↗</a
+      >
+      <a class="button header-discord" href="#discord" data-discord
+        ><span>Join </span>Discord ↗</a
+      >
+    </header>
+
+    <main id="main" tabindex="-1">
+      <div id="docs-view">
+        <button class="docs-mobile" aria-expanded="false">
+          ☰ Browse documentation
+        </button>
+        <div class="docs-shell">
+          <aside class="docs-sidebar" aria-label="Documentation navigation">
+            <div class="search-wrap">
+              <input
+                id="docs-search"
+                aria-label="Search all documentation"
+                placeholder="Search documentation…"
+                type="search"
+                autocomplete="off"
+                data-index="../docs-data.js"
+              />
+            </div>
+            <div class="search-results" aria-live="polite"></div>
+            <!--
+              The docs page list. Order here sets sidebar order and previous/next.
+              Each link's href is docs/<name>.html for docs/<name>.md (README is index.html).
+              Each link belongs to the nearest label above it (used for the breadcrumb).
+              After changing it, run `node rebuild-docs.mjs`.
+            -->
+            <div class="page-links" role="navigation" aria-label="Documentation pages">
+              <p class="docs-label">START HERE</p>
+              <a href="index.html">Introduction</a>
+              <a href="getting-started.html">Getting started</a>
+              <a href="blender-basics.html" class="current" aria-current="page">Blender basics</a>
+              <a href="first-full-map.html">Your first full map</a>
+              <a href="android.html">Playing on Android</a>
+              <a href="glossary.html">Glossary</a>
+              <a href="troubleshooting.html">Troubleshooting</a>
+
+              <p class="docs-label">BUILDING MAPS</p>
+              <a href="how-a-map-works.html">How a map works</a>
+              <a href="editor.html">The editor</a>
+              <a href="game-prefabs.html">Game prefabs</a>
+              <a href="weapons-and-assets.html">Weapons &amp; assets</a>
+
+              <p class="docs-label">SCRIPTING</p>
+              <a href="prefabs.html">Prefabs</a>
+              <a href="events.html">Events</a>
+              <a href="scripting.html">Scripting reference</a>
+              <a href="coop-scripting.html">Scripts in co-op</a>
+              <a href="script-mods.html">Script mods</a>
+              <a href="testing.html">Testing your mod</a>
+
+              <p class="docs-label">REFERENCE</p>
+              <a href="sdk-reference.html">SDK reference</a>
+              <a href="console-reference.html">Console reference</a>
+              <a href="game-events.html">Low-level events</a>
+
+              <p class="docs-label">UNDER THE HOOD</p>
+              <a href="map-internals.html">Map internals</a>
+              <a href="how-the-game-works.html">How the game works</a>
+              <a href="contributing.html">Contributing</a>
+            </div>
+          </aside>
+          <div class="doc-area">
+            <div class="breadcrumb">DOCUMENTATION / <span>START HERE</span></div>
+            <article class="doc-content">
+<h1 id="blender-basics">Blender basics</h1>
+<p>The editor is built on Blender, a free 3D program. You only need a small part of it to make maps,
+and this page is that part. If you know Blender already, skip ahead to
+<a href="first-full-map.html">Your first full map</a>: the editor adds <strong>Ctrl+G</strong> (Make prefab) and
+<strong>Ctrl+Alt+G</strong> (Ungroup), and changes nothing else.</p>
+<p>Keep the mouse over the 3D view (the viewport) when you press keys: Blender sends a key to the area
+under the mouse.</p>
+<h2 id="looking-around">Looking around</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>To</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Turn the view</td>
+<td>Hold the <strong>middle mouse button</strong> (press the wheel) and drag</td>
+</tr>
+<tr>
+<td>Slide the view</td>
+<td><strong>Shift</strong> + middle mouse drag</td>
+</tr>
+<tr>
+<td>Zoom</td>
+<td>Roll the <strong>mouse wheel</strong></td>
+</tr>
+<tr>
+<td>Look at the selected object</td>
+<td><strong>View → Frame Selected</strong> (or <strong>.</strong> on the number pad)</td>
+</tr>
+<tr>
+<td>See the whole map</td>
+<td><strong>View → Frame All</strong> (or <strong>Home</strong>)</td>
+</tr>
+</tbody></table></div>
+<p>No middle button, or no number pad (a laptop)? In <strong>Edit → Preferences → Input</strong>, tick <strong>Emulate 3
+Button Mouse</strong> (then <strong>Alt</strong> + left drag turns the view) and <strong>Emulate Numpad</strong>.</p>
+<h2 id="selecting">Selecting</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>To</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Select one object</td>
+<td><strong>Left click</strong> it</td>
+</tr>
+<tr>
+<td>Add to the selection</td>
+<td><strong>Shift</strong> + left click (click again to drop it)</td>
+</tr>
+<tr>
+<td>Select several in an area</td>
+<td>Left drag over empty space to draw a box</td>
+</tr>
+<tr>
+<td>Select everything / nothing</td>
+<td><strong>A</strong> / <strong>Alt+A</strong></td>
+</tr>
+</tbody></table></div>
+<p>The <strong>outliner</strong> (top right) lists every object by name. Clicking a name there selects it too,
+which helps when objects are inside each other. An object&#39;s name is its name in the game and in
+scripts: double-click it in the outliner (or press <strong>F2</strong> in the viewport) to rename it.</p>
+<h2 id="moving-turning-and-sizing">Moving, turning and sizing</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>To</th>
+<th>Press, then move the mouse</th>
+<th>Click to finish, right click to cancel</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Move</td>
+<td><strong>G</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Turn</td>
+<td><strong>R</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Size</td>
+<td><strong>S</strong></td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>While you move the mouse, you can:</p>
+<ul>
+<li>press <strong>X</strong>, <strong>Y</strong> or <strong>Z</strong> to keep it to one direction (<strong>Z</strong> is up and down);</li>
+<li>type a number to go exactly that far: <strong>G Z 2m Enter</strong> lifts it 2 metres, <strong>R Z 90 Enter</strong> turns
+it a quarter about the vertical axis, <strong>S 2 Enter</strong> doubles its size;</li>
+<li>hold <strong>Ctrl</strong> to snap to the grid.</li>
+</ul>
+<p>The sidebar (<strong>N</strong>) shows the selected object&#39;s <strong>Location</strong>, <strong>Rotation</strong> and <strong>Scale</strong>, which you
+can also type into. Sizes in the editor are in metres.</p>
+<h2 id="copying-deleting-undoing">Copying, deleting, undoing</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>To</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Copy</td>
+<td><strong>Shift+D</strong>, then move the copy and click</td>
+</tr>
+<tr>
+<td>Delete</td>
+<td><strong>X</strong> (then confirm) or <strong>Delete</strong></td>
+</tr>
+<tr>
+<td>Undo / redo</td>
+<td><strong>Ctrl+Z</strong> / <strong>Ctrl+Shift+Z</strong></td>
+</tr>
+<tr>
+<td>Hide while you work / show all again</td>
+<td><strong>H</strong> / <strong>Alt+H</strong> (only in the editor: it doesn&#39;t hide it in the game)</td>
+</tr>
+<tr>
+<td>Save</td>
+<td><strong>Ctrl+S</strong></td>
+</tr>
+</tbody></table></div>
+<h2 id="edit-mode">Edit Mode</h2>
+<p><strong>Tab</strong> switches between Object Mode (move whole objects: what you&#39;ll do nearly all the time) and
+Edit Mode (move the corners and faces of one model). You only need Edit Mode to shape your own
+models, or to give a sky to some faces only (<a href="editor.html#sky">Sky</a>). Press <strong>Tab</strong> again to go back.</p>
+<h2 id="the-parts-of-the-window-youll-use">The parts of the window you&#39;ll use</h2>
+<ul>
+<li><strong>The viewport:</strong> the map, drawn the way the game draws it.</li>
+<li><strong>The asset browser</strong> (left, World tab): the game&#39;s objects, to drag into the map.</li>
+<li><strong>The outliner</strong> (top right): every object by name.</li>
+<li><strong>Properties</strong> (bottom right): the <strong>Game</strong> panel (Object tab) shows what the selected object is
+and its boxes: In the game, Settings, Script and Links.</li>
+<li><strong>The sidebar</strong> (<strong>N</strong> in the viewport): the <strong>BOZ</strong> tab, the <strong>Problems</strong> panel and more.</li>
+</ul>
+<p>The full tour is on <a href="editor.html">The editor</a>. Next: <a href="first-full-map.html">Your first full map</a>.</p>
+
+            </article>
+            <div class="doc-pagination" role="navigation" aria-label="Previous and next page">
+              <a class="doc-prev" href="getting-started.html"><small>PREVIOUS</small><span>← Getting started</span></a>
+              <a class="doc-next" href="first-full-map.html"><small>NEXT</small><span>Your first full map →</span></a>
+            </div>
+            <div class="doc-discord">
+              <p><strong>Stuck, or want to show your work?</strong> Modders hang out on the Discord.</p>
+              <a class="button" href="#discord" data-discord>Join Discord ↗</a>
+            </div>
+          </div>
+          <aside class="doc-toc" aria-label="On this page">
+            <p>ON THIS PAGE</p>
+            <a href="#looking-around">Looking around</a>
+            <a href="#selecting">Selecting</a>
+            <a href="#moving-turning-and-sizing">Moving, turning and sizing</a>
+            <a href="#copying-deleting-undoing">Copying, deleting, undoing</a>
+            <a href="#edit-mode">Edit Mode</a>
+            <a href="#the-parts-of-the-window-youll-use">The parts of the window you'll use</a>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+<footer>
+      <a class="brand" href="../index.html"
+        ><img
+          src="../assets/client-logo.png"
+          alt="BOZ Redux"
+          width="640"
+          height="260"
+          loading="lazy"
+      /></a>
+      <p>BOZ Redux</p>
+      <span>Not affiliated with Activision. Game files are not included.</span
+      ><a class="footer-discord" href="#discord" data-discord>Join Discord ↗</a
+      ><a href="https://github.com/ZappaVinny/boz-redux">Source ↗</a>
+    </footer>
+<dialog id="discord-dialog">
+      <button class="dialog-close" aria-label="Close dialog">×</button>
+      <h2>Discord</h2>
+      <p>
+        The Discord invite hasn’t been added yet. Check GitHub for project
+        updates.
+      </p>
+      <a
+        class="button"
+        href="https://github.com/ZappaVinny/boz-redux"
+        target="_blank"
+        rel="noopener"
+        >Visit the project ↗</a
+      >
+    </dialog>
+  </body>
+</html>

@@ -7,7 +7,7 @@ stores its data in files.
 ## The game's systems
 
 Function and event names are the ones in the game definition (`gamedef/`), so you can hook them
-or look up their notes. When the standard lib already covers
+or look up their notes. When the standard library already covers
 something, that is the easier way; see the [Scripting reference](scripting.md).
 
 ### The big picture
@@ -55,7 +55,7 @@ Rounds are run by `CWaveManager` from round definitions (`CWave`, game data):
   (hellhounds, monkeys) slot in between.
 
 Round sizes, zombie speeds and health are data, so they can be changed by editing the round
-definitions (bozkit) or by hooks at run time. The standard lib has `boz.rounds` for starting
+definitions (bozkit) or by hooks at run time. The standard library has `boz.rounds` for starting
 rounds and spawning or killing zombies.
 
 **Spawning.** Every zombie, dog and monkey is spawned from a spawn description

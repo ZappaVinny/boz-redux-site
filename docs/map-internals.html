@@ -23,7 +23,7 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="BOZ Redux: Black Ops Zombies Mobile on PC" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Map internals","description":"How the editor's work reaches the game: for when you want to know why something behaves the way it does, or want to edit the game's own files. You don't…","url":"https://boz-redux.com/docs/map-internals.html","dateModified":"2026-11-26T01:08:23.159Z","inLanguage":"en","image":"https://boz-redux.com/assets/og-image.png","isPartOf":{"@type":"WebSite","@id":"https://boz-redux.com/#website","name":"BOZ Redux","url":"https://boz-redux.com/"},"publisher":{"@type":"Organization","name":"BOZ Redux","url":"https://boz-redux.com/"},"about":{"@type":"SoftwareApplication","name":"BOZ Redux SDK"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://boz-redux.com/docs/"},{"@type":"ListItem","position":2,"name":"Map internals","item":"https://boz-redux.com/docs/map-internals.html"}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Map internals","description":"How the editor's work reaches the game: for when you want to know why something behaves the way it does, or want to edit the game's own files. You don't…","url":"https://boz-redux.com/docs/map-internals.html","dateModified":"2026-12-13T02:41:44.185Z","inLanguage":"en","image":"https://boz-redux.com/assets/og-image.png","isPartOf":{"@type":"WebSite","@id":"https://boz-redux.com/#website","name":"BOZ Redux","url":"https://boz-redux.com/"},"publisher":{"@type":"Organization","name":"BOZ Redux","url":"https://boz-redux.com/"},"about":{"@type":"SoftwareApplication","name":"BOZ Redux SDK"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://boz-redux.com/docs/"},{"@type":"ListItem","position":2,"name":"Map internals","item":"https://boz-redux.com/docs/map-internals.html"}]}]}</script>
     <link rel="preload" href="../assets/fonts/BarlowCondensed-Bold.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="../assets/fonts/Barlow-Regular.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="stylesheet" href="../styles.css" />
@@ -86,29 +86,30 @@
               <p class="docs-label">START HERE</p>
               <a href="index.html">Introduction</a>
               <a href="getting-started.html">Getting started</a>
+              <a href="blender-basics.html">Blender basics</a>
+              <a href="first-full-map.html">Your first full map</a>
               <a href="android.html">Playing on Android</a>
+              <a href="glossary.html">Glossary</a>
+              <a href="troubleshooting.html">Troubleshooting</a>
 
+              <p class="docs-label">BUILDING MAPS</p>
               <a href="how-a-map-works.html">How a map works</a>
-
-              <p class="docs-label">PREFABS</p>
-              <a href="prefabs.html">Prefabs</a>
-              <a href="game-prefabs.html">Game prefabs</a>
-              <a href="events.html">Events</a>
-              <a href="coop-scripting.html">Scripts in co-op</a>
-
-              <p class="docs-label">SCRIPTING</p>
-              <a href="scripting.html">Scripting reference</a>
-              <a href="script-mods.html">Script mods</a>
-
-              <p class="docs-label">THE EDITOR</p>
               <a href="editor.html">The editor</a>
+              <a href="game-prefabs.html">Game prefabs</a>
               <a href="weapons-and-assets.html">Weapons &amp; assets</a>
 
+              <p class="docs-label">SCRIPTING</p>
+              <a href="prefabs.html">Prefabs</a>
+              <a href="events.html">Events</a>
+              <a href="scripting.html">Scripting reference</a>
+              <a href="coop-scripting.html">Scripts in co-op</a>
+              <a href="script-mods.html">Script mods</a>
+              <a href="testing.html">Testing your mod</a>
+
               <p class="docs-label">REFERENCE</p>
+              <a href="sdk-reference.html">SDK reference</a>
               <a href="console-reference.html">Console reference</a>
               <a href="game-events.html">Low-level events</a>
-              <a href="sdk-reference.html">SDK reference</a>
-              <a href="testing.html">Testing your mod</a>
 
               <p class="docs-label">UNDER THE HOOD</p>
               <a href="map-internals.html" class="current" aria-current="page">Map internals</a>
@@ -283,7 +284,7 @@ own entities can start hidden or without collision; their walkable area stays as
 <td><code>m_Weapons</code></td>
 <td>empty</td>
 <td>The weapon pool (empty: the level&#39;s)</td>
-<td>not yet: needs the Weapons tab</td>
+<td>editor: Game tab → Mystery box (the build writes the map&#39;s one list into every box)</td>
 </tr>
 <tr>
 <td><code>m_RefundCost</code>, <code>m_State</code>, timers</td>
@@ -518,7 +519,7 @@ own entities can start hidden or without collision; their walkable area stays as
 </tr>
 </tbody></table></div>
 <p>Player spawns are the entities named <code>spawn_player_1</code> to <code>_4</code>.</p>
-<h4 id="level-markers-jump-point-sound-emitter">Level markers: jump point, sound emitter</h4>
+<h4 id="level-markers-jump-point-sound-emitter-effect-emitter">Level markers: jump point, sound emitter, effect emitter</h4>
 <div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -531,8 +532,14 @@ own entities can start hidden or without collision; their walkable area stays as
 <tbody><tr>
 <td>Jump point</td>
 <td><code>m_jumpAreaHash</code></td>
-<td>The jump area zombies cross to</td>
+<td>Call of the Dead&#39;s player jump (the lighthouse): the navmesh tag of the ledge polygons a player drops off (flags <code>0x4001</code>)</td>
 <td>no: linked by the level</td>
+</tr>
+<tr>
+<td>Jump point</td>
+<td><code>m_landAreaHash</code></td>
+<td>The navmesh tag of the polygons they land on (flags <code>0x1</code>)</td>
+<td>no; a Dropdown writes both</td>
 </tr>
 <tr>
 <td>Sound emitter</td>
@@ -546,7 +553,25 @@ own entities can start hidden or without collision; their walkable area stays as
 <td>Plays from the start</td>
 <td>editor: Plays from the start</td>
 </tr>
+<tr>
+<td>Effect emitter</td>
+<td>(the effect&#39;s own entity)</td>
+<td>The build places the chosen effect&#39;s entity from its group</td>
+<td>editor: Effect</td>
+</tr>
+<tr>
+<td>Effect emitter</td>
+<td><code>CIsRenderableGFXEmitter.effectScale</code></td>
+<td>How big it plays</td>
+<td>editor: Size</td>
+</tr>
 </tbody></table></div>
+<p>A <strong>Dropdown</strong> compiles to a <code>CPlayerJumpPoint</code> of its own, naming <code>&lt;name&gt;_jump</code> and <code>&lt;name&gt;_land</code>
+areas that the Ledge and Landing boxes tag on the navmesh. The game&#39;s drop only takes polygon edges
+with no neighbour, so the build opens tile-border edges under a Ledge. <strong>Zombies jump down here
+too</strong> adds an off-mesh link (flags <code>0x40</code>) from just past the edge onto the Landing. A <strong>Zombie
+jump</strong> is such a link from From to To. Sound emitters that share a sound point at the map&#39;s own
+copy of it, with polyphony for all of them (<code>boz_emit_&lt;hash&gt;</code>).</p>
 <h3 id="volume-entities">Volume entities</h3>
 <p>Volumes are not game prefabs: they have no behaviour of their own and only send events to
 scripts. Each compiles to an entity made from a shipped template:</p>
@@ -569,7 +594,7 @@ scripts. Each compiles to an entity made from a shipped template:</p>
 <td>Hit</td>
 <td>Kino&#39;s musical easter egg skull (<code>CEasterEgg</code>, <code>CHealth</code>, <code>CIsCollisionSphere</code>)</td>
 <td>A sphere of the volume&#39;s largest side, with a song of its own so it stays out of the level&#39;s easter egg</td>
-<td><code>hit</code> (<code>CEasterEgg::OnEvent</code>, skipped for the game)</td>
+<td><code>hit</code> (<code>CEasterEgg::OnEvent</code>, skipped for the game; explosions through <code>CHealth::Damage</code>, projectiles through <code>Projectile_Impact</code> within 100 cm)</td>
 </tr>
 <tr>
 <td>Use</td>
@@ -702,7 +727,7 @@ shipped link) follows the radius. Polygon flags and name hashes carry gameplay:<
 <tr>
 <td><code>0x4000</code></td>
 <td>a jump area (<code>CPlayerJumpPoint</code>)</td>
-<td>jump point</td>
+<td>the ledge a player drops off (with <code>0x1</code>: <code>0x4001</code>)</td>
 </tr>
 <tr>
 <td><code>0x8</code></td>
@@ -710,11 +735,18 @@ shipped link) follows the radius. Polygon flags and name hashes carry gameplay:<
 <td>water (Call of the Dead)</td>
 </tr>
 <tr>
-<td><code>0x40</code>, <code>0x80</code>, <code>0x100</code>, <code>0x200</code>, <code>0x1000</code>, <code>0x8000</code></td>
+<td><code>0x40</code></td>
+<td></td>
+<td>an off-mesh link zombies take as a jump (see below)</td>
+</tr>
+<tr>
+<td><code>0x80</code>, <code>0x100</code>, <code>0x200</code>, <code>0x1000</code>, <code>0x8000</code></td>
 <td></td>
 <td>further area types, not yet identified</td>
 </tr>
 </tbody></table></div>
+<p>The build gives its Dropdown and Zombie jump links <code>0x40</code>: zombies take them as a jump down, or a
+climb when the end is higher.</p>
 <p>Off-mesh connections are the zombie window crossings (one per barricade, named after the
 barricade&#39;s plank entity), climbs (<code>TheatreLeft_Climb_1</code>) and drops from balconies. They are
 one-way.</p>
@@ -766,7 +798,9 @@ tile and including the tile&#39;s border so neighbours agree:</p>
 <li>Blocked cells are removed last.</li>
 </ol>
 <p>A map without paint builds exactly as before. Area ids are per tile, so the limit is 62 doors,
-blockers and areas per tile. Named areas switch at run time with <code>NavMesh_SetTagOpen</code>, as doors do.</p>
+blockers and areas per tile (4.8 m square). Painted edges follow the brush within about 2 cm on
+straight lines and up to about 11 cm on diagonals and curves, and a painted patch under about
+0.64 m² on its own is dropped. Named areas switch at run time with <code>NavMesh_SetTagOpen</code>, as doors do.</p>
 <h3 id="blocking-objects-cutting-instead-of-rebuilding">Blocking objects: cutting instead of rebuilding</h3>
 <p>An object set to <strong>Block the walkable area</strong> (a wall a script opens) does not change the
 level&#39;s collision: the floor under it is tagged with its name, so <code>NavMesh_SetTagOpen</code> can shut
@@ -908,7 +942,7 @@ data has them, for example <code>Quick Revive perk &quot;QuickRevive&quot;</code
 </tr>
 <tr>
 <td>white</td>
-<td>zombie jump point</td>
+<td>player jump point</td>
 <td>grey</td>
 <td>locator, camera, group</td>
 </tr>
@@ -1039,7 +1073,7 @@ the mod&#39;s earlier copies; the game&#39;s own files are never written.</li>
 <li><strong>Import level folder</strong> has <strong>Include mod edits</strong> enabled by default: groups already saved to
 your mod are loaded instead of the game&#39;s copies, exactly as the client does. Continue editing
 and save again.</li>
-<li>Start the game. New mods are enabled automatically (the launcher&#39;s Mods tab can disable
+<li>Start the game. New mods are enabled automatically (the launcher&#39;s <strong>MODS</strong> tab can disable
 them), so the edits appear the next time the level loads.</li>
 </ol>
 <p>Every unknown section and unsupported resource body stays byte-identical. Editing the geometry of
@@ -1053,7 +1087,7 @@ menu. Any mod can be the test mod if it calls <code>levels.autostart_from_settin
 folder. Build &amp; Run refuses to start while the game is already running, or when the test mod is
 missing or switched off. When two enabled mods replace the same file, the one loaded later wins;
 if another mod would hide your edits, Build &amp; Run moves your mod to the end of <code>client.ini</code>&#39;s
-<code>[mods] order</code> (the launcher&#39;s Mods tab shows the same list) and says so.</p>
+<code>[mods] order</code> (the launcher&#39;s <strong>MODS</strong> tab shows the same list) and says so.</p>
 <p>The arrow buttons next to <strong>Mod</strong> and <strong>Test with</strong> list the mods already in the client; editing
 an existing mod is just choosing it there.</p>
 <p>Under <strong>Files</strong>, <strong>Import native group</strong> opens a single <code>.group.bin</code>, <strong>Export edited level</strong> writes
@@ -1075,7 +1109,7 @@ collision, and you can no longer walk through it: saving rebuilt the navmesh aro
 
             </article>
             <div class="doc-pagination" role="navigation" aria-label="Previous and next page">
-              <a class="doc-prev" href="testing.html"><small>PREVIOUS</small><span>← Testing your mod</span></a>
+              <a class="doc-prev" href="game-events.html"><small>PREVIOUS</small><span>← Low-level events</span></a>
               <a class="doc-next" href="how-the-game-works.html"><small>NEXT</small><span>How the game works →</span></a>
             </div>
             <div class="doc-discord">

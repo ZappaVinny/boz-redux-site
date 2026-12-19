@@ -85,6 +85,9 @@ Without it everything still works, but edits that change collision keep the old 
 3. The **Library** page builds the asset library from your game files the first time (about
    half a minute). When it shows previews of the game's models, you are ready.
 
+New to Blender? Read [Blender basics](blender-basics.md) before your first map: it's short, and
+it's all the Blender you need.
+
 ## Your first map
 
 You need the tools above, and the asset library built once (the **Library** page in the SDK app).
@@ -93,6 +96,10 @@ You need the tools above, and the asset library built once (the **Library** page
 
 In the SDK app, click **New project**, choose **Map**, pick **New map** and name it `my_arena`. The
 name becomes the level's name, so it can't be one of the game's own maps.
+
+The other choices there start from a whole shipped map (Kino der Toten, Call of the Dead,
+Ascension or the Tutorial) to change and add to, called a **remix**, or from a level in a map pack
+(**Import a map pack**: a `.dz`, `.apk` or `.zip` file).
 
 Click **Open in Editor**. The editor opens on the **World** tab. You start with a floor and four
 player spawns, and players start with the Colt. On the left is the asset browser.
@@ -109,7 +116,7 @@ player spawns, and players start with the Colt. On the left is the asset browser
 Select the perk machine. Its **Settings** box in the **Game** panel shows its **Cost**. Set it to
 1000.
 
-Move objects with G, turn them with R. One Blender unit is one game centimetre.
+Move objects with **G**, turn them with **R** ([Blender basics](blender-basics.md)).
 
 ### 3. Build & Run
 
@@ -157,6 +164,8 @@ there. **SOLO** starts it. **CO-OP** joins a friend's room on the same map, or h
 
 ### Where next
 
+- [Your first full map](first-full-map.md): doors, zones, windows, the box and sharing your map,
+  step by step.
 - [How a map works](how-a-map-works.md): the model behind all of this, in one page.
 - [Prefabs](prefabs.md): everything a prefab can do, with recipes to copy.
 - [Game prefabs](game-prefabs.md): change perk machines, doors and the rest.
@@ -192,84 +201,13 @@ with the line they happened on:
 ```
 
 An error never crashes the game: it's logged once, with the line it happened on, and the rest of
-your mod keeps running.
+your mod keeps running. [Troubleshooting](troubleshooting.md#script-errors) lists the common
+ones.
 
 More in [Script mods](script-mods.md).
 
 ## The SDK app
 
-The SDK app (`boz-sdk`) is where your work lives: it keeps your projects, opens maps in the
-editor, builds and installs mods into the client, and browses every asset in the game. It uses
-the same compiler as the `bozkit` command line, so both always give the same result.
-
-The first time it starts, it asks for your BOZ Redux client folder and checks that the game data
-is installed. Without game data, script mods still work, but maps cannot be built.
-
-### Projects
-
-The project list, with search and sorting. A **project** is the source of one mod (see
-[Projects and packaging](script-mods.md#projects-and-packaging)).
-
-- **New project** makes a map or a script mod from a template. Projects go in `~/BOZ Projects`
-  unless you choose another folder in **Settings**.
-- **Open**, **Duplicate**, **Rename**, **Delete** (to the trash), **Show in file manager** and
-  **Remove from list** work on the selected project.
-
-### A project's page
-
-- Edit the mod's details: name, version, author, description.
-- **Open folder** opens the project in VS Code if you have it, else in the file manager.
-- **Run in game** (script mods) installs the mod and the Developer mod into the client, then
-  starts the game.
-- **Build & Run** (maps) builds the map, installs it into the client last in the load order, and
-  starts the game straight into the map once the main menu is up.
-- **Open in Editor** (maps) opens the map in [the editor](editor.md), which has its
-  own Build & Run with start options (unlimited health or points, starting points).
-- **Run tests** builds the project and runs its tests in the game, then opens the report. See
-  [Testing your mod](testing.md).
-- The game's log, filtered to your mod and to errors.
-
-### Client
-
-Your client folder, whether the game data is installed, and the installed mods, which you can
-switch on and off. **Open client launcher** starts the client's own launcher.
-
-### Library
-
-Every Zombies asset in the game, with previews: props, weapons, models, textures, materials,
-effects, sounds and animations. Search by name, description or `0x` hash, filter by kind and
-map, and copy an asset's name or hash for your scripts.
-
-The app builds the library from your own game files the first time it sees them (about half a
-minute, in the background), and again when the game files change. Nothing in it is shipped. The
-editor's palettes use the same library.
-
-The game stores most assets by a hash of their name only, so many have no name. The library
-labels them by what uses them (for example *Model of Juggernog perk*) or shows the hash. The same
-name can hold different contents in different files (each map's loading screen, for example);
-the library lists each one as a separate *variant*.
-
-### Learn
-
-The guides and references, and the Developer mod as an example to read.
-
-### Settings
-
-Your client folder, where new projects go, the default author, the editor's Blender (by default
-the SDK's own, else `blender` on your `PATH`) and **Rebuild library**.
-
-### Where the app keeps its data
-
-Settings, the project list and the asset library live in the SDK data folder:
-`~/.local/share/boz-redux-sdk` on Linux, `%APPDATA%\BOZ Redux SDK` on Windows. Set
-`BOZ_SDK_HOME` to use another folder.
-
-| Path | What it is |
-| --- | --- |
-| `library/1.0.11/groups/` | Untouched copies of every Zombies group file; map templates start from these |
-| `library/1.0.11/index.sqlite` | One row per asset: kind, hash, variant, name, label, description, groups, maps, size, triangles, thumbnail |
-| `library/1.0.11/thumbs/` | 128-pixel previews |
-| `library/1.0.11/names.txt` | Names recovered from the game's strings, for hash lookups |
-| `library/1.0.11/stamp.json` | The game files and library version the library was built from |
-
-Tools can read the library with `bozkit.library.Library`.
+The SDK app (`boz-sdk`) is where your work lives. It keeps your projects, opens maps in the editor,
+builds and installs mods into the client, and browses every asset in the game. The full tour is
+in the [SDK reference](sdk-reference.md#the-sdk-app).
