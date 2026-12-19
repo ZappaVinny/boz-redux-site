@@ -23,7 +23,7 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="BOZ Redux: Black Ops Zombies Mobile on PC" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"SDK reference","description":"Reference for the SDK's own tools and formats: every bozkit command, the files of a map project, the SDK app, and which versions of the game, client and…","url":"https://boz-redux.com/docs/sdk-reference.html","dateModified":"2026-12-13T02:41:13.268Z","inLanguage":"en","image":"https://boz-redux.com/assets/og-image.png","isPartOf":{"@type":"WebSite","@id":"https://boz-redux.com/#website","name":"BOZ Redux","url":"https://boz-redux.com/"},"publisher":{"@type":"Organization","name":"BOZ Redux","url":"https://boz-redux.com/"},"about":{"@type":"SoftwareApplication","name":"BOZ Redux SDK"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://boz-redux.com/docs/"},{"@type":"ListItem","position":2,"name":"SDK reference","item":"https://boz-redux.com/docs/sdk-reference.html"}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"SDK reference","description":"Reference for the SDK's own tools and formats: every bozkit command, the files of a map project, the SDK app, and which versions of the game, client and…","url":"https://boz-redux.com/docs/sdk-reference.html","dateModified":"2026-12-19T06:52:25.440Z","inLanguage":"en","image":"https://boz-redux.com/assets/og-image.png","isPartOf":{"@type":"WebSite","@id":"https://boz-redux.com/#website","name":"BOZ Redux","url":"https://boz-redux.com/"},"publisher":{"@type":"Organization","name":"BOZ Redux","url":"https://boz-redux.com/"},"about":{"@type":"SoftwareApplication","name":"BOZ Redux SDK"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://boz-redux.com/docs/"},{"@type":"ListItem","position":2,"name":"SDK reference","item":"https://boz-redux.com/docs/sdk-reference.html"}]}]}</script>
     <link rel="preload" href="../assets/fonts/BarlowCondensed-Bold.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="../assets/fonts/Barlow-Regular.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="stylesheet" href="../styles.css" />
@@ -574,6 +574,27 @@ the library lists each one as a separate <em>variant</em>.</p>
 <h3 id="settings">Settings</h3>
 <p>Your client folder, where new projects go, the default author, the editor&#39;s Blender (by default
 the SDK&#39;s own, else <code>blender</code> on your <code>PATH</code>) and <strong>Rebuild library</strong>.</p>
+<h3 id="updates">Updates</h3>
+<p>The SDK app updates itself, like the client&#39;s launcher. When it starts, it asks GitHub whether a
+newer SDK is out. If one is, a line at the top of the app says so:</p>
+<ol>
+<li>Click <strong>What&#39;s new</strong> to read the release notes, or <strong>Later</strong> to hide the line for now.</li>
+<li>Save your map and close the editor.</li>
+<li>Click <strong>Update now</strong>. The app downloads the new SDK, checks it isn&#39;t damaged, and puts it in
+place.</li>
+<li>Click <strong>Restart now</strong>.</li>
+</ol>
+<p>Your projects, settings and asset library stay as they are. The update only replaces the SDK&#39;s
+own files: anything you added to the SDK folder yourself, such as a Blender in <code>blender/</code>, is
+left alone. If anything goes wrong, the old SDK is put back.</p>
+<p>To turn the check off, untick <strong>Settings → Updates → Check when the SDK starts</strong>. <strong>Check now</strong>
+checks at any time.</p>
+<ul>
+<li><strong>Linux:</strong> if a new SDK needs other Python packages, the app tells you to run
+<code>python3 -m pip install -e &#39;.[desktop]&#39;</code> in the SDK folder again.</li>
+<li><strong>From Git:</strong> a Git checkout can&#39;t update itself, so the line offers the download page. Use
+<code>git pull</code> instead.</li>
+</ul>
 <h3 id="where-the-app-keeps-its-data">Where the app keeps its data</h3>
 <p>Settings, the project list and the asset library live in the SDK data folder:
 <code>~/.local/share/boz-redux-sdk</code> on Linux, <code>%APPDATA%\BOZ Redux SDK</code> on Windows. Set
@@ -707,6 +728,7 @@ the warning.</p>
             <a href="#library" class="sub">Library</a>
             <a href="#learn" class="sub">Learn</a>
             <a href="#settings" class="sub">Settings</a>
+            <a href="#updates" class="sub">Updates</a>
             <a href="#where-the-app-keeps-its-data" class="sub">Where the app keeps its data</a>
             <a href="#compatibility">Compatibility</a>
             <a href="#keeping-mods-working" class="sub">Keeping mods working</a>
